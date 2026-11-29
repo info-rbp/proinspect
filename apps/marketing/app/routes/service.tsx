@@ -1,5 +1,5 @@
 import { SERVICE_FOCUS } from '../../../../packages/marketing/content';
-import { PRIVATE_SERVICE_PRICING, SERVICE_COVERAGE } from '../../../../packages/marketing/public-facts';
+import { SERVICE_COVERAGE } from '../../../../packages/marketing/public-facts';
 import { SERVICE_EDITORIAL } from '../../../../packages/marketing/service-editorial';
 import { RELATED_SERVICE_IDS, SERVICE_EXAMPLES } from '../../../../packages/marketing/related-services';
 import { serviceScopeFor } from '../../../../packages/marketing/service-scopes';
@@ -114,7 +114,7 @@ export default function ServicePage() {
       image={heroImages[s.id] ?? 'residential'}
       breadcrumbs={[{label:'Services',to:'/services'},{label:FAMILIES[s.family].name,to:'/services/category/'+s.family},{label:s.name}]}
       primary={{label:'Contact Us',to:quote}}
-      qualification={PRIVATE_SERVICE_PRICING + ' A request or quotation does not reserve an appointment until confirmed.'}
+      qualification={'Contact ProInspect for individual service prices or a tailored quote. Travel, urgency and specialist extras are agreed before work starts. A request or quotation does not reserve an appointment until confirmed.'}
     />
     <ServiceSection id="service-scope" band="purpose-and-scope" neutral eyebrow="The service explained"
       title={pcr ? 'A clear starting point for your tenancy.' : 'What is ' + s.name + '?'}

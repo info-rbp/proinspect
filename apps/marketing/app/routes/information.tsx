@@ -50,7 +50,7 @@ const pages: Record<string, { title: string; intro: string; sections: Array<[str
       ['Reports that support decisions', 'See what happened, what remains outstanding and who needs to decide through useful reports and action records.'],
       ['Clear responsibilities', 'Agree who instructs, who approves costs and who follows up, so the next step has an owner.'],
       ['A practical partner for different teams', 'Self-managing landlords, residential agencies and shared-accommodation operators can obtain the type of service appropriate to their role.'],
-      ['Defined fees rather than assumptions', 'Review our weekly Residential subscription, sign in for individual service prices or request a tailored quote. Scope and extras are agreed before you commit.'],
+      ['Defined fees rather than assumptions', 'Review our weekly Residential subscription, contact us for individual service prices or a tailored quote. Scope and extras are agreed before you commit.'],
     ],
   },
   'areas-we-service': {
@@ -122,7 +122,8 @@ export async function loader({ params,context }: LoaderFunctionArgs) {
   if (Object.prototype.hasOwnProperty.call(PUBLIC_LEGAL_DRAFTS,key)) {
     const legalKey = key as PublicLegalKey;
     const env=context.get(runtimeContext).env as Env;
-    const approved=(key==='privacy'?await managedPrivacyDocument(env):null)??await currentLegalDocument(env,key);
+    // Standalone marketing has no operational DB. Until a reviewed publication API exists, show the labelled draft, never assume legal approval.
+    const approved=env.DB?((key==='privacy'?await managedPrivacyDocument(env):null)??await currentLegalDocument(env,key)):null;
     if(approved)return {title:approved.title,intro:approved.body.intro,sections:approved.body.sections as Array<[string,string]>,path:'/'+key,legalApproved:true,version:approved.version_label,effectiveAt:approved.effective_at};
     return {
       ...PUBLIC_LEGAL_DRAFTS[legalKey],

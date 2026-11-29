@@ -14,7 +14,7 @@ test('Website Improvement Guide: About Us content, actions, positioning and reta
   const hero=page.locator('.pi-about-hero');
   await expect(hero.getByRole('heading',{level:1})).toHaveText('Property Support. Designed Around You.');
   await expect(hero.getByRole('link',{name:/See Our Residential Services/})).toHaveAttribute('href','/residential/services');
-  await expect(hero.getByRole('link',{name:/Get Started Today/})).toHaveAttribute('href','/client');
+  await expect(hero.getByRole('link',{name:/Contact Us/})).toHaveAttribute('href','/contact');
   const gap=await hero.locator('.actions').evaluate(node=>parseFloat(getComputedStyle(node).columnGap));
   expect(gap).toBeGreaterThanOrEqual(15);
   const purpose=page.locator('.pi-about-purpose');
