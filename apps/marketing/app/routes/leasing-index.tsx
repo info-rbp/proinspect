@@ -6,6 +6,7 @@ import { rentalListingReady } from '../../../platform/worker/features/rental-app
 import { displayPrice, propertyUrl, safeApplicationUrl } from '../../../../packages/marketing/leasing';
 import { LEASING_PROPERTY_TYPES, leasingPropertyType, leasingPropertyTypeLabel, filterLeasingListings } from '../../../../packages/marketing/leasing-property-types';
 import { isLeasingDemoListing, leasingResultsUrl, leasingSearchSuffix, leasingDate, listingFacts, listingTypeName, listingInspectionLabel, listingApplicationLabel } from '../../../../packages/marketing/leasing-presentation';
+import { fetchPublicMarketingListings } from '../lib/public-listing-gateway.server';
 import { seo } from '../lib/seo';
 import { EditorialHero } from '../components/editorial';
 import { ServiceFeature, ServiceCta } from '../components/service-page';
@@ -24,13 +25,7 @@ export async function loader({context,request}:LoaderFunctionArgs){
  if(env.DB) rows=await publicListings(env) as unknown as typeof rows;
  else {
    try {
-     const target=new URL('/api/public/leasing',env.PLATFORM_ORIGIN);
-     if(target.origin===url.origin||target.hostname.endsWith('.invalid'))throw new Error('Unconfigured');
-     const response=await fetch(target,{redirect:'manual',signal:AbortSignal.timeout(10000)});
-     if(!response.ok)throw new Error('Unavailable');
-     const result=await response.json() as {listings?:typeof rows};
-     if(!Array.isArray(result.listings))throw new Error('Invalid response');
-     rows=result.listings.filter(p=>p.kind==='residential'&&!isLeasingDemoListing(p.id)).map(p=>({id:p.id,kind:p.kind,slug:p.slug,title:p.title,display_address:p.display_address,suburb:p.suburb,postcode:p.postcode,price_cents:p.price_cents,price_period:p.price_period,bedrooms:p.bedrooms,bathrooms:p.bathrooms,parking:p.parking,area_sqm:p.area_sqm,available_from:p.available_from,application_mode:p.application_mode,application_url:p.application_url,photo_count:p.photo_count,inspection_count:p.inspection_count,available_inspection_count:p.available_inspection_count,next_inspection_at:p.next_inspection_at}));
+     rows=await fetchPublicMarketingListings(env.PLATFORM_ORIGIN,request.url);
    }catch{unavailable=true;}
  }
  const visible=rows.filter(p=>!isLeasingDemoListing(p.id)||env.APP_ENV!=='production');

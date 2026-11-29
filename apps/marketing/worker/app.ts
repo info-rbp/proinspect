@@ -1,4 +1,5 @@
 import { createRequestHandler, RouterContextProvider } from 'react-router';
+import { platformOrigin } from '../app/lib/public-listing-gateway.server';
 import { shouldIndexPublicPage } from '../../platform/app/lib/public-routes';
 import { runtimeContext } from '../../../packages/database/context';
 
@@ -21,14 +22,14 @@ export default {
     const url = new URL(request.url);
     // Only allow explicitly known operational GET/HEAD handoffs; do not forward POSTs, tokens, cookies or arbitrary URLs.
     if (['GET','HEAD'].includes(request.method) && ['/client','/signin','/open-home/check-in','/rental-application/recover'].includes(url.pathname)) {
-      const origin=env.PLATFORM_ORIGIN;
-      if (!origin || new URL(origin).hostname.endsWith('.invalid') || new URL(origin).origin===url.origin) return new Response('The separate application is not configured for this preview.',{status:503,headers:{'X-Robots-Tag':'noindex, nofollow'}});
+      const origin=platformOrigin(env.PLATFORM_ORIGIN,request.url);
+      if (!origin) return new Response('The separate application is not configured for this preview.',{status:503,headers:{'X-Robots-Tag':'noindex, nofollow'}});
       return Response.redirect(new URL(url.pathname,origin),302);
     }
     if (url.pathname.startsWith('/api/')) {
       if (!['GET','HEAD'].includes(request.method) || !/^\/api\/public\/leasing\/photos\/[a-zA-Z0-9_-]+(?:\/cover)?$/.test(url.pathname)) return new Response('Not found',{status:404});
-      const origin = env.PLATFORM_ORIGIN;
-      if (!origin || new URL(origin).hostname.endsWith('.invalid') || new URL(origin).origin === url.origin) return new Response('Unavailable',{status:503});
+      const origin=platformOrigin(env.PLATFORM_ORIGIN,request.url);
+      if (!origin) return new Response('Unavailable',{status:503});
       try {
         const upstream = await fetch(new URL(url.pathname,origin),{method:request.method,redirect:'manual',signal:AbortSignal.timeout(10000)});
         if (!upstream.ok) return new Response('Photo unavailable',{status:upstream.status===404?404:503});
