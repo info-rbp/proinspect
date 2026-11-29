@@ -153,3 +153,13 @@ export function MarketingFaq({ questions }: { questions: Array<[string, string]>
     ))}
   </div>;
 }
+
+/** Document/article treatment for guidance and legal copy; never edits the source content. */
+export function EditorialReading({ sections, numbered = false }: { sections: Array<[string,string]>; numbered?: boolean }) {
+  return <div className="pi-reading-column">
+    {sections.map(([heading,copy],i)=><section key={heading} className="pi-reading-section">
+      {numbered && <p className="eyebrow">Section {String(i+1).padStart(2,'0')}</p>}
+      <h3>{heading}</h3><p>{copy}</p>
+    </section>)}
+  </div>;
+}

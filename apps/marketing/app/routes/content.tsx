@@ -5,7 +5,7 @@ import { FAMILIES, SERVICE_SEEDS } from '../../../../packages/service-catalogue/
 import { ENGAGEMENTS, GUIDES } from '../../../../packages/marketing/content';
 import { MarketingCta } from '../components/marketing-ui';
 import {
-  MarketingPageHero, MarketingSectionTitle, MarketingServiceGrid, MarketingEditorialBlocks,
+  MarketingPageHero, MarketingSectionTitle, MarketingServiceGrid, MarketingEditorialBlocks, EditorialReading,
 } from '../components/page-patterns';
 import { seo } from '../lib/seo';
 
@@ -59,7 +59,7 @@ export default function Content() {
         title={d.title}
         intro={d.intro}
         crumbs={breadcrumbs}
-        visual={family ? 'services' : guide ? 'resources' : 'process'}
+        visual={family ? 'services' : guide ? 'none' : 'process'}
         primary={{ label: family ? 'Discuss a service' : guide ? 'View relevant services' : 'Discuss an arrangement', to: family || !guide ? '/contact' : '/services' }}
       />
 
@@ -74,7 +74,7 @@ export default function Content() {
                 ? 'These guides explain how different service purposes and responsibilities fit together.'
                 : 'Scope, access, timing, responsibilities and commercial terms are agreed before work begins.'}
           />
-          <MarketingEditorialBlocks sections={d.sections} numbered={!family} />
+          {guide ? <EditorialReading sections={d.sections} numbered/> : <MarketingEditorialBlocks sections={d.sections} numbered={!family} />}
           {guide && (
             <p className="mkt-section-footnote">General service guidance only. This page does not replace statutory, legal or specialist technical advice.</p>
           )}

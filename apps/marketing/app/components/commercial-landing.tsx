@@ -4,6 +4,7 @@ import {
   ServiceSection,
   ServiceTiles,
   ServiceFeature,
+  ServiceProcess,
   SubscriptionFeature,
   ServiceFaq,
   ServiceCta,
@@ -29,31 +30,37 @@ export function CommercialLanding() {
           items={[
             {
               title: 'Property inspections',
+              image: 'commercial',
               copy: 'Discuss condition records, routine observations and handover information appropriate to your premises.',
               icon: 'report',
             },
             {
               title: 'Operational support',
+              image: 'innovation',
               copy: 'Explore agreed site attendance, property records and day-to-day coordination around your business requirements.',
               icon: 'building',
             },
             {
               title: 'Tenant engagement',
+              image: 'co-working',
               copy: 'Consider practical communication and follow-up within an agreed authority. Lease and tenancy decisions remain with the responsible parties.',
               icon: 'people',
             },
             {
               title: 'Maintenance coordination',
+              image: 'maintenance',
               copy: 'Discuss planned care, quotations, qualified contractors and authorised access. Expenditure needs approval before work proceeds.',
               icon: 'tools',
             },
             {
               title: 'Access and handovers',
+              image: 'subscription-care',
               copy: 'Explore arrangements for authorised attendance, keys and occupancy changes with clear instructions and records.',
               icon: 'keys',
             },
             {
               title: 'Tailored property solutions',
+              image: 'commercial',
               copy: 'Tell us about a specific property challenge so suitability, scope and availability can be assessed.',
               icon: 'message',
             },
@@ -71,29 +78,42 @@ export function CommercialLanding() {
           items={[
             {
               title: 'Office & professional spaces',
+              image: 'commercial',
               copy: 'Offices, professional suites and business premises.',
               icon: 'building',
             },
             {
               title: 'Retail & commercial premises',
+              image: 'commercial',
               copy: 'Retail stores, showrooms and customer-facing properties.',
               icon: 'home',
             },
             {
               title: 'Industrial & warehousing',
+              image: 'construction',
               copy: 'Warehouses, workshops and light industrial premises.',
               icon: 'tools',
             },
             {
               title: 'Shared & flexible workspaces',
+              image: 'co-working',
               copy: 'Co-Working environments and flexible commercial spaces.',
               icon: 'people',
             },
           ]}
         />
       </ServiceSection>
+      <ServiceSection eyebrow="Developing your service scope" title="A clearer picture of the property."
+        intro="Discuss how inspection observations, maintenance history and operational records could support the people responsible for your premises.">
+        <ServiceProcess steps={[
+          {title:'Understand the requirement',copy:'Start with the premises, operating hours, people and practical outcomes that matter to your business.'},
+          {title:'Agree the boundaries',copy:'Confirm authority, lawful access, communication, scope and separately approved expenditure before work.'},
+          {title:'Keep the right people informed',copy:'Plan clear updates and property records for authorised parties, with private information restricted to the appropriate workspace.'},
+        ]}/>
+      </ServiceSection>
       <ServiceFeature
         image="co-working"
+        tone="deep"
         eyebrow="Co-Working possibilities"
         title="A different way to use your commercial space."
       >
@@ -109,31 +129,6 @@ export function CommercialLanding() {
           Explore Co-Working <span aria-hidden="true">↗</span>
         </Link>
       </ServiceFeature>
-      <ServiceSection
-        eyebrow="Connected commercial support"
-        title="A clearer picture of the property."
-        intro="Discuss how inspection observations, maintenance history and operational records could support the people responsible for your premises."
-      >
-        <ServiceTiles
-          items={[
-            {
-              title: 'Understand the requirement',
-              copy: 'Start with the premises, operating hours, people and practical outcomes that matter to your business.',
-              icon: 'building',
-            },
-            {
-              title: 'Agree the boundaries',
-              copy: 'Confirm authority, lawful access, communication, scope and separately approved expenditure before work.',
-              icon: 'report',
-            },
-            {
-              title: 'Keep the right people informed',
-              copy: 'Plan clear updates and property records for authorised parties, with private information restricted to the appropriate workspace.',
-              icon: 'message',
-            },
-          ]}
-        />
-      </ServiceSection>
       <SubscriptionFeature kind="commercial" />
       <ServiceSection
         eyebrow="Our commitment to your business"

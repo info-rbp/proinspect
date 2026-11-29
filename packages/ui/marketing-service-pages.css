@@ -286,3 +286,13 @@
 .site .pi-service-detail .mkt-cta-inner .actions {flex-wrap:wrap;}
 .site .pi-service-detail .pi-faq-layout a {text-decoration:underline;}
 @media(max-width:900px){.site .pi-service-detail .pi-scope-grid {grid-template-columns:minmax(0,1fr);}.site .pi-service-detail .pi-service-scope-intro {grid-template-columns:minmax(0,1fr);}}
+
+.site .pi-category-features {display:grid;gap:clamp(2rem,5vw,4rem);}
+.site .pi-reading-column {max-width:76ch;margin:0 auto;color:inherit;}
+.site .pi-reading-section {padding-block:1.3rem;border-bottom:1px solid #b8c8c5;}
+.site .pi-reading-section h3 {font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.35;margin-block:.4rem .8rem;}
+.site .pi-reading-section p {line-height:1.8;white-space:pre-line;overflow-wrap:anywhere;}
+.site .pi-deep .pi-inline-link {color:#fff;text-decoration:underline;text-underline-offset:.18em;}
+.site .pi-deep .mkt-report-preview,.site .pi-deep .mkt-report-preview p,.site .pi-deep .pi-pcr-preview,.site .pi-deep .pi-pcr-preview h3,.site .pi-deep .pi-pcr-preview p,.site .pi-deep .pi-pcr-preview .eyebrow {color:#163e42;}
+.site .pi-solution-photo .pi-solution-content {box-sizing:border-box;}
+.site .pi-solution-grid:has(.pi-solution-photo) {gap:clamp(1rem,2vw,1.6rem);}
