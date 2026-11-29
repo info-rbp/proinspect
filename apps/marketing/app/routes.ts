@@ -1,5 +1,5 @@
 import { type RouteConfig, index, route } from '@react-router/dev/routes';
-import { V2_PAGES } from '../../../packages/marketing/public-sitemap-v2';
+import { V2_PAGES, V2_ALIASES } from '../../../packages/marketing/public-sitemap-v2';
 export default [
   index('routes/home.tsx'),
   route('services', 'routes/services.tsx'),
@@ -38,6 +38,7 @@ export default [
   route('properties-for-lease/:kind', 'routes/leasing-sector.tsx'),
   route('properties-for-lease/:kind/:slug', 'routes/platform-handoff.tsx', {id:'public-listing-handoff'}),
   route('contact', 'routes/contact.tsx'),
+  ...V2_ALIASES.map(p=>route(p.path.slice(1),'routes/v2-alias.tsx',{id:'v2-alias-'+p.ref})),
   ...V2_PAGES.filter(p=>p.mode==='review').map(p=>route(p.path.slice(1),'routes/v2-page.tsx',{id:'v2-'+p.ref})),
   route(':page', 'routes/information.tsx'),
   route('sitemap.xml', 'routes/sitemap.ts'),

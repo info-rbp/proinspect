@@ -1,4 +1,4 @@
-import { V2_PRIMARY, V2_SECONDARY } from '../../../../packages/marketing/public-sitemap-v2';
+import { V2_PRIMARY, V2_SECONDARY, v2ReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import {
@@ -6,7 +6,7 @@ import {
   SECONDARY_NAVIGATION,
   activePublicCategory,
 } from '../../../../packages/marketing/public-navigation';
-export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string }) {
+export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin?: string; preview?: boolean }) {
   const location = useLocation();
   const { pathname } = location;
   const mobileMenu = useRef<HTMLDetailsElement>(null);
@@ -54,7 +54,7 @@ export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string }) {
   }, [open]);
   const items = (mode: string) =>
     navItems.map((item) => {
-      const children = (standalone ? V2_SECONDARY : SECONDARY_NAVIGATION)[item.href];
+      const children = (standalone ? V2_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||!v2ReviewPath(p.href));
       const id = mode + '-' + item.href.slice(1) + '-pages';
       return (
         <div
@@ -69,7 +69,7 @@ export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string }) {
             <Link to={item.href} aria-current={current(item.href)} onClick={() => setOpen(null)}>
               {item.label}
             </Link>
-            {children && (
+            {Boolean(children?.length) && (
               <button
                 type="button"
                 className="pi-nav-toggle"
@@ -93,11 +93,11 @@ export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string }) {
               </button>
             )}
           </div>
-          {children && (
+          {Boolean(children?.length) && (
             <div className="pi-nav-submenu" id={id} hidden={open !== id}>
-              {children.map((child) => (
+              {children?.map((child) => (
                 <Link
-                  key={child.href}
+                  key={child.label+'-'+child.href}
                   to={child.href}
                   onClick={() => {
                     setOpen(null);

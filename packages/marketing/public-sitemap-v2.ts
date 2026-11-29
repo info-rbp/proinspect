@@ -2477,3 +2477,7 @@ export const v2ByPath = (path:string) => V2_PAGES.find(p=>p.path===path);
 export const v2ReviewPath = (path:string) => V2_PAGES.some(p=>p.mode==='review'&&p.path===path);
 export const V2_PRIMARY = V2_PAGES.filter(p=>p.parent===null && p.ref!=='1'&&p.ref!=='12');
 export const V2_SECONDARY = Object.fromEntries(V2_PRIMARY.map(p=>[p.href,v2Children(p.ref).map(c=>({label:c.title,href:c.href}))]));
+
+/** Alias paths preserve sitemap navigation without duplicating canonical pages. */
+export const V2_ALIASES = V2_PAGES.filter(p=>p.mode!=='review'&&p.path!==p.href&&p.path!=='/');
+export const v2EditorialPath = (path:string) => v2ReviewPath(path)||V2_ALIASES.some(p=>p.path===path);
