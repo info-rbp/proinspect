@@ -16,7 +16,7 @@ import '../../../../packages/ui/leasing.css';
 export const meta=()=>seo('Properties for Lease & Open Homes — Western Australia','Explore available residential and commercial property opportunities, shared spaces and advertised inspection and application information.','/leasing',{noindex:true});
 type Listing={id:string;kind:string;slug:string;title:string;display_address:string;suburb:string;postcode:string;price_cents:number|null;price_period:string;bedrooms:number|null;bathrooms:number|null;parking:number|null;area_sqm:number|null;available_from:string|null;application_mode:string;application_url:string|null;photo_count:number;inspection_count:number;available_inspection_count:number;next_inspection_at:string|null;demo:boolean;applicationReady:boolean|null};
 export async function loader({context,request}:LoaderFunctionArgs){
- const env=context.get(runtimeContext).env as Env;
+ const env=context.get(runtimeContext).env as Env & { PLATFORM_ORIGIN?: string };
  const url=new URL(request.url),type=leasingPropertyType(url.searchParams.get('type')),q=(url.searchParams.get('q')??'').slice(0,240);
  let rows: Omit<Listing,'demo'|'applicationReady'>[] = [];
  let unavailable=false;

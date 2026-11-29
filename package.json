@@ -26,7 +26,8 @@
     "handbook:check": "node scripts/handbook-check.mjs && node scripts/stage0-check.mjs",
     "handbook:release": "node scripts/handbook-release-readiness.mjs",
     "test:commercial-d1": "node scripts/release/commercial-isolated-d1.mjs",
-    "test:coliving-d1": "node scripts/release/co-living-isolated-d1.mjs"
+    "test:coliving-d1": "node scripts/release/co-living-isolated-d1.mjs",
+    "test:marketing-v2": "playwright test --config playwright.marketing-v2.config.ts"
   },
   "dependencies": {
     "jose": "6.2.18",
