@@ -18,6 +18,27 @@ const INITIAL_BASE = '71daee8d87109052e10141e2b3a8c01fd2c42de1';
 // This one-time transition includes the reviewed image build change and the
 // private scanner's independent source tree. The scanner Worker is NOT deployed.
 const REVIEWED_INITIAL = '9689b6c5c65a980595b05ebd178af8c02175ac4b';
+// The owner merged PR 128 after approving the design guide. Review of that
+// exact snapshot confirmed unchanged route loaders/metadata, catalogue,
+// pricing, scope and operational code. The paths below are otherwise outside
+// the routine lane. Allow only their exact reviewed blobs during the still
+// outstanding initial transition, never subsequent arbitrary route edits.
+const DESIGN_BASE = 'bfcf1969e639aea0a69978781ce83ffa9dc2db9f';
+const REVIEWED_DESIGN = '30e33aec5fc4498bab8b88f91d78b0612673ab4a';
+const DESIGN_TRANSITION_FILES = new Set([
+  'README.md',
+  'apps/marketing/app/components/page-patterns.tsx',
+  'apps/marketing/app/routes/co-working.tsx',
+  'apps/marketing/app/routes/content.tsx',
+  'apps/marketing/app/routes/help-centre.tsx',
+  'apps/marketing/app/routes/information.tsx',
+  'apps/marketing/app/routes/leasing-index.tsx',
+  'apps/marketing/app/routes/rebuild-landing.tsx',
+  'apps/marketing/app/routes/residential-service-category.tsx',
+  'apps/marketing/app/routes/residential-services.tsx',
+  'apps/marketing/app/routes/service.tsx',
+  'scripts/release/service-pages-performance.mjs',
+]);
 const BOOTSTRAP_FILES = new Set([
   '.github/workflows/production-release.yml',
   '.github/workflows/public-service-pages.yml',
@@ -53,15 +74,16 @@ const isSupport = (path) => /^tests\/browser\/[a-zA-Z0-9_-]+\.spec\.ts$/.test(pa
 // for review of trusted main. Deletions, symlinks, shared roots, loaders,
 // actions, dependencies, bindings, payments, auth, DB and scanner changes
 // default to controlled/manual. The exact initial reviewed snapshot is bounded.
-export function classifyPlatformDelta(entries, { bootstrap = false } = {}) {
+export function classifyPlatformDelta(entries, { bootstrap = false, designTransition = false } = {}) {
   const blocked = [];
   for (const entry of entries) {
     const { path, mode, unchangedFromReviewed, initialPolicyFile } = entry;
     if (mode !== '100644') { blocked.push(path); continue; }
     if (bootstrap && (unchangedFromReviewed || initialPolicyFile)) continue;
+    if (bootstrap && designTransition && DESIGN_TRANSITION_FILES.has(path) && entry.unchangedFromDesign) continue;
     if (!isPresentation(path) && !isSupport(path)) blocked.push(path);
   }
-  return { lane: blocked.length || !entries.length ? 'controlled' : 'public-platform', blocked, bootstrap };
+  return { lane: blocked.length || !entries.length ? 'controlled' : 'public-platform', blocked, bootstrap, designTransition: bootstrap && designTransition };
 }
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).trim();
 function ancestor(a, b) {
@@ -84,19 +106,22 @@ export function classifyGitDelta(base, head) {
   assert(ancestor(base, head), 'Live source is not an ancestor of candidate; controlled release required');
   const bootstrap = base === INITIAL_BASE && ancestor(REVIEWED_INITIAL, head);
   const approved = bootstrap ? new Set(changedPaths(base, REVIEWED_INITIAL)) : new Set();
+  const designTransition = bootstrap && ancestor(DESIGN_BASE, REVIEWED_DESIGN) && ancestor(REVIEWED_DESIGN, head);
+  const designApproved = designTransition ? new Set(changedPaths(DESIGN_BASE, REVIEWED_DESIGN)) : new Set();
   const entries = changedPaths(base, head).map(path => {
     const next = treeEntry(head, path);
     return {
       path,
       mode: next?.type === 'blob' ? next.mode : null,
       unchangedFromReviewed: bootstrap && approved.has(path) && sameEntry(next, treeEntry(REVIEWED_INITIAL, path)),
+      unchangedFromDesign: designTransition && DESIGN_TRANSITION_FILES.has(path) && designApproved.has(path) && sameEntry(next, treeEntry(REVIEWED_DESIGN, path)),
       // This first, owner-authorised installation of the release policy may
       // modify its named orchestration files. Subsequent policy edits do not
       // qualify for the routine lane after this initial source is deployed.
       initialPolicyFile: bootstrap && BOOTSTRAP_FILES.has(path),
     };
   });
-  return { ...classifyPlatformDelta(entries, { bootstrap }), paths: entries.map(e => e.path) };
+  return { ...classifyPlatformDelta(entries, { bootstrap, designTransition }), paths: entries.map(e => e.path) };
 }
 function stable(value) {
   if (Array.isArray(value)) return value.map(stable);
@@ -210,9 +235,20 @@ async function waitHealthy(head) {
     catch(e){ if(i===9)throw e; await delay(3000); }
   }
 }
-async function smoke(head, initial=false) {
+const DESIGN_BANDS = ['service-hero','purpose-and-scope','documented-outcome','delivery-and-preparation','guidance-and-related-services','booking-and-conversion'];
+export function assertDesignMarkup(html, path) {
+  const id=path.split('/').at(-1);
+  assert(html.includes('data-public-page="service-detail"'),'Service design missing: '+path);
+  assert.deepEqual([...html.matchAll(/data-public-band="([^"]+)"/g)].map(m=>m[1]),DESIGN_BANDS,'Service banner sequence changed: '+path);
+  assert(html.includes('href="/book/'+id+'"') && html.includes('href="/contact?service='+id+'"'),'Service booking or quote intent missing: '+path);
+  if(id==='property-condition-report'){
+    assert(html.includes('pi-pcr-preview') && html.includes('not an issued PCR, genuine customer record or approved statutory form'),'PCR illustration or disclaimer missing');
+  }
+}
+async function smoke(head, initial=false, design=false) {
   const source=await waitHealthy(head);
   const pages=['/','/residential','/commercial','/co-spaces','/maintenance','/tenants','/leasing','/subscriptions','/residential/subscriptions'];
+  if(design) pages.push('/modular','/construction','/information','/co-spaces/co-working','/residential/services/property-inspections','/services/property-condition-report','/services/routine-inspection');
   const headings={
     '/residential':'Your Property. Our Support. Your Peace of Mind.',
     '/commercial':'Commercial Spaces. Practical Solutions.',
@@ -236,6 +272,11 @@ async function smoke(head, initial=false) {
     }
     if(path==='/tenants')assert(html.includes('/open-home/check-in')&&html.includes('/rental-application/recover'),'Tenant destinations missing');
     if(path==='/')assert(/\.webp(?:["\s?,])/.test(html),'WebP brand assets absent');
+    if(design && path.startsWith('/services/')) assertDesignMarkup(html,path);
+    if(design && ['/modular','/construction','/information','/co-spaces/co-working'].includes(path)){
+      assert(html.includes('pi-editorial-hero')&&html.includes('mkt-final-cta'),'Refactored landing layout missing: '+path);
+      assert((response.headers.get('x-robots-tag')??'').includes('noindex'),'Editorial indexing gate changed: '+path);
+    }
     verified.push(path);
   }
   for(const path of ['/properties-for-lease/commercial','/commercial-application/session','/construction/new']){
@@ -313,7 +354,7 @@ export async function main(){
     if(base===head){report.status='already-active';return;}
     const risk=classifyGitDelta(base,head);
     report.classification=risk;
-    if(risk.lane!=='public-platform'){report.status='controlled-release-required';return;}
+    if(risk.lane!=='public-platform'){report.status='controlled-release-required';console.log('Controlled paths: '+risk.blocked.join(', '));return;}
     const [verify,publicPages]=await Promise.all([exactRun('verify.yml',head),exactRun('public-service-pages.yml',head)]);
     report.acceptance={verify,publicPages};
     const acceptance=evaluateEvidence({risk:risk.lane,regression:verify.jobs['local-regression'],publicPages:publicPages.conclusion==='success'?publicPages.jobs['public-pages']:publicPages.conclusion,scanner:verify.jobs['private-scanner'],verify:verify.jobs.verify,verifyComplete:verify.complete,publicComplete:publicPages.complete});
@@ -326,7 +367,7 @@ export async function main(){
     }
     const target=await findCandidate(head);
     report.candidate={versionId:target.id,bindingCount:assertCompatible(old,target,head)};
-    await promoteAndVerify({head,previous:report.previous,target:target.id,assertCurrentMain:assertMain,readDeployment:currentDeployment,deploy:activate,verify:sha=>smoke(sha,risk.bootstrap),verifyPrevious:waitHealthy,report});
+    await promoteAndVerify({head,previous:report.previous,target:target.id,assertCurrentMain:assertMain,readDeployment:currentDeployment,deploy:activate,verify:sha=>smoke(sha,risk.bootstrap,ancestor(REVIEWED_DESIGN,sha)),verifyPrevious:waitHealthy,report});
   }finally{
     writeFileSync(out+'/release.json',JSON.stringify(report,null,2)+'\n');
     console.log(JSON.stringify({status:report.status,source:report.source,previous:report.previous,candidate:report.candidate,decision:report.decision,rollback:report.rollback}));
