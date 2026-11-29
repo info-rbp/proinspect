@@ -168,7 +168,7 @@ function SubscriptionLanding({page}:{page:Landing}) {
       ]}/>
     </ServiceSection>
     <ServiceSection eyebrow="Existing subscription information" title="Explore your options." neutral>
-      <ServiceTiles items={page.resources.map((r,i)=>({title:r.title,copy:r.description,href:r.href,action:r.action,image:i===0?'residential':undefined}))}/>
+      <ServiceTiles items={page.resources.map(r=>({title:r.title,copy:r.description,href:r.href,action:r.action,icon:'report' as const}))}/>
     </ServiceSection>
     <ServiceFeature image="maintenance" reverse eyebrow="Individual services" title="Choose a service when you need it.">
       <p>Individual eligible services remain available independently of a subscription. Sign in for applicable pricing or request a quote; scope and availability must be confirmed.</p>

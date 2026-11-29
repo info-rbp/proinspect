@@ -80,9 +80,12 @@ jobs:
         run: |
           pnpm local:init --test-fixtures
           pnpm exec playwright install --with-deps chromium
+      # The complete operational suite uses local development fixtures and
+      # dev-only source imports for offline recovery. Built-app public browser
+      # acceptance remains mandatory in public-service-pages.yml.
       - name: Browser acceptance and responsive screenshots
         env:
-          PROINSPECT_BROWSER_PREVIEW: '1'
+          PROINSPECT_BROWSER_PREVIEW: '0'
         run: |
           pnpm test:browser
           node scripts/release/temporary-rental-browser.mjs

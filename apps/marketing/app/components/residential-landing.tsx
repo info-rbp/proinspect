@@ -129,7 +129,7 @@ export function ResidentialLanding() {
           ]}
         />
       </ServiceSection>
-      <ServiceFaq questions={questions}/>
+      <ServiceFaq questions={questions}><Link className="button secondary" to="/help-centre">Visit Our Help Centre <span aria-hidden="true">→</span></Link></ServiceFaq>
       <ServiceCta eyebrow="Ready for the next step?" title="Let’s Get Started Now." copy="Sign up for a free account today, add your authorised property and explore the services available to you." label="Sign Up Today" href="/client"/>
     </>
   );

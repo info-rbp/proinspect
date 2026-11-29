@@ -296,3 +296,9 @@
 .site .pi-deep .mkt-report-preview,.site .pi-deep .mkt-report-preview p,.site .pi-deep .pi-pcr-preview,.site .pi-deep .pi-pcr-preview h3,.site .pi-deep .pi-pcr-preview p,.site .pi-deep .pi-pcr-preview .eyebrow {color:#163e42;}
 .site .pi-solution-photo .pi-solution-content {box-sizing:border-box;}
 .site .pi-solution-grid:has(.pi-solution-photo) {gap:clamp(1rem,2vw,1.6rem);}
+
+.site .mkt-cta-inner .actions {min-width:0;flex-wrap:wrap;}
+.site .mkt-cta-inner .actions .button {white-space:normal;max-width:100%;}
+.site .pi-service-detail .pi-deep .mkt-report-preview .mkt-report-subtitle {color:#163e42;}
+.site .pi-solution-grid-thirds:has(.pi-solution-photo) .pi-solution-image {aspect-ratio:1.45;}
+@media(max-width:760px){.site .pi-solution-grid:has(.pi-solution-photo) {grid-template-columns:minmax(0,1fr);}.site .pi-solution-grid-thirds:has(.pi-solution-photo) .pi-solution-image {aspect-ratio:1.65;}}

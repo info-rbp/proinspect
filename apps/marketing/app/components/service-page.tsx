@@ -215,9 +215,9 @@ export function ServiceFaq({ questions, title = 'Your questions, answered.', chi
           <p>
             Find more guidance in our <Link to="/help-centre">Help Centre</Link>.
           </p>
+          {children}
         </div>
         <MarketingFaq questions={questions} />
-        {children}
       </div>
     </section>
   );
