@@ -1,9 +1,9 @@
 # ProInspect public website design guide
 
-**Version:** 1.0 — 29 November 2026  
-**Status:** Owner-endorsed landing-page design direction; additional page-type patterns and PCR example proposed for review.  
+**Version:** 1.1 — 29 November 2026  
+**Status:** Owner-authorised application design reference. The refactor is subject to repository review and release acceptance.  
 **Frozen reference:** `main` at `bfcf1969e639aea0a69978781ce83ffa9dc2db9f`.  
-**Scope:** Design documentation only. This guide is a reference for subsequent application design and review. It does not approve a release, change existing pages, activate a service, establish a price, or alter permissions, legal duties, provider settings or production resources.
+**Scope:** Governing public website presentation and review standard. The implementation applies this guide to existing public pages while preserving catalogue identities, availability, pricing, legal duties, workflow permissions and operational release controls. This guide does not approve production activation.
 
 ## 1. Governing design approach
 
@@ -85,7 +85,7 @@ Keep primary actions consistent through hero and closing band. Use correct servi
 **Existing canonical URL:** `/services/property-condition-report`  
 **Discovery:** Home → Residential → Property Inspections → PCR (existing catalogue link). Maintain actual catalogue/family breadcrumb links Home → Services → Inspections → Property Condition Report (PCR) unless separately approved.  
 **Audience:** Residential landlords and authorised property managers preparing an incoming tenancy condition record.  
-**Design status:** Proposed target layout and copy direction; no runtime implementation is part of this document.
+**Design status:** Reference implementation in the common individual service route. The PCR example uses existing approved imagery and a synthetic room-entry preview; dedicated photographic assets require separate review.
 
 ### Banner 01 — Hero (white/neutral, two columns)
 - Eyebrow: Residential property inspections.
@@ -134,7 +134,7 @@ Show a compact preparation checklist. Do not promise a fixed duration, turnaroun
 
 ### Map from existing implementation
 
-The existing common service template already provides hero, assurance strip, scope cards, explanation/at-a-glance, generic recorded-outcome preview, delivery steps, preparation, FAQ, examples, booking terms, related services and CTA. Preserve the information and route behaviour while regrouping into the six-band editorial framework. A future implementation may provide service-specific imagery and richer PCR-specific illustrative evidence; it must not modify the actual reporting or tenancy workflows without separate approval.
+The shared service detail route reuses EditorialHero, ServiceSection, ServiceFeature, ServiceProcess, ServiceTiles, MarketingFaq and ServiceCta. The six bands are marked by data-public-band and retain source catalogue, scope, editorial, examples, booking and related-service definitions. PCR-specific steps and a labelled synthetic room record illustrate the intended outcome; no actual reporting or tenancy workflow changes.
 
 ## 6. Design acceptance checklist
 
@@ -154,4 +154,4 @@ The existing common service template already provides hero, assurance strip, sco
 - [Example reports](../apps/marketing/app/routes/example-reports.tsx), [booking intent](../apps/platform/app/routes/booking-intent.tsx), [residential policy](../packages/domain/residential-policy.ts).
 - [Controlled production release](PRODUCTION_RELEASE_POLICY.md).
 
-No application, route, permission, database, payment, deployment or configuration change is authorised by this guide. Proposed additional page patterns remain subject to owner review before application changes.
+The owner has authorised applying this presentation guide to public pages. Operational workflow, permission, database, payment, deployment and configuration changes require separate approval. Main and production activation remain subject to review and release acceptance.

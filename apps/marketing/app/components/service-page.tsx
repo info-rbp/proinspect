@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { BrandImage, type BrandImageKey } from './brand-image';
 import { MarketingFaq } from './page-patterns';
 import {
@@ -43,6 +43,7 @@ export function ServiceSection({
   intro,
   children,
   neutral = false,
+  band,
 }: {
   id?: string;
   eyebrow: string;
@@ -50,16 +51,20 @@ export function ServiceSection({
   intro?: string;
   children: ReactNode;
   neutral?: boolean;
+  band?: string;
 }) {
+  const headingId = useId();
   return (
     <section
       id={id}
+      aria-labelledby={headingId}
+      data-public-band={band}
       className={'mkt-section pi-editorial-section' + (neutral ? ' pi-neutral' : '')}
     >
       <div className="site-container">
         <div className="pi-section-heading">
           <p className="eyebrow">{eyebrow}</p>
-          <h2>{title}</h2>
+          <h2 id={headingId}>{title}</h2>
           {intro && <p>{intro}</p>}
         </div>
         {children}
@@ -73,6 +78,7 @@ export type ServiceTile = {
   href?: string;
   action?: string;
   icon?: ServiceIconName;
+  image?: BrandImageKey;
 };
 export function ServiceTiles({ items }: { items: ServiceTile[] }) {
   return (
@@ -80,16 +86,18 @@ export function ServiceTiles({ items }: { items: ServiceTile[] }) {
       className={'pi-solution-grid' + (items.length % 3 === 0 ? ' pi-solution-grid-thirds' : '')}
     >
       {items.map((item) => (
-        <article className="pi-solution-tile" key={item.title}>
-          <ServiceIcon name={item.icon} />
-          <h3>{item.title}</h3>
-          <p>{item.copy}</p>
-          {item.href && (
-            <Link className="pi-inline-link" to={item.href}>
-              {item.action || item.title}
-              <span aria-hidden="true">↗</span>
-            </Link>
-          )}
+        <article className={'pi-solution-tile' + (item.image ? ' pi-solution-photo' : '')} key={item.title}>
+          {item.image ? <BrandImage name={item.image} className="pi-solution-image" sizes="(max-width: 760px) 94vw, (max-width: 1320px) 47vw, 630px" /> : <ServiceIcon name={item.icon} />}
+          <div className="pi-solution-content">
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+            {item.href && (
+              <Link className="pi-inline-link" to={item.href}>
+                {item.action || item.title}
+                <span aria-hidden="true">↗</span>
+              </Link>
+            )}
+          </div>
         </article>
       ))}
     </div>
@@ -98,20 +106,27 @@ export function ServiceTiles({ items }: { items: ServiceTile[] }) {
 export function ServiceFeature({
   id,
   image,
+  media,
+  tone = 'neutral',
+  band,
   eyebrow,
   title,
   children,
   reverse = false,
 }: {
   id?: string;
-  image: BrandImageKey;
+  image?: BrandImageKey;
+  media?: ReactNode;
+  tone?: 'neutral' | 'deep' | 'white';
+  band?: string;
   eyebrow: string;
   title: string;
   children: ReactNode;
   reverse?: boolean;
 }) {
+  const headingId = useId();
   return (
-    <section id={id} className="mkt-section pi-editorial-section pi-neutral">
+    <section id={id} data-public-band={band} aria-labelledby={headingId} className={'mkt-section pi-editorial-section' + (tone === 'white' ? '' : ' pi-' + tone)}>
       <div
         className={
           'site-container pi-residential-feature' +
@@ -119,11 +134,11 @@ export function ServiceFeature({
         }
       >
         <div className="pi-residential-feature-image">
-          <BrandImage name={image} />
+          {media ?? (image ? <BrandImage name={image} /> : null)}
         </div>
         <div className="pi-residential-feature-content">
           <p className="eyebrow">{eyebrow}</p>
-          <h2>{title}</h2>
+          <h2 id={headingId}>{title}</h2>
           {children}
         </div>
       </div>
@@ -139,6 +154,7 @@ export function SubscriptionFeature({
     <ServiceFeature
       id="subscription-support"
       image="subscription-care"
+      reverse
       eyebrow="Subscription support"
       title={
         kind === 'co-spaces'
@@ -179,18 +195,29 @@ export function SubscriptionFeature({
     </ServiceFeature>
   );
 }
-export function ServiceFaq({ questions }: { questions: [string, string][] }) {
+export function ServiceProcess({ steps, className = '' }: { steps: readonly { title: string; copy: ReactNode }[]; className?: string }) {
+  return <ol className={'pi-process-list ' + (steps.length === 4 ? 'pi-care-process ' : '') + className}>
+    {steps.map((step, i) => <li key={step.title}>
+      <span className="pi-step-number">{String(i + 1).padStart(2, '0')}</span>
+      <h3>{step.title}</h3><p>{step.copy}</p>
+    </li>)}
+  </ol>;
+}
+
+export function ServiceFaq({ questions, title = 'Your questions, answered.', children }: { questions: [string, string][]; title?: string; children?: ReactNode }) {
+  const headingId = useId();
   return (
-    <section className="mkt-section pi-editorial-section" id="questions">
+    <section className="mkt-section pi-editorial-section" id="questions" aria-labelledby={headingId}>
       <div className="site-container pi-faq-layout">
         <div>
           <p className="eyebrow">Good to know</p>
-          <h2>Your questions, answered.</h2>
+          <h2 id={headingId}>{title}</h2>
           <p>
             Find more guidance in our <Link to="/help-centre">Help Centre</Link>.
           </p>
         </div>
         <MarketingFaq questions={questions} />
+        {children}
       </div>
     </section>
   );
@@ -200,24 +227,36 @@ export function ServiceCta({
   copy,
   label = 'Discuss your requirements',
   href = '/contact',
+  secondary,
+  eyebrow = 'Your next step',
+  band,
+  children,
 }: {
   title: string;
   copy: string;
   label?: string;
   href?: string;
+  secondary?: { label: string; href: string };
+  eyebrow?: string;
+  band?: string;
+  children?: ReactNode;
 }) {
+  const headingId = useId();
   return (
-    <section className="mkt-final-cta">
+    <section data-public-band={band} className="mkt-final-cta" aria-labelledby={headingId}>
       <div className="site-container mkt-cta-inner">
         <div>
-          <p className="eyebrow">Your next step</p>
-          <h2>{title}</h2>
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 id={headingId}>{title}</h2>
           <p>{copy}</p>
+          {children}
         </div>
-        <Link className="button mkt-button-light" to={href}>
-          {label}
-          <span aria-hidden="true">→</span>
-        </Link>
+        <div className="actions">
+          <Link className="button mkt-button-light" to={href}>
+            {label} <span aria-hidden="true">→</span>
+          </Link>
+          {secondary && <Link className="button mkt-button-outline-light" to={secondary.href}>{secondary.label}</Link>}
+        </div>
       </div>
     </section>
   );

@@ -5,8 +5,11 @@ import { RELATED_SERVICE_IDS, SERVICE_EXAMPLES } from '../../../../packages/mark
 import { serviceScopeFor } from '../../../../packages/marketing/service-scopes';
 import { Link, useLoaderData, useOutletContext, type LoaderFunctionArgs, type MetaFunction } from 'react-router';
 import { findService, SERVICE_SEEDS, FAMILIES } from '../../../../packages/service-catalogue/index';
-import { IllustrativeReport, MarketingCta, PropertyArtwork } from '../components/marketing-ui';
+import { IllustrativeReport } from '../components/marketing-ui';
 import { MarketingFaq } from '../components/page-patterns';
+import { EditorialHero } from '../components/editorial';
+import { ServiceSection, ServiceFeature, ServiceTiles, ServiceProcess, ServiceCta, ServiceIcon } from '../components/service-page';
+import type { BrandImageKey } from '../components/brand-image';
 import { seo } from '../lib/seo';
 
 export function loader({ params }: LoaderFunctionArgs) {
@@ -57,228 +60,125 @@ const generalFaq: [string, string][] = [
   ['How do access and supporting documents work?', 'Provide the authorised access arrangements and relevant context as part of the instruction. Do not submit private entry codes through a public enquiry.'],
 ];
 
+
+const pcrSteps: [string, string, string][] = [
+  ['01', 'Provide property details', 'Share the property, tenancy and relevant inventory details.'],
+  ['02', 'Confirm arrangements', 'Agree the instruction, lawful access, timing, scope and applicable fees.'],
+  ['03', 'Document the property', 'Record the agreed accessible areas, nominated fixtures and visible incoming condition.'],
+  ['04', 'Review the issued record', 'The appropriate record is reviewed and issued through the authorised process. The responsible party manages statutory issue and tenant response.'],
+];
+const pcrFaq: [string, string][] = [
+  ['What is the difference between a PCR and a routine inspection?', 'A PCR establishes the incoming visible condition at the start of a tenancy. A routine inspection records visible condition during a tenancy. They serve different purposes.'],
+  ['Does a PCR decide responsibility or a bond deduction?', 'No. A condition record supplies evidence for the responsible parties and applicable tenancy process. It does not determine legal responsibility, repair liability or bond deductions.'],
+];
+const heroImages: Partial<Record<string, BrandImageKey>> = {
+  'property-condition-report': 'leasing',
+  'routine-inspection': 'residential',
+  'pre-vacate-inspection': 'leasing',
+  'final-exit-inspection': 'leasing',
+  'maintenance-attendance': 'maintenance',
+  'completed-works-inspection': 'maintenance',
+  'follow-up-reinspection': 'maintenance',
+  'property-meeting': 'residential',
+  'contractor-access-attendance': 'maintenance',
+  'key-handover-collection': 'subscription-care',
+  'other-custom-appointment': 'innovation',
+};
+
+function PcrPreview() {
+  return <div className="pi-pcr-preview" aria-label="Illustrative condition record, not an issued report">
+    <p className="eyebrow">Illustrative example only</p>
+    <h3>Incoming condition record</h3>
+    <p className="pi-pcr-preview-meta">Example room: Kitchen · Item: Walls</p>
+    <div className="pi-pcr-photo-placeholder"><ServiceIcon name="report"/><span>Sample photograph area</span></div>
+    <dl><dt>Example observation</dt><dd>Visible scuff marks near the doorway.</dd><dt>Record context</dt><dd>Incoming condition — date recorded at attendance</dd><dt>Supporting evidence</dt><dd>Relevant photographs and room-by-room observations</dd></dl>
+    <p className="pi-pcr-preview-note">Synthetic demonstration — not an issued PCR, genuine customer record or approved statutory form.</p>
+  </div>;
+}
+
 export default function ServicePage() {
   const { service: s, related, scope, editorial, examples } = useLoaderData<typeof loader>();
   const { appOrigin } = useOutletContext<{ appOrigin: string }>();
   const routine = s.id === 'routine-inspection';
+  const pcr = s.id === 'property-condition-report';
   const focus = SERVICE_FOCUS[s.id];
-  return (
-    <>
-      <header className={'mkt-detail-hero' + (routine ? ' mkt-routine-hero' : '')}>
-        <div className="site-container">
-          <nav className="breadcrumbs mkt-breadcrumbs" aria-label="Breadcrumb">
-            <Link to="/">Home</Link><span aria-hidden="true">/</span>
-            <Link to="/services">Services</Link><span aria-hidden="true">/</span>
-            <Link to={'/services/category/' + s.family}>{FAMILIES[s.family].name}</Link>
-            <span aria-hidden="true">/</span><span aria-current="page">{s.name}</span>
-          </nav>
-          <div className="mkt-detail-hero-grid">
-            <div>
-              <p className="eyebrow">{FAMILIES[s.family].name}</p>
-              <h1>{s.name}</h1>
-              <p className="mkt-hero-lead">{editorial.lead}</p>
-              <div className="actions">
-                <a className="button" href={appOrigin + '/book/' + s.id}>Sign in to view pricing <span aria-hidden="true">→</span></a>
-                <Link className="button secondary" to={'/contact?service=' + s.id}>Request a quote</Link>
-              </div>
-              <p className="mkt-booking-note">{PRIVATE_SERVICE_PRICING} A request or quotation does not reserve an appointment until confirmed.</p>
-            </div>
-            <div className="mkt-detail-visual">
-              <PropertyArtwork slot="service-hero" kind={s.sectors.includes('commercial') && !s.sectors.includes('residential') ? 'commercial' : s.sectors.includes('strata-building') && !s.sectors.includes('residential') ? 'strata' : 'residential'} />
-              <div className="mkt-detail-visual-tag">Property attendance <span aria-hidden="true">·</span> Recorded outcome</div>
-            </div>
-          </div>
+  const booking = appOrigin.replace(/\/$/, '') + '/book/' + s.id;
+  const quote = '/contact?service=' + s.id;
+  const steps = pcr ? pcrSteps : routine ? routineSteps : generalSteps;
+  const questions: [string, string][] = [[editorial.question, editorial.answer], ...(routine ? routineFaq : pcr ? [...pcrFaq, ...generalFaq] : generalFaq)];
+  return <div className="pi-service-detail" data-public-page="service-detail">
+    <EditorialHero
+      band="service-hero"
+      eyebrow={pcr ? 'Residential property inspections' : FAMILIES[s.family].name}
+      title={s.name}
+      benefit={pcr ? "Start the tenancy with a clear record of your property's condition." : undefined}
+      intro={editorial.lead}
+      image={heroImages[s.id] ?? 'residential'}
+      breadcrumbs={[{label:'Services',to:'/services'},{label:FAMILIES[s.family].name,to:'/services/category/'+s.family},{label:s.name}]}
+      primary={{label:'Sign in to view pricing',to:booking}}
+      secondary={{label:'Request a quote',to:quote}}
+      qualification={PRIVATE_SERVICE_PRICING + ' A request or quotation does not reserve an appointment until confirmed.'}
+    />
+    <ServiceSection id="service-scope" band="purpose-and-scope" neutral eyebrow="The service explained"
+      title={pcr ? 'A clear starting point for your tenancy.' : 'What is ' + s.name + '?'}
+      intro={pcr ? 'Understand the incoming visible condition of the property, fixtures and nominated inventory.' : editorial.lead}>
+      <div className="pi-introduction pi-service-scope-intro">
+        <div><h3>Purpose and responsibilities</h3><p>{editorial.distinction}</p>
+          {(routine||pcr) && <Link className="pi-inline-link" to="/resources/routine-inspection-vs-pcr">Routine inspection or PCR? Compare the services <span aria-hidden="true">↗</span></Link>}
+          <p><Link className="pi-inline-link" to={quote}>Discuss the scope <span aria-hidden="true">↗</span></Link></p>
         </div>
-      </header>
-
-      <section className="mkt-service-highlights">
-        <div className="site-container mkt-assurance-items">
-          <span>Defined service scope</span><span>Authorised property access</span>
-          <span>Visible-condition observations</span><span>Recorded outcome</span>
+        <aside className="mkt-at-glance"><p className="eyebrow">At a glance</p><h3>Who this is for</h3><p>{editorial.audience}</p><h3>What to prepare</h3><p>{editorial.preparation}</p></aside>
+      </div>
+      {scope && <>
+        <h3 className="pi-service-subheading">Inclusions, exclusions and deliverables.</h3>
+        <p>Indicative guidance only. The accepted instruction specifies the actual areas, output, access and any applicable fees.</p>
+        <div className="pi-scope-grid">
+          {[
+            {title:'Typical activities',items:scope.included},
+            {title:'Not included unless separately agreed',items:scope.excluded},
+            {title:'Intended deliverables',items:scope.deliverables},
+          ].map(group=><article className="mkt-related-card" key={group.title}><ServiceIcon/><h3>{group.title}</h3><ul className="mkt-check-list">{group.items.map(item=><li key={item}>{item}</li>)}</ul></article>)}
         </div>
-      </section>
-
-      {scope && (
-        <section className="section mkt-section mkt-stone" aria-labelledby="service-scope-heading">
-          <div className="site-container">
-            <div className="mkt-section-heading">
-              <div><p className="eyebrow">The intended service</p><h2 id="service-scope-heading">Inclusions, exclusions and deliverables.</h2></div>
-              <p>Indicative guidance only. The accepted instruction specifies the actual areas, output, access and any applicable fees.</p>
-            </div>
-            <div className="grid-3">
-              <article className="mkt-related-card">
-                <h3>Typical activities</h3>
-                <ul className="mkt-check-list">{scope.included.map((item) => <li key={item}>{item}</li>)}</ul>
-              </article>
-              <article className="mkt-related-card">
-                <h3>Not included unless separately agreed</h3>
-                <ul className="mkt-check-list">{scope.excluded.map((item) => <li key={item}>{item}</li>)}</ul>
-              </article>
-              <article className="mkt-related-card">
-                <h3>Intended deliverables</h3>
-                <ul className="mkt-check-list">{scope.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
-              </article>
-            </div>
-            <p className="mkt-section-footnote">{SERVICE_COVERAGE} No technical certification, legal determination or guaranteed timing is implied by general attendance. Statutory reporting requirements are confirmed for the relevant instruction.</p>
-          </div>
-        </section>
-      )}
-
-      {routine ? (
-        <>
-          <section className="section mkt-section">
-            <div className="site-container mkt-service-intro-grid">
-              <div>
-                <p className="eyebrow">The service explained</p>
-                <h2>What is a Routine Inspection?</h2>
-                <p>A routine inspection is an agreed attendance to observe a rental property's visible condition and identify matters that may need follow-up.</p>
-                <p>It is designed to create a useful point-in-time record for the authorised owner or manager. It is not a specialist building assessment, a repair service, or a determination of a tenant's legal responsibilities.</p>
-                <Link className="mkt-text-link" to="/resources/routine-inspection-vs-pcr">Routine inspection or PCR? Compare the services <span aria-hidden="true">↗</span></Link>
-              </div>
-              <aside className="mkt-at-glance">
-                <p className="eyebrow">At a glance</p>
-                <h3>Commonly requested by</h3>
-                <ul><li>Self-managing private landlords</li><li>Professional property management firms</li></ul>
-                <div className="mkt-aside-divider" />
-                <h3>You'll need to provide</h3>
-                <p>{editorial.preparation}</p>
-                <div className="mkt-aside-divider" />
-                <Link to={'/contact?service=' + s.id}>Not sure about the scope? Ask us <span aria-hidden="true">↗</span></Link>
-              </aside>
-            </div>
-          </section>
-          <section className="section mkt-section mkt-report-section">
-            <div className="site-container mkt-proof-grid">
-              <div className="mkt-proof-copy">
-                <p className="eyebrow">The documented result</p>
-                <h2>See what a useful inspection record can contain.</h2>
-                <p>A clearly organised record helps you understand what was observed and which items may require a separate decision or instruction.</p>
-                <ul className="mkt-check-list"><li>Identified property and agreed attendance scope</li><li>Location-based observations where applicable</li><li>Supporting photographic evidence where relevant</li><li>Matters identified for customer review</li></ul>
-                <p className="mkt-image-disclosure">Illustrative example only. Not a genuine customer record, issued report, or promise of a fixed report format.</p>
-              </div>
-              <div className="mkt-report-display"><IllustrativeReport /></div>
-            </div>
-          </section>
-          <section className="section mkt-section mkt-process-section">
-            <div className="site-container">
-              <div className="mkt-section-heading"><div><p className="eyebrow">How the visit works</p><h2>A clear path from instruction to result.</h2></div></div>
-              <ol className="mkt-steps">{routineSteps.map(([n, title, body]) => <li key={n}><span className="mkt-step-number">{n}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
-            </div>
-          </section>
-          <section className="section mkt-section">
-            <div className="site-container mkt-detail-two-col">
-              <div><p className="eyebrow">Before the visit</p><h2>Help us prepare for the property.</h2><p>Supply confirmed authorised access, any entry restrictions, specific concerns and relevant records. Access arrangements must comply with applicable requirements and the accepted instruction.</p></div>
-              <div><p className="eyebrow">After the visit</p><h2>Observations. Then informed action.</h2><p>The issued record helps the authorised customer consider next steps. Any repair, specialist inspection or return attendance is a separate decision and must be arranged independently.</p></div>
-            </div>
-          </section>
-          <section className="section mkt-section mkt-stone">
-            <div className="site-container mkt-faq-grid">
-              <div><p className="eyebrow">Common questions</p><h2>Before you arrange a Routine Inspection.</h2><Link className="mkt-text-link" to="/resources/routine-inspection-vs-pcr">Compare inspection types <span aria-hidden="true">↗</span></Link></div>
-              <div className="mkt-faq-list">{[[editorial.question,editorial.answer],...routineFaq].map(([q, a]) => <details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>
-            </div>
-          </section>
-        </>
-      ) : (
-        <>
-          <section className="section mkt-section">
-            <div className="site-container mkt-service-intro-grid">
-              <div>
-                <p className="eyebrow">The service explained</p>
-                <h2>What is {s.name}?</h2>
-                <p>{editorial.lead}</p>
-                <p>{editorial.distinction}</p>
-                <Link className="mkt-text-link" to={'/contact?service=' + s.id}>Discuss the scope <span aria-hidden="true">↗</span></Link>
-              </div>
-              <aside className="mkt-at-glance">
-                <p className="eyebrow">At a glance</p>
-                <h3>Who this is for</h3><p>{editorial.audience}</p>
-                <div className="mkt-aside-divider" />
-                <h3>What to prepare</h3>
-                <p>{editorial.preparation}</p>
-                <div className="mkt-aside-divider" />
-                <p>Online requests are not confirmed bookings until accepted.</p>
-                <a className="button" href={appOrigin + '/book/' + s.id}>Arrange this service <span aria-hidden="true">→</span></a>
-              </aside>
-            </div>
-          </section>
-          <section className="section mkt-section mkt-report-section">
-            <div className="site-container mkt-proof-grid">
-              <div className="mkt-proof-copy">
-                <p className="eyebrow">The documented outcome</p>
-                <h2>Know what the attendance is intended to produce.</h2>
-                <p>{focus?.[2] ?? 'The agreed attendance produces an appropriate service record within its defined scope.'}</p>
-                <ul className="mkt-check-list">
-                  <li>The instruction and relevant property context are identified</li>
-                  <li>Agreed tasks and relevant observations are recorded</li>
-                  <li>Matters needing review can inform a separately authorised next step</li>
-                  <li>An issued result is linked to the relevant authorised property account</li>
-                </ul>
-              </div>
-              <div className="mkt-callout-panel mkt-service-record-preview">
-                <span className="mkt-card-number">ILLUSTRATIVE SERVICE OUTCOME</span>
-                <h3>{s.name}</h3>
-                <div className="mkt-service-record-line"><span>Focus</span><strong>{focus?.[0] ?? s.summary}</strong></div>
-                <div className="mkt-service-record-line"><span>Preparation</span><strong>{focus?.[1] ?? 'Agreed property and access details'}</strong></div>
-                <div className="mkt-service-record-line"><span>Intended record</span><strong>{focus?.[2] ?? 'A documented service outcome'}</strong></div>
-                <p className="mkt-image-disclosure">Sample report layout. Issued records reflect the agreed service and actual property observations.</p>
-              </div>
-            </div>
-          </section>
-          <section className="section mkt-section mkt-process-section">
-            <div className="site-container">
-              <div className="mkt-section-heading"><div><p className="eyebrow">How the service works</p><h2>From instruction to an issued record.</h2></div></div>
-              <ol className="mkt-steps">{generalSteps.map(([n, title, body]) => <li key={n}><span className="mkt-step-number">{n}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
-            </div>
-          </section>
-          <section className="section mkt-section">
-            <div className="site-container mkt-detail-two-col">
-              <div><p className="eyebrow">Before the visit</p><h2>Prepare the property instruction.</h2><p>{editorial.preparation}</p></div>
-              <div><p className="eyebrow">What this service does not decide</p><h2>Keep the right responsibilities clear.</h2><p>{editorial.distinction}</p></div>
-            </div>
-          </section>
-          <section className="section mkt-section mkt-stone">
-            <div className="site-container mkt-faq-grid">
-              <div><p className="eyebrow">Common questions</p><h2>What to know before arranging this service.</h2></div>
-              <MarketingFaq questions={[[editorial.question, editorial.answer], ...generalFaq]} />
-            </div>
-          </section>
-        </>
-      )}
-
-      {examples.length > 0 && <section className="section mkt-section">
-        <div className="site-container">
-          <div className="mkt-section-heading"><div><p className="eyebrow">Common uses</p><h2>When this service can help.</h2></div>
-            <p>Examples describe suitable requests, not guaranteed reports or unlimited attendance.</p></div>
-          <div className="mkt-editorial-grid">{examples.map((example, i) => <article key={example} className="mkt-editorial-panel">
-            <span className="mkt-card-number">{String(i+1).padStart(2,'0')}</span><h3>Example {i+1}</h3><p>{example}</p></article>)}</div>
-          <p className="mkt-section-footnote">Report format, photographic coverage, delivery and specialist work are confirmed for the accepted instruction.</p>
-        </div>
-      </section>}
-      <section className="section mkt-section mkt-stone" aria-labelledby="service-booking-pricing">
-        <div className="site-container mkt-callout-grid">
-          <div>
-            <p className="eyebrow">Booking, fees and availability</p>
-            <h2 id="service-booking-pricing">Know the next step before you commit.</h2>
-            <p>ProInspect reviews the property, agreed service scope, authorised access and location before confirming applicable fees or a visit. The catalogue is not a fixed-price quotation, and an enquiry does not reserve an appointment.</p>
-            <p>We focus on Western Australian property work. Coverage of a particular suburb, appointment time and report delivery requirements must be confirmed for the instruction.</p>
-            <div className="actions">
-              <a className="button" href={appOrigin + '/book/' + s.id}>See booking options <span aria-hidden="true">→</span></a>
-              <Link className="button secondary" to={'/contact?service=' + s.id}>Request scope or pricing</Link>
-            </div>
-          </div>
-          <div className="mkt-callout-panel">
-            <span className="mkt-card-number">WAYS TO ARRANGE THE SERVICE</span>
-            <h3>One-off instruction</h3>
-            <p>You can enquire about or book a single eligible service without committing to an ongoing plan. The applicable price or quote, access and date are confirmed before acceptance.</p>
-            <h3>Existing account or subscription</h3>
-            <p>Sign in to use your authorised property workspace. Included services depend on the account's existing approved entitlements and appointment availability.</p>
-            <p className="mkt-image-disclosure">No new paid subscription is created simply by enquiring or opening an account.</p>
-          </div>
-        </div>
-      </section>
-
-      {related.length > 0 && <section className="section mkt-section mkt-related-section"><div className="site-container"><div className="mkt-section-heading"><div><p className="eyebrow">Explore further</p><h2>Related property services.</h2></div><Link className="mkt-text-link" to="/services">All services <span aria-hidden="true">↗</span></Link></div><div className="grid-3">{related.map((r) => <article className="mkt-related-card" key={r.id}><p className="mkt-kicker">{FAMILIES[r.family].name}</p><h3>{r.name}</h3><p>{r.summary}</p><Link className="mkt-text-link" to={'/services/' + r.id}>Explore service <span aria-hidden="true">↗</span></Link></article>)}</div></div></section>}
-      <MarketingCta title={routine ? 'Ready to arrange a Routine Inspection?' : 'Ready to discuss your property task?'} description="Share the service and property requirements. Timing, access and any fees are confirmed before an attendance is accepted." appOrigin={appOrigin} serviceId={s.id} />
-    </>
-  );
+      </>}
+      <p className="mkt-section-footnote">{SERVICE_COVERAGE} No technical certification, legal determination or guaranteed timing is implied by general attendance. Statutory reporting requirements are confirmed for the relevant instruction.</p>
+    </ServiceSection>
+    <ServiceFeature id="service-outcome" band="documented-outcome" tone="deep" eyebrow="The documented outcome"
+      title={pcr ? 'A useful starting point for the life of the tenancy.' : routine ? 'See what a useful inspection record can contain.' : 'Know what the attendance is intended to produce.'}
+      media={pcr ? <PcrPreview/> : routine ? <IllustrativeReport/> : <div className="pi-pcr-preview mkt-service-record-preview"><p className="eyebrow">Illustrative service outcome</p><h3>{s.name}</h3><dl><dt>Focus</dt><dd>{focus?.[0] ?? s.summary}</dd><dt>Preparation</dt><dd>{focus?.[1] ?? 'Agreed property and access details'}</dd><dt>Intended record</dt><dd>{focus?.[2] ?? 'A documented service outcome'}</dd></dl><p className="pi-pcr-preview-note">Sample layout only. Issued records reflect the agreed service and actual observations.</p></div>}>
+      <p>{focus?.[2] ?? 'The agreed attendance produces an appropriate service record within its defined scope.'}</p>
+      <ul className="mkt-check-list pi-service-outcome-list">
+        <li>The instruction and relevant property context are identified</li>
+        <li>Agreed tasks and location-based observations are recorded</li>
+        {(pcr||routine) && <li>Supporting photographs where relevant</li>}
+        <li>Matters needing review can inform separately authorised next steps</li>
+        <li>Issued results are linked to the relevant authorised property account</li>
+      </ul>
+      {routine && <p>Illustrative example only. Not a genuine customer record, issued report, or promise of a fixed report format.</p>}
+      {pcr && <p>The example is not an approved statutory form. Tenant review and response are recorded separately through the applicable process.</p>}
+      <Link className="pi-inline-link" to="/example-reports">View example reports <span aria-hidden="true">↗</span></Link>
+      {(pcr||routine) && <p><Link className="pi-inline-link" to="/resources/routine-inspection-vs-pcr">Compare inspection types <span aria-hidden="true">↗</span></Link></p>}
+    </ServiceFeature>
+    <ServiceSection id="service-process" band="delivery-and-preparation" eyebrow="How the service works" title={pcr ? 'From instruction to completed condition record.' : 'From instruction to an issued record.'}>
+      <ServiceProcess steps={steps.map(([,title,copy])=>({title,copy}))}/>
+      <div className="pi-service-preparation pi-introduction">
+        <div><h3>Before the visit</h3><p>{editorial.preparation}</p><p>Confirm authorised access, relevant records, any restrictions and the intended outcome. Keep private entry codes out of public enquiries.</p></div>
+        <div><h3>After the visit</h3><p>{editorial.distinction}</p><p>Any repair, specialist work or return attendance needs a separate decision and instruction.</p></div>
+      </div>
+    </ServiceSection>
+    <ServiceSection id="service-guidance" band="guidance-and-related-services" neutral eyebrow="Common questions" title={'What to know before arranging this service.'}>
+      <div className="pi-faq-layout"><div><h3>Your questions, answered.</h3><p>Find more guidance in the <Link to="/help-centre">Help Centre</Link>.</p></div><MarketingFaq questions={questions}/></div>
+      {examples.length>0 && <><h3 className="pi-service-subheading">When this service can help.</h3><ServiceTiles items={examples.map((copy,i)=>({title:'Example '+(i+1),copy,icon:'report'}))}/><p className="mkt-section-footnote">Examples describe suitable requests, not guaranteed reports or unlimited attendance. Report format, photographic coverage, delivery and specialist work are confirmed for the accepted instruction.</p></>}
+      {related.length>0 && <><h3 className="pi-service-subheading">Related property services.</h3><ServiceTiles items={related.map(r=>({title:r.name,copy:r.summary,href:'/services/'+r.id,action:'Explore '+r.name,image:heroImages[r.id]??'residential'}))}/><Link className="pi-inline-link" to="/services">All services <span aria-hidden="true">↗</span></Link></>}
+    </ServiceSection>
+    <ServiceCta band="booking-and-conversion" eyebrow="Booking, fees and availability"
+      title={pcr ? 'Ready to arrange your Property Condition Report?' : 'Ready to arrange ' + s.name + '?'}
+      copy="Choose a one-off instruction or access your existing authorised property workspace. A subscription is not required for a single eligible service."
+      href={booking} label="See booking options" secondary={{label:'Request a quote',href:quote}}>
+      <div className="pi-service-booking-terms">
+        <p>Sign in for individual service prices or request a tailored quote. The accepted instruction confirms scope, fees, travel, urgency, authorised access, timing and any specialist extras. An enquiry does not reserve an appointment.</p>
+        <p>Included services depend on existing approved entitlements and appointment availability. Creating a free account does not activate a paid subscription.</p>
+        <p>{SERVICE_COVERAGE}</p>
+      </div>
+    </ServiceCta>
+  </div>;
 }

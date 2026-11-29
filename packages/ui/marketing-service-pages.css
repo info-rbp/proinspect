@@ -249,3 +249,40 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Public Website Design Guide v1 — shared editorial cards and detail bands.
+   Scoped to public presentation only; the approved Home layout is unchanged. */
+.site .pi-breadcrumb-part {display:inline-flex;align-items:center;gap:.45rem;flex-wrap:wrap;}
+.site .pi-breadcrumbs {flex-wrap:wrap;}
+.site .pi-solution-content {display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1;}
+.site .pi-solution-content .pi-inline-link {margin-top:auto;}
+.site .pi-solution-tile.pi-solution-photo {background:#fff;border:1px solid var(--mkt-line,#b8c8c5);border-radius:3px;overflow:hidden;padding:0;min-width:0;}
+.site .pi-solution-image {display:block;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;}
+.site .pi-solution-photo .pi-solution-content {padding:clamp(1.1rem,2.5vw,1.8rem);width:100%;}
+.site .pi-solution-photo h3 {margin-top:0;}
+.site .pi-service-benefit {font-weight:650;font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.5;}
+.site .pi-service-qualification {font-size:.9rem;line-height:1.6;margin-top:1rem;max-width:66ch;}
+.site .pi-service-detail-hero .pi-editorial-copy h1 {font-size:clamp(2rem,4.3vw,3.8rem);overflow-wrap:break-word;}
+.site .pi-service-detail .pi-scope-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);margin-block:1.4rem;}
+.site .pi-service-detail .pi-scope-grid article {min-width:0;height:auto;}
+.site .pi-service-detail .pi-scope-grid h3 {margin-block:.75rem;}
+.site .pi-service-detail .pi-service-subheading {font-size:clamp(1.3rem,2.2vw,1.8rem);margin-block:clamp(2rem,4vw,3.2rem) 1rem;}
+.site .pi-service-detail .pi-service-preparation {margin-top:2.6rem;}
+.site .pi-service-detail .pi-service-preparation h3,.site .pi-service-detail .pi-service-scope-intro h3 {font-size:1.2rem;}
+.site .pi-service-detail .pi-service-scope-intro {margin-block:1.6rem;align-items:start;}
+.site .pi-service-detail .pi-deep .pi-inline-link {color:#fff;text-decoration:underline;text-underline-offset:.18em;}
+.site .pi-service-detail .pi-deep .pi-service-outcome-list {color:#e5efed;}
+.site .pi-service-detail .pi-deep .pi-service-outcome-list li::before {color:#f0d2a3;}
+.site .pi-pcr-preview {background:#fff;color:#163e42;border:1px solid #b8c8c5;border-radius:4px;padding:clamp(1.1rem,2.5vw,2rem);min-width:0;overflow-wrap:anywhere;}
+.site .pi-service-detail .pi-deep .pi-pcr-preview p {color:#163e42;}
+.site .pi-pcr-preview h3 {font-size:clamp(1.25rem,2vw,1.6rem);margin-block:.4rem 1rem;}
+.site .pi-pcr-photo-placeholder {display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.7rem;background:#edf2ee;min-height:120px;padding:1rem;text-align:center;border:1px dashed #879f99;font-size:.88rem;}
+.site .pi-pcr-preview dl {margin:1rem 0;}
+.site .pi-pcr-preview dt {font-weight:650;margin-top:.9rem;}
+.site .pi-pcr-preview dd {margin:0;line-height:1.6;}
+.site .pi-pcr-preview-note {border-top:1px solid #b8c8c5;padding-top:.8rem;font-size:.85rem;}
+.site .pi-service-booking-terms {font-size:.92rem;max-width:72ch;}
+.site .pi-service-detail .mkt-cta-inner {align-items:flex-start;}
+.site .pi-service-detail .mkt-cta-inner .actions {flex-wrap:wrap;}
+.site .pi-service-detail .pi-faq-layout a {text-decoration:underline;}
+@media(max-width:900px){.site .pi-service-detail .pi-scope-grid {grid-template-columns:minmax(0,1fr);}.site .pi-service-detail .pi-service-scope-intro {grid-template-columns:minmax(0,1fr);}}
