@@ -6,6 +6,7 @@ import { rentalListingReady } from '../../../platform/worker/features/rental-app
 import { displayPrice, propertyUrl, safeApplicationUrl } from '../../../../packages/marketing/leasing';
 import { LEASING_PROPERTY_TYPES, leasingPropertyType, leasingPropertyTypeLabel, filterLeasingListings } from '../../../../packages/marketing/leasing-property-types';
 import { isLeasingDemoListing, leasingResultsUrl, leasingSearchSuffix, leasingDate, listingFacts, listingTypeName, listingInspectionLabel, listingApplicationLabel } from '../../../../packages/marketing/leasing-presentation';
+import { fetchPublicMarketingListings } from '../lib/public-listing-gateway.server';
 import { seo } from '../lib/seo';
 import { EditorialHero } from '../components/editorial';
 import { ServiceFeature, ServiceCta } from '../components/service-page';
@@ -15,9 +16,18 @@ import '../../../../packages/ui/leasing.css';
 export const meta=()=>seo('Properties for Lease & Open Homes — Western Australia','Explore available residential and commercial property opportunities, shared spaces and advertised inspection and application information.','/leasing',{noindex:true});
 type Listing={id:string;kind:string;slug:string;title:string;display_address:string;suburb:string;postcode:string;price_cents:number|null;price_period:string;bedrooms:number|null;bathrooms:number|null;parking:number|null;area_sqm:number|null;available_from:string|null;application_mode:string;application_url:string|null;photo_count:number;inspection_count:number;available_inspection_count:number;next_inspection_at:string|null;demo:boolean;applicationReady:boolean|null};
 export async function loader({context,request}:LoaderFunctionArgs){
- const env=context.get(runtimeContext).env as Env;
+ const env=context.get(runtimeContext).env as Env & { PLATFORM_ORIGIN?: string };
  const url=new URL(request.url),type=leasingPropertyType(url.searchParams.get('type')),q=(url.searchParams.get('q')??'').slice(0,240);
- const rows=await publicListings(env) as unknown as Omit<Listing,'demo'|'applicationReady'>[];
+ let rows: Omit<Listing,'demo'|'applicationReady'>[] = [];
+ let unavailable=false;
+ // The unified platform retains its original data access. The independent marketing
+ // Worker has no database binding and uses only the existing public listing API.
+ if(env.DB) rows=await publicListings(env) as unknown as typeof rows;
+ else {
+   try {
+     rows=await fetchPublicMarketingListings(env.PLATFORM_ORIGIN,request.url);
+   }catch{unavailable=true;}
+ }
  const visible=rows.filter(p=>!isLeasingDemoListing(p.id)||env.APP_ENV!=='production');
  const selected=filterLeasingListings(visible,type,q);
  // A directory must not promise online applications without the same readiness
@@ -28,11 +38,11 @@ export async function loader({context,request}:LoaderFunctionArgs){
    const demo=isLeasingDemoListing(p.id);
    let applicationReady:boolean|null=false;
    if(!demo&&p.application_mode==='proinspect'&&!safeApplicationUrl(p.application_url)){
-     applicationReady=checks++<6?await rentalListingReady(env,p.slug):null;
+     applicationReady=env.DB&&checks++<6?await rentalListingReady(env,p.slug):null;
    }
    listings.push({...p,demo,applicationReady});
  }
- return {listings};
+ return {listings,unavailable};
 }
 function PropertyCard({property,suffix}:{property:Listing;suffix:string}){
  const url=propertyUrl(property.kind,property.slug)+suffix;
@@ -61,7 +71,7 @@ const steps=[
  {title:'Take the next step',copy:'Follow the property’s advertised application process when applications are open.',path:'M6 3h12l5 5v19H6zM18 3v6h5M10 17l3 3 6-7'},
 ];
 export default function LeasingIndex(){
- const {listings}=useLoaderData<typeof loader>();
+ const {listings,unavailable}=useLoaderData<typeof loader>();
  const [params]=useSearchParams();
  const kind=leasingPropertyType(params.get('type')),q=(params.get('q')??'').trim().slice(0,240);
  const items=filterLeasingListings(listings,kind,q),live=items.filter(p=>!p.demo),demos=items.filter(p=>p.demo);
@@ -79,8 +89,8 @@ export default function LeasingIndex(){
     <button className="button" type="submit">Search properties</button>
     {(kind||q)&&<Link className="pi-inline-link pi-leasing-clear" to={leasingResultsUrl('','')}>Clear filters</Link>}
    </form>
-   <p className="pi-results-count" role="status">{live.length} {live.length===1?'property':'properties'} available{q||kind?' matching your search':''}</p>
-   {live.length===0?<div className="panel pi-leasing-empty"><h3>No properties currently match.</h3><p>{selectedTypeLabel&&!q?'There are no published '+selectedTypeLabel+' properties available at present. Try another property type or view all properties.':'Try another suburb or property type, or check back for new listings. Only approved, published opportunities appear here.'}</p><Link className="pi-inline-link" to={leasingResultsUrl('','')}>View all properties <span aria-hidden="true">→</span></Link></div>:<div className="pi-listing-grid">{live.map(property=><PropertyCard key={property.id} property={property} suffix={suffix}/>)}</div>}
+   <p className="pi-results-count" role="status">{unavailable?'Listing feed temporarily unavailable. Please contact us for assistance.':<>{live.length} {live.length===1?'property':'properties'} available{q||kind?' matching your search':''}</>}</p>
+   {unavailable?<div className="panel"><Link to="/contact">Contact Us</Link></div>:live.length===0?<div className="panel pi-leasing-empty"><h3>No properties currently match.</h3><p>{selectedTypeLabel&&!q?'There are no published '+selectedTypeLabel+' properties available at present. Try another property type or view all properties.':'Try another suburb or property type, or check back for new listings. Only approved, published opportunities appear here.'}</p><Link className="pi-inline-link" to={leasingResultsUrl('','')}>View all properties <span aria-hidden="true">→</span></Link></div>:<div className="pi-listing-grid">{live.map(property=><PropertyCard key={property.id} property={property} suffix={suffix}/>)}</div>}
    {demos.length>0&&<section className="pi-leasing-demo-section" aria-labelledby="leasing-demo-heading"><h3 id="leasing-demo-heading">Demonstration listings</h3><p>For testing the website only. These examples are not available for lease and are excluded from the available-property count.</p><div className="pi-listing-grid">{demos.map(property=><PropertyCard key={property.id} property={property} suffix={suffix}/>)}</div></section>}
   </div></section>
   <section className="mkt-section pi-editorial-section pi-neutral pi-leasing-journey" aria-labelledby="leasing-journey-heading"><div className="site-container">

@@ -1,13 +1,17 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "proinspect-marketing-local",
+  "workers_dev": true,
   "main": "worker/app.ts",
   "compatibility_date": "2026-07-01",
   "compatibility_flags": [
     "nodejs_compat"
   ],
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   },
   "vars": {
     "APP_ENV": "local",
@@ -18,5 +22,21 @@
     "PCR_LAUNCH_ENABLED": "false",
     "PCR_DISCOUNT_REDEMPTION_ENABLED": "false",
     "PCR_SAMPLE_PUBLICATION_ENABLED": "false"
+  },
+  "env": {
+    "website-preview": {
+      "name": "proinspect-website",
+      "workers_dev": true,
+      "vars": {
+        "APP_ENV": "preview",
+        "APP_ORIGIN": "https://preview.example.invalid",
+        "PLATFORM_ORIGIN": "https://portal.example.invalid",
+        "MARKETING_ORIGIN": "https://preview.example.invalid",
+        "BUILD_SHA": "development",
+        "PCR_LAUNCH_ENABLED": "false",
+        "PCR_DISCOUNT_REDEMPTION_ENABLED": "false",
+        "PCR_SAMPLE_PUBLICATION_ENABLED": "false"
+      }
+    }
   }
 }

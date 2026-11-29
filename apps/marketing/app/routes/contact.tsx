@@ -25,7 +25,7 @@ export function loader({request,context}:LoaderFunctionArgs) {
   'bond-disputes':'I would like to discuss the factual records needed for a bond-related enquiry.',
   'co-living':'I own or represent a residential property and would like to discuss a Co-Living suitability assessment, potential furnishing and the proposed operating arrangement.'
  };
- const initialMessage=topics[requestedTopic]??'';
+ const initialMessage=topics[requestedTopic]??(requestedTopic?'I would like to discuss '+requestedTopic.slice(0,150)+'.':'');
  return data({requestKey:crypto.randomUUID(),serviceId:SERVICES.some(s=>s.id===requested)?requested:'',initialMessage,
  requestedTopic,siteKey:env.MARKETING_TURNSTILE_SITE_KEY,ready:Boolean(env.ENQUIRY_GATEWAY_SECRET&&(env.APP_ENV==='local'||env.MARKETING_TURNSTILE_SITE_KEY)),local:env.APP_ENV==='local'},
  {headers:{'Cache-Control':'no-store'}});
@@ -94,7 +94,7 @@ export default function Contact() {
    <aside className="stack mkt-contact-sidebar">
     <section className="panel mkt-contact-support-panel pi-contact-direct"><p className="eyebrow">Get in touch</p><h2>A better starting point for property support.</h2><p>ProInspect Property Services Pty Ltd<br/>ABN 52 703 550 609 · ACN 703 550 609</p><a className="pi-inline-link" href="mailto:info@proinspect.systems">info@proinspect.systems <span aria-hidden="true">↗</span></a><p className="small">Scheduled services across approved Perth and Peel suburb/postcode combinations. Other WA locations by request. Scope, access and appointment availability are confirmed before work proceeds.</p></section>
     <section className="panel mkt-contact-support-panel"><h2>What happens next?</h2><ol className="pi-contact-next"><li>We review your property and requirements.</li><li>We clarify suitability, location and scope.</li><li>You receive the appropriate next step before any work is confirmed.</li></ol></section>
-    <section className="panel mkt-contact-support-panel"><h2>Already a client or tenant?</h2><p>Use your authorised workspace for existing property requests and records. Tenancy decisions and urgent repairs should go to your responsible landlord or property manager.</p><Link className="pi-inline-link" to="/client">Sign Up/Sign In to access <span aria-hidden="true">→</span></Link><p><Link to="/tenants">Find tenant information</Link></p></section>
+    <section className="panel mkt-contact-support-panel"><h2>Already a client or tenant?</h2><p>Use your authorised workspace for existing property requests and records. Tenancy decisions and urgent repairs should go to your responsible landlord or property manager.</p><p>Existing workspace access is provided separately.</p><p><Link to="/tenants">Find tenant information</Link></p></section>
    </aside>
   </div></section>
  </>;

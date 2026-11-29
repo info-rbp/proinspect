@@ -61,12 +61,7 @@ export function MarketingCta({
           <p>{description}</p>
         </div>
         <div className="actions">
-          <a className="button mkt-button-light" href={appOrigin + '/client'}>
-            Get Started Today <span aria-hidden="true">→</span>
-          </a>
-          <Link className="button mkt-button-outline-light" to={serviceId ? '/contact?service=' + serviceId : '/contact'}>
-            Contact ProInspect
-          </Link>
+          <Link className="button mkt-button-light" to={serviceId ? '/contact?service=' + serviceId : '/contact'}>Contact Us <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section>

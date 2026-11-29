@@ -91,30 +91,27 @@ export default function Services() {
       >
         <div className="site-container mkt-callout-grid">
           <div>
-            <p className="eyebrow">Your property workspace</p>
-            <h2 id="account-cta-title">Keep every property task connected in one account.</h2>
+            <p className="eyebrow">Your property requirements</p>
+            <h2 id="account-cta-title">Find the right support for your property.</h2>
             <p>
-              Create your secure ProInspect account to arrange services, follow property work and
-              access issued reports without searching across emails and separate records.
+              Discuss the service, expected outcome and property requirements with ProInspect.
             </p>
           </div>
           <div className="mkt-callout-panel">
-            <span className="mkt-card-number">FREE ACCOUNT</span>
-            <h3>Get started with your email address.</h3>
+            <span className="mkt-card-number">PROPERTY ENQUIRY</span>
+            <h3>Tell us what you need.</h3>
             <p>
-              We will send you a secure one-time link. If you are new to ProInspect, your account is
-              created as part of the sign-in process.
+              We will review your requirements and confirm the appropriate next step.
             </p>
             <a
               className="button"
-              href={appOrigin + '/signin'}
-              data-pi-conversion="services-create-account"
+              href="/contact"
+              data-pi-conversion="services-contact"
             >
-              Create your account <span aria-hidden="true">→</span>
+              Contact Us <span aria-hidden="true">→</span>
             </a>
             <p className="small">
-              Sign in to view individual service pricing. Account creation does not activate
-              a subscription. Extra attendance, travel, specialist and urgent work require
+              Contact ProInspect for individual service pricing. An enquiry does not activate a subscription. Extra attendance, travel, specialist and urgent work require
               an agreed scope and price.
             </p>
           </div>

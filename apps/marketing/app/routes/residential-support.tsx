@@ -23,7 +23,7 @@ export default function ResidentialSupport(){
       <div><p className="eyebrow">Flexible ways to work with us</p><h2>One property. Clear choices.</h2>
         <p>Create an account using your verified email, set up a property you are authorised to manage and view the services available to you. You can also request an individual inspection without committing to ongoing support.</p>
         <p>Choose an individual service or the Residential All Inclusive Subscription at AUD $50 + GST ($55 including GST) per week per property. The initial term is 24 months, with 60 days’ written cancellation notice. There is no per-room subscription. A tailored scope can address agency workloads or a specific property requirement.</p>
-        <a href={appOrigin+'/signin'} className="button secondary">Create account / Sign in <span aria-hidden="true">→</span></a>
+        <a href="/contact" className="button secondary">Contact Us <span aria-hidden="true">→</span></a>
       </div>
       <aside className="mkt-at-glance"><p className="eyebrow">Residential All Inclusive Subscription</p>
         <h3>AUD $50 + GST per week</h3>
@@ -52,6 +52,6 @@ export default function ResidentialSupport(){
         <details><summary>Will the plan include every service?<span aria-hidden="true">+</span></summary><p>All Inclusive follows your accepted service schedule and allowances. Third-party work and extras need separate approval.</p></details>
       </div>
     </div></section>
-    <MarketingCta title="Have a residential property to look after?" description="Compare inspections, request a tailored proposal or sign in to view individual service pricing. A subscription requires a separate agreement with clear terms." appOrigin={appOrigin}/>
+    <MarketingCta title="Have a residential property to look after?" description="Compare inspections or contact ProInspect for a tailored proposal and individual service pricing. A subscription requires a separate agreement with clear terms." appOrigin={appOrigin}/>
   </>;
 }

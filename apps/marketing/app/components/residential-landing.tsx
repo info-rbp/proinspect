@@ -40,7 +40,7 @@ export function ResidentialLanding() {
         intro="Whether you own a single investment property or manage an extensive residential portfolio, find practical property solutions that simplify the everyday responsibilities of looking after your property."
         image="residential"
         primary={{ label: 'Explore our residential solutions', to: '#residential-services' }}
-        secondary={{ label: 'Get started today', to: '/client' }}
+        secondary={{ label: 'Contact Us', to: '/contact' }}
       />
       <ServiceSection
         id="residential-services"
@@ -130,7 +130,7 @@ export function ResidentialLanding() {
         />
       </ServiceSection>
       <ServiceFaq questions={questions}><Link className="button secondary" to="/help-centre">Visit Our Help Centre <span aria-hidden="true">→</span></Link></ServiceFaq>
-      <ServiceCta eyebrow="Ready for the next step?" title="Let’s Get Started Now." copy="Sign up for a free account today, add your authorised property and explore the services available to you." label="Sign Up Today" href="/client"/>
+      <ServiceCta eyebrow="Ready for the next step?" title="Let’s Get Started Now." copy="Tell us about your property and the support you need. We will confirm the appropriate next step." label="Contact Us" href="/contact"/>
     </>
   );
 }

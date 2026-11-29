@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { SECTOR_OVERVIEWS } from '../../packages/marketing/sector-overviews';
 
-test('phone header keeps logo and sign-in aligned above navigation', async ({ page }) => {
+test('phone header keeps logo and Contact Us aligned above navigation', async ({ page }) => {
   for (const width of [390, 430, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
@@ -24,7 +24,7 @@ test('phone header keeps logo and sign-in aligned above navigation', async ({ pa
   }
 });
 
-test('logo returns home and all service overviews have working images, FAQs and portal access', async ({
+test('logo returns home and all service overviews have working images, FAQs and contact access', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -45,7 +45,8 @@ test('logo returns home and all service overviews have working images, FAQs and 
     await page.locator('.pi-editorial-copy').getByRole('link', { name: action.name }).click();
     await expect(page.locator('#' + action.href.split('#')[1])).toBeVisible();
     await expect(page).toHaveURL('http://127.0.0.1:5173' + action.href);
-    await expect(page.locator('.mkt-header-book')).toHaveAttribute('href', '/client');
+    await expect(page.locator('.mkt-header-book')).toHaveAttribute('href', '/contact');
+    await expect(page.locator('.mkt-header-book')).toHaveText('Contact Us');
     const image = page.locator('.pi-editorial-hero-image img');
     await expect(image).toBeVisible();
     await expect

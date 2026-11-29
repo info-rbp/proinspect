@@ -1,3 +1,4 @@
+import { v2EditorialPath } from '../../../packages/marketing/public-sitemap-v2';
 import { residentialPublicResponse } from '../../../packages/domain/residential-policy';
 import {
   Links,
@@ -25,11 +26,14 @@ import '../../../packages/ui/leasing.css';
 import '../../../packages/ui/rental-application.css';
 import '../../../packages/ui/rental-print.css';
 import '../../../packages/ui/open-home.css';
+import { V2LandingLinks } from './components/v2-landing-links';
 import { MarketingHeader, MarketingFooter } from './components/site-chrome';
 export function loader({ request, context }: LoaderFunctionArgs) {
-  const retired = residentialPublicResponse(request); if (retired) throw retired;
   const env = context.get(runtimeContext).env as Record<string, string>;
-  return { appOrigin: env.PLATFORM_ORIGIN || 'https://app.proinspect.systems' };
+  const path = new URL(request.url).pathname.replace(/\.data$/, '').replace(/\/$/, '');
+  const editorialPreview = env.APP_ENV !== 'production' && ['GET','HEAD'].includes(request.method) && v2EditorialPath(path);
+  const retired = editorialPreview ? null : residentialPublicResponse(request); if (retired) throw retired;
+  return { appOrigin: env.PLATFORM_ORIGIN || 'https://app.proinspect.systems', preview: env.APP_ENV !== 'production' };
 }
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -52,12 +56,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 export default function Root() {
-  const { appOrigin } = useLoaderData<typeof loader>();
+  const { appOrigin, preview } = useLoaderData<typeof loader>();
   return (
     <>
-      <MarketingHeader appOrigin={appOrigin} />
+      <MarketingHeader appOrigin={appOrigin} preview={preview} />
       <main id="main" tabIndex={-1}>
         <Outlet context={{ appOrigin }} />
+        <V2LandingLinks preview={preview} />
       </main>
       <MarketingFooter appOrigin={appOrigin} />
     </>

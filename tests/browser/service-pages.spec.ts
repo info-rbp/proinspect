@@ -197,7 +197,7 @@ test('public service pages preserve terms, enquiry-only offers and private tenan
 
 const bands = ['service-hero','purpose-and-scope','documented-outcome','delivery-and-preparation','guidance-and-related-services','booking-and-conversion'];
 
-test('all eligible individual service details use the six-band design contract and preserve catalogue booking intent', async ({ page }) => {
+test('all eligible individual service details use the six-band design contract and preserve service-specific enquiry intent', async ({ page }) => {
   test.setTimeout(150000);
   await page.setViewportSize({ width: 390, height: 900 });
   for (const service of SERVICE_SEEDS.filter(s => s.sectors.includes('residential'))) {
@@ -208,12 +208,10 @@ test('all eligible individual service details use the six-band design contract a
     await expect(detail.getByRole('heading', { level: 1 })).toHaveText(service.name);
     expect(await detail.locator(':scope > [data-public-band]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-public-band'))), path).toEqual(bands);
     const hero = detail.locator('[data-public-band="service-hero"]');
-    await expect(hero.getByRole('link', { name: 'Sign in to view pricing' })).toHaveAttribute('href','/book/' + service.id);
-    await expect(hero.getByRole('link', { name: 'Request a quote' })).toHaveAttribute('href','/contact?service=' + service.id);
+    await expect(hero.getByRole('link', { name: 'Contact Us' })).toHaveAttribute('href','/contact?service=' + service.id);
     await expect(hero).toContainText('does not reserve an appointment');
     const end = detail.locator('[data-public-band="booking-and-conversion"]');
-    await expect(end.getByRole('link', { name: 'See booking options' })).toHaveAttribute('href','/book/' + service.id);
-    await expect(end.getByRole('link', { name: 'Request a quote' })).toHaveAttribute('href','/contact?service=' + service.id);
+    await expect(end.getByRole('link', { name: 'Contact Us' })).toHaveAttribute('href','/contact?service=' + service.id);
     await expect(end).toContainText('Creating a free account does not activate a paid subscription.');
     await expect(detail.locator('form, input[type="file"], a[href*="/checkout"]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), path).toBe(true);
@@ -243,15 +241,16 @@ test('PCR has service-specific scope, labelled evidence, preparation and related
   }
   await expect(page.getByRole('navigation',{name:'Breadcrumb'}).getByRole('link',{name:'Inspections',exact:true})).toHaveAttribute('href','/services/category/inspections');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
-  // Enter the existing booking intent only; never create a booking or account.
-  await page.locator('[data-public-band="service-hero"]').getByRole('link',{name:'Sign in to view pricing'}).click();
-  await expect(page).toHaveURL(/\/book\/property-condition-report$/);
+  // Public enquiry replaces promotional account acquisition; direct operational booking remains available.
+  await page.locator('[data-public-band="service-hero"]').getByRole('link',{name:'Contact Us'}).click();
+  await expect(page).toHaveURL(/\/contact\?service=property-condition-report$/);
+  await page.goto('/book/property-condition-report');
   await expect(page.getByRole('heading',{name:'Book using your ProInspect account'})).toBeVisible();
 });
 
 test('primary design keeps public page boundaries, genuine listings and proposed subscription disclosures', async ({ page, request }) => {
   test.setTimeout(120000);
-  for (const entry of PUBLIC_NAVIGATION.filter(n=>n.href!=='/client')) {
+  for (const entry of PUBLIC_NAVIGATION.filter(n=>n.href!=='/contact')) {
     const response=await request.get(entry.href);
     expect(response.status(),entry.href).toBe(200);
     const html=await response.text();

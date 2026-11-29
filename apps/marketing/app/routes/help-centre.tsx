@@ -5,7 +5,7 @@ import {seo} from '../lib/seo';
 const sections=[
  {id:'booking',title:'Booking and individual services',questions:[
   ['Do I have to subscribe to book a service?','No. Choose an individual service, or consider a Residential subscription separately. Certain appointments can be selected online when eligible; other work needs a confirmed scope or quotation.'],
-  ['How do I book a service?','Create a free account or use the applicable individual service route. Select a property and an eligible service, then follow the available appointment or enquiry process. A service request is not a confirmed booking until accepted.'],
+  ['How do I book a service?','Review the relevant individual service and Contact Us to discuss the property, scope, fees and availability. A service request is not a confirmed booking until accepted.'],
   ['Can ProInspect handle tenant enquiries?','We can respond to agreed ordinary matters and coordinate instructed attendance. The responsible landlord or property manager continues to make tenancy, access and expenditure decisions and must approve matters beyond the agreed authority.'],
   ['Can I book an inspection immediately?','Eligible services may provide available appointment times. Timing, lawful entry, price and scope must still be confirmed. Other services can be requested for review.']]},
  {id:'coverage',title:'Coverage and availability',questions:[
@@ -31,5 +31,5 @@ export default function HelpCentre(){return <>
    <nav className="pi-residential-related" aria-label="Help topics">{sections.map(s=><a key={s.id} href={'#'+s.id}>{s.title}<span aria-hidden="true">↓</span></a>)}</nav>
    {sections.map(s=><section className="pi-help-section" id={s.id} key={s.id}><div className="pi-section-heading"><h2>{s.title}</h2></div><MarketingFaq questions={s.questions as [string,string][]}/></section>)}
   </div></section>
-  <ServiceCta eyebrow="Need something else?" title="Ask about your property." copy="Tell us what you need. Do not include keys, access codes or sensitive tenant documents in a public enquiry." label="Contact ProInspect" href="/contact"/>
+  <ServiceCta eyebrow="Need something else?" title="Ask about your property." copy="Tell us what you need. Do not include keys, access codes or sensitive tenant documents in a public enquiry." label="Contact Us" href="/contact"/>
 </>}
