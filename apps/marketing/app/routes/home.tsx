@@ -65,7 +65,7 @@ export default function Home() {
       title={'Property Solutions.\nBuilt Around You.'}
       intro="From residential and commercial properties to shared spaces and building projects, ProInspect helps unlock the potential of your property through innovative solutions, practical expertise and support designed around your needs."
       image="residential" primary={{ label: 'Learn More About ProInspect', to: '/about' }}
-      secondary={{ label: 'Get Started Today', to: '/client' }}/>
+      secondary={{ label: 'Contact Us', to: '/contact' }}/>
     <ServiceBanner id="property-services" eyebrow="How we can help" title="The right support for your residential property."
       intro="Whether you own a single rental, manage a property portfolio or operate shared accommodation, discover flexible property solutions designed around your needs." tiles={residential}/>
     <ServiceBanner id="commercial-property-services" eyebrow="Commercial Property Services" title="Spaces that work better for your business."
@@ -106,8 +106,8 @@ export default function Home() {
     <CustomerCommitment/>
  <section className="mkt-final-cta"><div className="site-container mkt-cta-inner">
   <div><p className="eyebrow">Ready for the next step?</p><h2>Let’s make property work easier.</h2>
-   <p>No long calls or waiting for an email reply to create an account. Sign up for free, add your authorised property and explore the services available to you.</p></div>
-  <div className="actions"><Link className="button mkt-button-light" to="/client">Sign Up Today <span aria-hidden="true">→</span></Link></div>
+   <p>Tell us about your property and the support you need. We will discuss your requirements and confirm the appropriate next step.</p></div>
+  <div className="actions"><Link className="button mkt-button-light" to="/contact">Contact Us <span aria-hidden="true">→</span></Link></div>
  </div></section>
 
   </div>;

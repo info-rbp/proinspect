@@ -3,7 +3,7 @@ import { PRIVATE_SERVICE_PRICING, SERVICE_COVERAGE } from '../../../../packages/
 import { SERVICE_EDITORIAL } from '../../../../packages/marketing/service-editorial';
 import { RELATED_SERVICE_IDS, SERVICE_EXAMPLES } from '../../../../packages/marketing/related-services';
 import { serviceScopeFor } from '../../../../packages/marketing/service-scopes';
-import { Link, useLoaderData, useOutletContext, type LoaderFunctionArgs, type MetaFunction } from 'react-router';
+import { Link, useLoaderData, type LoaderFunctionArgs, type MetaFunction } from 'react-router';
 import { findService, SERVICE_SEEDS, FAMILIES } from '../../../../packages/service-catalogue/index';
 import { IllustrativeReport } from '../components/marketing-ui';
 import { MarketingFaq } from '../components/page-patterns';
@@ -98,11 +98,9 @@ function PcrPreview() {
 
 export default function ServicePage() {
   const { service: s, related, scope, editorial, examples } = useLoaderData<typeof loader>();
-  const { appOrigin } = useOutletContext<{ appOrigin: string }>();
   const routine = s.id === 'routine-inspection';
   const pcr = s.id === 'property-condition-report';
   const focus = SERVICE_FOCUS[s.id];
-  const booking = appOrigin.replace(/\/$/, '') + '/book/' + s.id;
   const quote = '/contact?service=' + s.id;
   const steps = pcr ? pcrSteps : routine ? routineSteps : generalSteps;
   const questions: [string, string][] = [[editorial.question, editorial.answer], ...(routine ? routineFaq : pcr ? [...pcrFaq, ...generalFaq] : generalFaq)];
@@ -115,8 +113,7 @@ export default function ServicePage() {
       intro={editorial.lead}
       image={heroImages[s.id] ?? 'residential'}
       breadcrumbs={[{label:'Services',to:'/services'},{label:FAMILIES[s.family].name,to:'/services/category/'+s.family},{label:s.name}]}
-      primary={{label:'Sign in to view pricing',to:booking}}
-      secondary={{label:'Request a quote',to:quote}}
+      primary={{label:'Contact Us',to:quote}}
       qualification={PRIVATE_SERVICE_PRICING + ' A request or quotation does not reserve an appointment until confirmed.'}
     />
     <ServiceSection id="service-scope" band="purpose-and-scope" neutral eyebrow="The service explained"
@@ -172,10 +169,10 @@ export default function ServicePage() {
     </ServiceSection>
     <ServiceCta band="booking-and-conversion" eyebrow="Booking, fees and availability"
       title={pcr ? 'Ready to arrange your Property Condition Report?' : 'Ready to arrange ' + s.name + '?'}
-      copy="Choose a one-off instruction or access your existing authorised property workspace. A subscription is not required for a single eligible service."
-      href={booking} label="See booking options" secondary={{label:'Request a quote',href:quote}}>
+      copy="Discuss a one-off instruction with ProInspect. A subscription is not required for a single eligible service."
+      href={quote} label="Contact Us">
       <div className="pi-service-booking-terms">
-        <p>Sign in for individual service prices or request a tailored quote. The accepted instruction confirms scope, fees, travel, urgency, authorised access, timing and any specialist extras. An enquiry does not reserve an appointment.</p>
+        <p>Contact ProInspect for individual service pricing or a tailored quote. The accepted instruction confirms scope, fees, travel, urgency, authorised access, timing and any specialist extras. An enquiry does not reserve an appointment.</p>
         <p>Included services depend on existing approved entitlements and appointment availability. Creating a free account does not activate a paid subscription.</p>
         <p>{SERVICE_COVERAGE}</p>
       </div>

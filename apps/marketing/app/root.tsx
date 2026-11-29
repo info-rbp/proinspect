@@ -1,3 +1,4 @@
+import { v2ReviewPath } from '../../../packages/marketing/public-sitemap-v2';
 import { residentialPublicResponse } from '../../../packages/domain/residential-policy';
 import {
   Links,
@@ -25,10 +26,13 @@ import '../../../packages/ui/leasing.css';
 import '../../../packages/ui/rental-application.css';
 import '../../../packages/ui/rental-print.css';
 import '../../../packages/ui/open-home.css';
+import { V2LandingLinks } from './components/v2-landing-links';
 import { MarketingHeader, MarketingFooter } from './components/site-chrome';
 export function loader({ request, context }: LoaderFunctionArgs) {
-  const retired = residentialPublicResponse(request); if (retired) throw retired;
   const env = context.get(runtimeContext).env as Record<string, string>;
+  const path = new URL(request.url).pathname.replace(/\.data$/, '').replace(/\/$/, '');
+  const editorialPreview = env.APP_ENV !== 'production' && ['GET','HEAD'].includes(request.method) && v2ReviewPath(path);
+  const retired = editorialPreview ? null : residentialPublicResponse(request); if (retired) throw retired;
   return { appOrigin: env.PLATFORM_ORIGIN || 'https://app.proinspect.systems' };
 }
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -58,6 +62,7 @@ export default function Root() {
       <MarketingHeader appOrigin={appOrigin} />
       <main id="main" tabIndex={-1}>
         <Outlet context={{ appOrigin }} />
+        <V2LandingLinks />
       </main>
       <MarketingFooter appOrigin={appOrigin} />
     </>

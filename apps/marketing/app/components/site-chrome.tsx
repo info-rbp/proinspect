@@ -1,3 +1,4 @@
+import { V2_PRIMARY, V2_SECONDARY } from '../../../../packages/marketing/public-sitemap-v2';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import {
@@ -11,8 +12,9 @@ export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string }) {
   const mobileMenu = useRef<HTMLDetailsElement>(null);
   const header = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const clientHref = appOrigin.replace(/\/$/, '') + '/client';
-  const navItems = PUBLIC_NAVIGATION.filter((item) => item.href !== '/client');
+
+  const standalone = Boolean(appOrigin);
+  const navItems = standalone ? V2_PRIMARY.map(p=>({label:p.title,href:p.href})) : PUBLIC_NAVIGATION.filter(item=>item.href!=='/client');
   const active = activePublicCategory(pathname);
   const current = (href: string) =>
     pathname.replace(/\/+$/, '') === href ? 'page' : active === href ? 'location' : undefined;
@@ -52,7 +54,7 @@ export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string }) {
   }, [open]);
   const items = (mode: string) =>
     navItems.map((item) => {
-      const children = SECONDARY_NAVIGATION[item.href];
+      const children = (standalone ? V2_SECONDARY : SECONDARY_NAVIGATION)[item.href];
       const id = mode + '-' + item.href.slice(1) + '-pages';
       return (
         <div
@@ -124,8 +126,8 @@ export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string }) {
               ProInspect<span>PROPERTY SERVICES</span>
             </Link>
             <div className="mkt-header-actions">
-              <Link className="button mkt-header-book" to={clientHref}>
-                Sign Up / Sign In
+              <Link className="button mkt-header-book" to="/contact">
+                Contact Us
               </Link>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { type RouteConfig, index, route } from '@react-router/dev/routes';
+import { V2_PAGES } from '../../../packages/marketing/public-sitemap-v2';
 export default [
   index('routes/home.tsx'),
   route('services', 'routes/services.tsx'),
@@ -34,20 +35,10 @@ export default [
   route('services/:slug', 'routes/service.tsx'),
   route('sectors/:sector', 'routes/sector-redirect.tsx'),
   route('properties-for-lease', 'routes/leasing-index.tsx'),
-  route('open-home/check-in', 'routes/open-home-check-in.tsx'),
-  route('properties-for-lease/cancel/:token', 'routes/leasing-cancel.tsx'),
   route('properties-for-lease/:kind', 'routes/leasing-sector.tsx'),
-  route('properties-for-lease/:kind/:slug/apply', 'routes/rental-start.tsx'),
-  route('rental-package/:token', 'routes/rental-package.tsx'),
-    route('rental-application/recover','routes/rental-recover.tsx'),
-   route('rental-application/:token', 'routes/rental-application.tsx'),
-   route('rental-recipient/verify/:token','routes/rental-recipient-verify.tsx'),
-  route('properties-for-lease/commercial/:slug/apply', 'routes/commercial-start.tsx'),
-  route('commercial-application/recover', 'routes/commercial-recover.tsx'),
-  route('commercial-application/recipient/:token', 'routes/commercial-recipient.tsx'),
-  route('commercial-application/:token', 'routes/commercial-application.tsx'),
-  route('properties-for-lease/:kind/:slug', 'routes/leasing-property.tsx'),
+  route('properties-for-lease/:kind/:slug', 'routes/platform-handoff.tsx', {id:'public-listing-handoff'}),
   route('contact', 'routes/contact.tsx'),
+  ...V2_PAGES.filter(p=>p.mode==='review').map(p=>route(p.path.slice(1),'routes/v2-page.tsx',{id:'v2-'+p.ref})),
   route(':page', 'routes/information.tsx'),
   route('sitemap.xml', 'routes/sitemap.ts'),
   route('robots.txt', 'routes/robots.ts'),
