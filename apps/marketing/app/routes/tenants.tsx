@@ -21,7 +21,7 @@ export default function Tenants() {
         intro="Looking for a home, preparing for an inspection or reporting a property issue? Find the right next step and understand how ProInspect can assist."
         image="leasing"
         primary={{ label: 'Browse properties for lease', to: '/leasing' }}
-        secondary={{ label: 'Access Your Tenant Workspace', to: '/client' }}
+        secondary={{ label: 'Contact Us', to: '/contact' }}
       />
       <ServiceSection
         id="tenant-actions"
@@ -192,7 +192,7 @@ export default function Tenants() {
       </section>
       <ServiceFeature image="subscription-care" tone="deep" eyebrow="Your tenant workspace" title="Keep your property information connected.">
         <p>Use the email associated with your verified invitation or property relationship. Your authorised workspace provides access only to records and actions appropriate to that relationship.</p>
-        <Link className="pi-inline-link" to="/client">Sign in to your workspace <span aria-hidden="true">↗</span></Link>
+        <Link className="pi-inline-link" to="/client">Access your existing workspace <span aria-hidden="true">↗</span></Link>
       </ServiceFeature>
       <section className="mkt-section pi-editorial-section">
         <div className="site-container pi-faq-layout">
@@ -227,7 +227,7 @@ export default function Tenants() {
           />
         </div>
       </section>
-      <ServiceCta eyebrow="We can point you in the right direction" title="Have a question about ProInspect’s role?" copy="For a ProInspect service or access question, get in touch. For tenancy decisions or urgent repairs, contact your responsible manager." label="Contact" href="/contact" secondary={{label:'Access your account',href:'/client'}}/>
+      <ServiceCta eyebrow="We can point you in the right direction" title="Have a question about ProInspect’s role?" copy="For a ProInspect service or access question, get in touch. For tenancy decisions or urgent repairs, contact your responsible manager." label="Contact Us" href="/contact"/>
     </>
   );
 }

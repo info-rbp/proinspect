@@ -4,13 +4,13 @@ export const PUBLIC_NAVIGATION = [
   { label: 'Commercial', href: '/commercial' },
   { label: 'Co-Spaces', href: '/co-spaces' },
   { label: 'Maintenance', href: '/maintenance' },
-  { label: 'Modular', href: '/modular' },
   { label: 'Construction', href: '/construction' },
+  { label: 'Modular', href: '/modular' },
   { label: 'Tenants', href: '/tenants' },
   { label: 'Leasing', href: '/leasing' },
   { label: 'Subscriptions', href: '/subscriptions' },
   { label: 'Information', href: '/information' },
-  { label: 'Sign Up / Sign In', href: '/client' },
+  { label: 'Contact Us', href: '/contact' },
 ] as const;
 
 /** A category can own descendant and legacy routes without claiming to be
@@ -54,7 +54,7 @@ export function activePublicCategory(pathname: string): string | undefined {
   const path = pathname.replace(/\/+$/, '') || '/';
   for (const [category, aliases] of CATEGORY_ALIASES)
     if (aliases.some((alias) => within(path, alias))) return category;
-  return PUBLIC_NAVIGATION.find((item) => item.href !== '/client' && within(path, item.href))?.href;
+  return PUBLIC_NAVIGATION.find((item) => item.href !== '/contact' && within(path, item.href))?.href;
 }
 
 /** Only completed public destinations and existing page sections. No service activation. */

@@ -32,7 +32,7 @@ export default function V2PageRoute(){
  const root=p.ref.split('.')[0], parent=p.parent?v2ByRef(p.parent):undefined, primary=v2ByRef(root), image=imageFor(p);
  const children=v2Children(p.ref);
  const refs=V2_RESOURCE_LINKS[p.ref]??[];
- const related=[...new Map([...refs.map(v2ByRef),...(parent?v2Children(parent.ref):[])].filter((x):x is V2Page=>Boolean(x)&&x!.ref!==p.ref&&!children.some(c=>c.ref===x!.ref)).map(x=>[x.href,x])).values()].slice(0,6);
+ const related=[...new Map([...refs.map(v2ByRef),...(parent?v2Children(parent.ref):[])].filter((x):x is V2Page=>Boolean(x)&&x!.ref!==p.ref&&!children.some(c=>c.ref===x!.ref)).map(x=>[x.href,x] as const)).values()].slice(0,6);
  const enquiry='/contact?topic='+encodeURIComponent(p.title);
  const crumbs=p.ref.split('.').slice(0,-1).map((_,i)=>v2ByRef(p.ref.split('.').slice(0,i+1).join('.'))!).filter(Boolean).map(x=>({label:x.title,to:x.href}));
  const steps=d.activities.map((copy,i)=>({title:['Prepare','Review','Confirm'][i]??'Follow up',copy}));
@@ -68,7 +68,7 @@ export default function V2PageRoute(){
    <ServiceFeature image={image} tone="white" eyebrow="What you need" title="Be ready for the next step"><p>{d.prepare}</p><h3>Intended outcome</h3><p>{d.outcome}</p><p>{d.boundary}</p></ServiceFeature>
    <ServiceSection eyebrow="Related guidance" title="Explore the relevant information" neutral>{links}</ServiceSection>{close}
   </>:legal?<>
-   <section className="mkt-section"><div className="site-container prose"><h2>{heading}</h2><p>{d.outcome}</p><h2>Information to review</h2>{checklist}<h2>Preparation</h2><p>{d.prepare}</p><h2>Document status and limitations</h2><p>{d.boundary}</p><p>The current prescribed source, effective version and applicable requirements must be verified before use. No downloadable or executable statutory form is provided in this preview.</p><p><Link to="/residential/forms-and-notices">Browse forms and notices</Link>.</p></div></section>{close}
+   <section className="mkt-section"><div className="site-container prose"><h2>{heading}</h2><p>{d.outcome}</p><h2>Information to review</h2>{checklist}<h2>Preparation</h2><p>{d.prepare}</p><h2>Document status and limitations</h2><p>{d.boundary}</p><p>The current prescribed source, effective version and applicable requirements must be verified before use. No downloadable or executable statutory form is provided in this preview.</p><p><a href="https://www.consumerprotection.wa.gov.au/rental-forms-and-notices">Current WA Consumer Protection rental forms and notices</a> — official source for the prescribed and other published documents.</p><p><Link to="/residential/forms-and-notices">Browse forms and notices</Link>.</p></div></section>{close}
   </>:p.type==='PT07-A'?<>
    <ServiceSection eyebrow="Next steps" title={heading} neutral><ServiceProcess steps={steps}/><p>{d.prepare}</p><p>{d.outcome}</p><p>{d.boundary}</p>{p.ref.startsWith('9.')&&<Link className="button secondary" to="/leasing">Browse advertised properties</Link>}</ServiceSection>
    <ServiceSection eyebrow="Related assistance" title="Find the right pathway">{links}</ServiceSection>{close}

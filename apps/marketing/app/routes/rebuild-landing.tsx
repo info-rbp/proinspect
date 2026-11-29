@@ -24,7 +24,7 @@ const landings: Record<string, Landing> = {
     resources: [
       { title: 'Property requirements', description: 'Outline your property type, the work you need and the outcomes you want to discuss.', href: '/contact', action: 'Contact ProInspect' },
       { title: 'Maintenance support', description: 'Explore the existing maintenance information and discuss the appropriate scope for your property.', href: '/maintenance', action: 'Explore maintenance' },
-      { title: 'Existing accounts', description: 'Access your existing authorised ProInspect property and organisation workspaces.', href: '/client', action: 'Sign in to ProInspect' },
+      { title: 'Discuss your property', description: 'Tell us about your premises and the support you would like to explore.', href: '/contact', action: 'Contact Us' },
     ],
   },
   'co-spaces': {
@@ -162,7 +162,7 @@ function SubscriptionLanding({page}:{page:Landing}) {
     </ServiceFeature>
     <ServiceSection eyebrow="How subscriptions work" title="Understand the arrangement before joining.">
       <ServiceProcess steps={[
-        {title:'Register',copy:'Create a free account and identify the authorised property.'},
+        {title:'Contact Us',copy:'Tell us about the property and recurring services you need.'},
         {title:'Review scope',copy:'Confirm the service schedule, visit limits, applicable charges and availability.'},
         {title:'Agree terms',copy:'Review approved contractual terms before accepting any paid arrangement.'},
       ]}/>
@@ -171,11 +171,11 @@ function SubscriptionLanding({page}:{page:Landing}) {
       <ServiceTiles items={page.resources.map(r=>({title:r.title,copy:r.description,href:r.href,action:r.action,icon:'report' as const}))}/>
     </ServiceSection>
     <ServiceFeature image="maintenance" reverse eyebrow="Individual services" title="Choose a service when you need it.">
-      <p>Individual eligible services remain available independently of a subscription. Sign in for applicable pricing or request a quote; scope and availability must be confirmed.</p>
+      <p>Individual eligible services remain available independently of a subscription. Contact us for applicable pricing or a quote; scope and availability must be confirmed.</p>
       <Link className="button secondary" to="/residential/services">View individual services <span aria-hidden="true">→</span></Link>
     </ServiceFeature>
     <ServiceFaq questions={[
-      ['Does creating an account start a paid subscription?', 'No. Registration is free. Scope, availability and approved terms must be agreed before any paid arrangement begins.'],
+      ['Does making an enquiry start a paid subscription?', 'No. Scope, availability and approved terms must be agreed before any paid arrangement begins.'],
       ['Are the proposed subscription concepts available to purchase?', 'No. Their pricing, inclusions and availability are being finalised. Review existing Residential information separately.'],
       ['Does the Residential subscription cover unlimited work?', 'No. The agreed service schedule sets inclusions, visit limits, extras and any early-exit terms.'],
     ]}/>

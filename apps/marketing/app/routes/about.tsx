@@ -17,7 +17,7 @@ export default function About(){return <>
  <div className="pi-about-hero"><EditorialHero eyebrow="About Us" title="Property Support. Designed Around You."
   intro="ProInspect brings together the services needed to keep rental properties moving, with innovative inspection, leasing and maintenance solutions designed to save owners time and help maximise rental income."
   image="residential" primary={{label:'See Our Residential Services',to:'/residential/services'}}
-  secondary={{label:'Get Started Today',to:'/client'}}/></div>
+  secondary={{label:'Contact Us',to:'/contact'}}/></div>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-introduction pi-about-purpose">
   <div className="pi-about-purpose-image"><BrandImage name="maintenance"/></div>
   <div><p className="eyebrow">Our Purpose</p><h2>Less time chasing tasks. More clarity over your property.</h2>
@@ -60,7 +60,6 @@ export default function About(){return <>
  </div></section>
  <section className="mkt-final-cta"><div className="site-container mkt-cta-inner"><div>
   <p className="eyebrow">Get started</p><h2>Let’s make property work easier.</h2>
-  <p>Create a free account, explore Residential services or contact us about an agreed property workload.</p>
- </div><div className="actions"><Link className="button mkt-button-light" to="/client">Sign Up Today <span aria-hidden="true">→</span></Link>
- <Link className="button mkt-button-outline-light" to="/contact">Contact</Link></div></div></section>
+  <p>Explore Residential services or contact us about an agreed property workload. We will review your requirements and clarify the next step.</p>
+ </div><div className="actions"><Link className="button mkt-button-light" to="/contact">Contact Us <span aria-hidden="true">→</span></Link></div></div></section>
 </>}

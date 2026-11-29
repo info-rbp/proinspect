@@ -14,7 +14,7 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   const [open, setOpen] = useState<string | null>(null);
 
   const standalone = Boolean(appOrigin);
-  const navItems = standalone ? V2_PRIMARY.map(p=>({label:p.title,href:p.href})) : PUBLIC_NAVIGATION.filter(item=>item.href!=='/client');
+  const navItems = standalone ? V2_PRIMARY.map(p=>({label:p.title,href:p.href})) : PUBLIC_NAVIGATION.filter(item=>item.href!=='/contact');
   const active = activePublicCategory(pathname);
   const current = (href: string) =>
     pathname.replace(/\/+$/, '') === href ? 'page' : active === href ? 'location' : undefined;
