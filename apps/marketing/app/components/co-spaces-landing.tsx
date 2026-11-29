@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
 import { EditorialHero } from './editorial';
-import { BrandImage } from './brand-image';
-import { ServiceSection, ServiceFeature, SubscriptionFeature, ServiceCta } from './service-page';
+import { ServiceSection, ServiceFeature, SubscriptionFeature, ServiceCta, ServiceProcess, ServiceTiles } from './service-page';
 export function CoSpacesLanding() {
   return (
     <>
@@ -17,36 +16,14 @@ export function CoSpacesLanding() {
         eyebrow="Our Co-Spaces solutions"
         title="Rethinking the way we use property."
       >
-        <div className="pi-space-grid">
-          {[
-            {
-              title: 'Co-Living',
-              image: 'co-living' as const,
-              copy: 'Explore shared residential accommodation, thoughtfully furnished spaces, resident support and coordinated property care within an agreed operating arrangement.',
-              to: '/co-living',
-            },
-            {
-              title: 'Co-Working',
-              image: 'co-working' as const,
-              copy: 'Explore the potential of flexible workspaces and shared facilities. This offering is introductory; detailed scope and availability remain under development.',
-              to: '/co-spaces/co-working',
-            },
-          ].map((item) => (
-            <article className="pi-space-card" key={item.title}>
-              <BrandImage name={item.image} />
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.copy}</p>
-                <Link className="pi-inline-link" to={item.to}>
-                  Explore {item.title} solutions <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ServiceTiles items={[
+          {title:'Co-Living', image:'co-living', copy:'Explore shared residential accommodation, thoughtfully furnished spaces, resident support and coordinated property care within an agreed operating arrangement.', href:'/co-living',action:'Explore Co-Living solutions'},
+          {title:'Co-Working', image:'co-working', copy:'Explore the potential of flexible workspaces and shared facilities. This offering is introductory; detailed scope and availability remain under development.', href:'/co-spaces/co-working',action:'Explore Co-Working solutions'},
+        ]}/>
       </ServiceSection>
       <ServiceFeature
         image="innovation"
+        tone="deep"
         eyebrow="Unlocking property potential"
         title="Start with the space. Consider the possibilities."
       >
@@ -67,29 +44,11 @@ export function CoSpacesLanding() {
         eyebrow="From property to shared space"
         title="Turning possibilities into practical solutions."
       >
-        <ol className="pi-process-list">
-          <li>
-            <span className="pi-step-number">01</span>
-            <h3>Explore suitability</h3>
-            <p>Discuss the property, proposed use, likely occupants and required permissions.</p>
-          </li>
-          <li>
-            <span className="pi-step-number">02</span>
-            <h3>Plan the establishment</h3>
-            <p>
-              Agree the layout, furnishings, shared facilities, budget and responsibilities before
-              any work.
-            </p>
-          </li>
-          <li>
-            <span className="pi-step-number">03</span>
-            <h3>Confirm ongoing support</h3>
-            <p>
-              Define the operating arrangement and authorised communication, care and access
-              pathways. Co-Working remains enquiry-only.
-            </p>
-          </li>
-        </ol>
+        <ServiceProcess steps={[
+          {title:'Explore suitability',copy:'Discuss the property, proposed use, likely occupants and required permissions.'},
+          {title:'Plan the establishment',copy:'Agree the layout, furnishings, shared facilities, budget and responsibilities before any work.'},
+          {title:'Confirm ongoing support',copy:'Define the operating arrangement and authorised communication, care and access pathways. Co-Working remains enquiry-only.'},
+        ]}/>
       </ServiceSection>
       <SubscriptionFeature kind="co-spaces" />
       <ServiceSection
@@ -106,6 +65,9 @@ export function CoSpacesLanding() {
             Browse Co-Working listings <span aria-hidden="true">↗</span>
           </Link>
         </div>
+      </ServiceSection>
+      <ServiceSection eyebrow="Our commitment" title="Shared spaces, considered carefully." neutral>
+        <ServiceTiles items={[{title:"Comfort",copy:"Consider the needs of the people using the space.",icon:"home"},{title:"Flexibility",copy:"Agree a suitable property-specific arrangement before proceeding.",icon:"building"},{title:"Privacy",copy:"Keep private information and access restricted to authorised relationships.",icon:"keys"}]}/>
       </ServiceSection>
       <ServiceCta
         title="Explore the potential of your property."

@@ -14,7 +14,7 @@ import {
 } from 'react-router';
 import { seo } from '../lib/seo';
 import { MarketingCta } from '../components/marketing-ui';
-import { MarketingPageHero, MarketingSectionTitle, MarketingEditorialBlocks } from '../components/page-patterns';
+import { MarketingPageHero, MarketingSectionTitle, MarketingEditorialBlocks, EditorialReading } from '../components/page-patterns';
 
 const pages: Record<string, { title: string; intro: string; sections: Array<[string, string]> }> = {
   'how-it-works': {
@@ -177,7 +177,7 @@ export default function Information() {
               ? (p.legalApproved?'Version '+p.version+'; effective '+p.effectiveAt+'. Accepted historical versions are retained separately.':'The final policy or contract will take effect only after its actual operator, commitments, applicable disclosures and publication date have been approved.')
               : how ? 'Different engagements need different onboarding steps, approvals and reporting.' : client ? 'See how instructions, records and next actions stay associated with the property.' : why ? 'The outcome matters: a documented task, a clear next action and appropriate oversight.' : serviceArea ? 'Enter a suburb and postcode to review the local service reference.' : 'Find the right support and agree the scope before attendance.'}
           />
-          <MarketingEditorialBlocks sections={p.sections} numbered={how} />
+          {legal ? <EditorialReading sections={p.sections}/> : <MarketingEditorialBlocks sections={p.sections} numbered={how} />}
           {serviceArea && <CoverageLookup />}
         </div>
       </section>

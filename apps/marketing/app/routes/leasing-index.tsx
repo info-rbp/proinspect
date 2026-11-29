@@ -8,6 +8,7 @@ import { LEASING_PROPERTY_TYPES, leasingPropertyType, leasingPropertyTypeLabel, 
 import { isLeasingDemoListing, leasingResultsUrl, leasingSearchSuffix, leasingDate, listingFacts, listingTypeName, listingInspectionLabel, listingApplicationLabel } from '../../../../packages/marketing/leasing-presentation';
 import { seo } from '../lib/seo';
 import { EditorialHero } from '../components/editorial';
+import { ServiceFeature, ServiceCta } from '../components/service-page';
 import { ListingPhotoMedia, PhotoPlaceholder } from '../components/leasing-gallery';
 import '../../../../packages/ui/leasing.css';
 
@@ -87,5 +88,10 @@ export default function LeasingIndex(){
    <ol className="pi-process-list">{steps.map(step=><li key={step.title}><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={step.path}/></svg><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
    <div className="pi-leasing-note"><p>ProInspect facilitates advertised inspections on behalf of the responsible landlord or leasing agent. The responsible party sets leasing terms, application requirements and decisions. An inspection registration or expression of interest is not a rental application.</p><Link className="pi-inline-link" to="/open-home/check-in">Attending an inspection? Open home check-in <span aria-hidden="true">→</span></Link></div>
   </div></section>
+  <ServiceFeature image="subscription-care" reverse eyebrow="Already started?" title="Continue an existing application.">
+    <p>Use the secure recovery pathway for an application you have already started. Registration for an inspection is not an application, and the responsible landlord or agent makes the decision.</p>
+    <Link className="button secondary" to="/rental-application/recover">Resume an application <span aria-hidden="true">→</span></Link>
+  </ServiceFeature>
+  <ServiceCta title="Find help for your rental journey." copy="Understand the inspection, maintenance and tenant support pathways before taking your next step." label="Tenant information" href="/tenants" secondary={{label:'Open home check-in',href:'/open-home/check-in'}}/>
  </div>;
 }

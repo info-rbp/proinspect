@@ -29,6 +29,12 @@ try {
       '/maintenance',
       '/tenants',
       '/leasing',
+      '/modular',
+      '/construction',
+      '/subscriptions',
+      '/information',
+      '/services/property-condition-report',
+      '/services/routine-inspection',
     ]) {
       const context = await browser.newContext({
         viewport: { width: mobile ? 390 : 1440, height: 900 },

@@ -27,7 +27,8 @@ test('every public marketing route uses shared navigation, typography, footer an
     expect(html, path).toMatch(/<h1[\s>]/);
     if (['/', '/who-we-help', '/about', '/contact', '/residential', '/co-living', '/maintenance'].includes(path)) expect(html).toContain('pi-editorial-hero');
     else if (path.startsWith('/services/') && !path.startsWith('/services/category/')) {
-      expect(html, path).toContain('mkt-detail-hero');
+      expect(html, path).toContain('data-public-band="service-hero"');
+      expect(html, path).toContain('pi-editorial-hero');
     } else expect(html, path).toContain('mkt-page-hero');
   }
 });

@@ -6,6 +6,8 @@ import {
   SubscriptionFeature,
   ServiceFaq,
   ServiceCta,
+  ServiceProcess,
+  ServiceFeature,
 } from './service-page';
 import { SECTOR_OVERVIEWS } from '../../../../packages/marketing/sector-overviews';
 import { MAINTENANCE_APPROVAL } from '../../../../packages/marketing/public-facts';
@@ -30,6 +32,7 @@ export function MaintenanceLanding() {
           items={[
             {
               title: 'Reactive maintenance',
+              image: 'maintenance',
               copy: 'Record an unexpected issue and arrange an instructed attendance to help identify the right next step.',
               icon: 'tools',
               href: '/services/maintenance-attendance',
@@ -37,6 +40,7 @@ export function MaintenanceLanding() {
             },
             {
               title: 'Preventative property care',
+              image: 'residential',
               copy: 'Discuss condition checks and planned care that bring emerging maintenance needs to your attention.',
               icon: 'calendar',
               href: '/contact?topic=preventative-care',
@@ -44,6 +48,7 @@ export function MaintenanceLanding() {
             },
             {
               title: 'Contractor coordination',
+              image: 'construction',
               copy: 'Keep approved quotations, qualified trades, lawful site access and practical follow-up together.',
               icon: 'people',
               href: '/residential/services/maintenance-management',
@@ -51,6 +56,7 @@ export function MaintenanceLanding() {
             },
             {
               title: 'General property care',
+              image: 'maintenance',
               copy: 'Agree safe minor tasks, property presentation, gardens and waste support. Regulated work stays with qualified trades.',
               icon: 'home',
               href: '/contact?topic=property-care',
@@ -68,6 +74,7 @@ export function MaintenanceLanding() {
           items={[
             {
               title: 'Residential',
+              image: 'residential',
               copy: 'Rental maintenance and property presentation for authorised owners and agencies.',
               icon: 'home',
               href: '/residential',
@@ -75,6 +82,7 @@ export function MaintenanceLanding() {
             },
             {
               title: 'Co-Living',
+              image: 'co-living',
               copy: 'Shared facilities and resident-reported concerns within the agreed operating arrangement.',
               icon: 'people',
               href: '/co-living',
@@ -82,6 +90,7 @@ export function MaintenanceLanding() {
             },
             {
               title: 'Commercial',
+              image: 'commercial',
               copy: 'Discuss premises care and operating requirements. Commercial services remain enquiry-based.',
               icon: 'building',
               href: '/contact?topic=commercial-maintenance',
@@ -89,6 +98,7 @@ export function MaintenanceLanding() {
             },
             {
               title: 'Co-Working',
+              image: 'co-working',
               copy: 'Discuss workplace presentation and shared facilities. Scope and availability are yet to be confirmed.',
               icon: 'building',
               href: '/contact?topic=co-working-maintenance',
@@ -103,41 +113,17 @@ export function MaintenanceLanding() {
         title="From the first concern to the final outcome."
         intro="One clear process keeps the request, approval and outcome connected to your property."
       >
-        <ol className="pi-process-list pi-care-process">
-          <li>
-            <span className="pi-step-number">01</span>
-            <h3>Understand the issue</h3>
-            <p>
-              Record the location, visible conditions and safe access requirements. Identify when a
-              qualified specialist is needed.
-            </p>
-          </li>
-          <li>
-            <span className="pi-step-number">02</span>
-            <h3>Agree the work</h3>
-            <p>
-              {MAINTENANCE_APPROVAL} There is no automatic spending allowance; variations need
-              approval too.
-            </p>
-          </li>
-          <li>
-            <span className="pi-step-number">03</span>
-            <h3>Coordinate attendance</h3>
-            <p>
-              Arrange authorised access and appropriate contractors. Regulated repairs and
-              specialist certification remain with qualified providers.
-            </p>
-          </li>
-          <li>
-            <span className="pi-step-number">04</span>
-            <h3>Record the outcome</h3>
-            <p>
-              Review visible completion, retain the relevant records and identify outstanding items
-              requiring a further decision.
-            </p>
-          </li>
-        </ol>
+        <ServiceProcess steps={[
+          {title:'Understand the issue',copy:'Record the location, visible conditions and safe access requirements. Identify when a qualified specialist is needed.'},
+          {title:'Agree the work',copy:MAINTENANCE_APPROVAL + ' There is no automatic spending allowance; variations need approval too.'},
+          {title:'Coordinate attendance',copy:'Arrange authorised access and appropriate contractors. Regulated repairs and specialist certification remain with qualified providers.'},
+          {title:'Record the outcome',copy:'Review visible completion, retain the relevant records and identify outstanding items requiring a further decision.'},
+        ]}/>
       </ServiceSection>
+      <ServiceFeature image="innovation" tone="deep" eyebrow="The documented outcome" title="Keep approved work and its outcome connected.">
+        <p>Retain the request, approved scope and relevant observations in the authorised property context. Completed works evidence does not replace specialist certification or approval of further costs.</p>
+        <Link className="pi-inline-link" to="/services/completed-works-inspection">Explore completed works inspections <span aria-hidden="true">↗</span></Link>
+      </ServiceFeature>
       <section className="mkt-section pi-editorial-section pi-neutral">
         <div className="site-container pi-assistance-notice">
           <div>

@@ -1,4 +1,4 @@
-import { ServiceSection, ServiceTiles } from '../components/service-page';
+import { ServiceSection, ServiceTiles, ServiceFeature, ServiceCta } from '../components/service-page';
 import { Link } from 'react-router';
 import { EditorialHero } from '../components/editorial';
 import { MarketingFaq } from '../components/page-patterns';
@@ -190,6 +190,10 @@ export default function Tenants() {
           </Link>
         </div>
       </section>
+      <ServiceFeature image="subscription-care" tone="deep" eyebrow="Your tenant workspace" title="Keep your property information connected.">
+        <p>Use the email associated with your verified invitation or property relationship. Your authorised workspace provides access only to records and actions appropriate to that relationship.</p>
+        <Link className="pi-inline-link" to="/client">Sign in to your workspace <span aria-hidden="true">↗</span></Link>
+      </ServiceFeature>
       <section className="mkt-section pi-editorial-section">
         <div className="site-container pi-faq-layout">
           <div>
@@ -223,21 +227,7 @@ export default function Tenants() {
           />
         </div>
       </section>
-      <section className="mkt-final-cta">
-        <div className="site-container mkt-cta-inner">
-          <div>
-            <p className="eyebrow">We can point you in the right direction</p>
-            <h2>Have a question about ProInspect’s role?</h2>
-            <p>
-              For a ProInspect service or access question, get in touch. For tenancy decisions or
-              urgent repairs, contact your responsible manager.
-            </p>
-          </div>
-          <Link className="button mkt-button-light" to="/contact">
-            Contact <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
+      <ServiceCta eyebrow="We can point you in the right direction" title="Have a question about ProInspect’s role?" copy="For a ProInspect service or access question, get in touch. For tenancy decisions or urgent repairs, contact your responsible manager." label="Contact" href="/contact" secondary={{label:'Access your account',href:'/client'}}/>
     </>
   );
 }

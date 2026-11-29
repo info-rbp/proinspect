@@ -48,6 +48,7 @@ Use Cloudflare's existing Git connection to `main`, not a GitHub Actions connect
 
 ## Authoritative contracts
 
+- [Public website design guide](docs/PUBLIC_WEBSITE_DESIGN_GUIDE.md) — governing public presentation and component patterns, with the PCR service-page reference.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Domain model](docs/DOMAIN_MODEL.md)
 - [Authorization](docs/AUTHORIZATION.md)

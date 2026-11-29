@@ -1,6 +1,6 @@
-import {Link} from 'react-router';
 import {EditorialHero} from '../components/editorial';
 import {MarketingFaq} from '../components/page-patterns';
+import {ServiceCta} from '../components/service-page';
 import {seo} from '../lib/seo';
 const sections=[
  {id:'booking',title:'Booking and individual services',questions:[
@@ -31,8 +31,5 @@ export default function HelpCentre(){return <>
    <nav className="pi-residential-related" aria-label="Help topics">{sections.map(s=><a key={s.id} href={'#'+s.id}>{s.title}<span aria-hidden="true">↓</span></a>)}</nav>
    {sections.map(s=><section className="pi-help-section" id={s.id} key={s.id}><div className="pi-section-heading"><h2>{s.title}</h2></div><MarketingFaq questions={s.questions as [string,string][]}/></section>)}
   </div></section>
-  <section className="mkt-final-cta"><div className="site-container mkt-cta-inner"><div><p className="eyebrow">Need something else?</p><h2>Ask about your property.</h2>
-    <p>Tell us what you need. Do not include keys, access codes or sensitive tenant documents in a public enquiry.</p></div>
-    <div className="actions"><Link to="/contact" className="button mkt-button-light">Contact ProInspect <span aria-hidden="true">→</span></Link></div>
-  </div></section>
+  <ServiceCta eyebrow="Need something else?" title="Ask about your property." copy="Tell us what you need. Do not include keys, access codes or sensitive tenant documents in a public enquiry." label="Contact ProInspect" href="/contact"/>
 </>}

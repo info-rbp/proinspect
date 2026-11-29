@@ -6,9 +6,12 @@ import {
   ServiceSection,
   ServiceTiles,
   SubscriptionFeature,
+  ServiceProcess,
+  ServiceFeature,
+  ServiceFaq,
+  ServiceCta,
   type ServiceIconName,
 } from './service-page';
-import { MarketingFaq } from './page-patterns';
 
 const questions: [string, string][] = [
   [
@@ -50,6 +53,7 @@ export function ResidentialLanding() {
           items={RESIDENTIAL_CATEGORIES.map((item, i) => ({
             title: item.title,
             copy: item.intro,
+            image: item.image,
             href: '/residential/services/' + item.slug,
             action: 'Explore ' + item.title,
             icon: (
@@ -72,6 +76,7 @@ export function ResidentialLanding() {
           items={[
             {
               title: 'Private landlords',
+              image: 'residential',
               copy: 'Keep control of your rental and choose practical inspections, attendance and support for the work you need.',
               icon: 'home',
               href: '/who-we-help/private-landlords',
@@ -79,6 +84,7 @@ export function ResidentialLanding() {
             },
             {
               title: 'Property management agencies',
+              image: 'subscription-care',
               copy: 'Add on-site capacity and connected reporting to your team, with instructions and authority clearly agreed.',
               icon: 'people',
               href: '/who-we-help/property-management-agencies',
@@ -87,32 +93,20 @@ export function ResidentialLanding() {
           ]}
         />
       </ServiceSection>
-      <section className="mkt-section pi-editorial-section">
-        <div className="site-container pi-residential-feature">
-          <div className="pi-residential-feature-image">
-            <IllustrativeReport compact />
-          </div>
-          <div className="pi-residential-feature-content">
-            <p className="eyebrow">The ProInspect approach</p>
-            <h2>Practical work. Connected reporting.</h2>
-            <p>
-              Our own property-services platform brings authorised bookings, work orders, inspection
-              observations and issued reports together, with information connected to the right
-              property.
-            </p>
-            <p>
-              Inspection reports are reviewed before issue. The exact content, template and any
-              statutory requirements depend on the service commissioned.
-            </p>
-            <Link className="button secondary" to="/example-reports">
-              View Example Inspection Reports <span aria-hidden="true">→</span>
-            </Link>
-            <p className="pi-residential-note">
-              Illustrative example only; not an issued statutory form.
-            </p>
-          </div>
-        </div>
-      </section>
+      <ServiceSection eyebrow="Your property journey" title="From instruction to a useful record.">
+        <ServiceProcess steps={[
+          {title:'Instruct',copy:'Choose the property task and provide the relevant authorised details.'},
+          {title:'Arrange',copy:'Agree scope, lawful access, applicable fees and available timing.'},
+          {title:'Deliver',copy:'We carry out the agreed work within the confirmed instructions.'},
+          {title:'Report',copy:'Review issued observations and records in the authorised property context.'},
+        ]}/>
+      </ServiceSection>
+      <ServiceFeature tone="deep" eyebrow="The ProInspect approach" title="Practical work. Connected reporting." media={<IllustrativeReport compact />}>
+        <p>Our own property-services platform brings authorised bookings, work orders, inspection observations and issued reports together, with information connected to the right property.</p>
+        <p>Inspection reports are reviewed before issue. The exact content, template and any statutory requirements depend on the service commissioned.</p>
+        <Link className="pi-inline-link" to="/example-reports">View Example Inspection Reports <span aria-hidden="true">↗</span></Link>
+        <p className="pi-residential-note">Illustrative example only; not an issued statutory form.</p>
+      </ServiceFeature>
       <SubscriptionFeature />
       <ServiceSection eyebrow="Our commitment to you" title="Support that works around your needs.">
         <ServiceTiles
@@ -135,38 +129,8 @@ export function ResidentialLanding() {
           ]}
         />
       </ServiceSection>
-      <section className="mkt-section pi-editorial-section">
-        <div className="site-container pi-faq-layout">
-          <div>
-            <p className="eyebrow">Good to know</p>
-            <h2>Your questions, answered.</h2>
-            <p>
-              Find more answers in our <Link to="/help-centre">Help Centre</Link>.
-            </p>
-            <Link className="button secondary" to="/help-centre">
-              Visit Our Help Centre <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <MarketingFaq questions={questions} />
-        </div>
-      </section>
-      <section className="mkt-final-cta">
-        <div className="site-container mkt-cta-inner">
-          <div>
-            <p className="eyebrow">Ready for the next step?</p>
-            <h2>Let’s Get Started Now.</h2>
-            <p>
-              Sign up for a free account today, add your authorised property and explore the
-              services available to you.
-            </p>
-          </div>
-          <div className="actions">
-            <Link to="/client" className="button mkt-button-light">
-              Sign Up Today <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceFaq questions={questions}><Link className="button secondary" to="/help-centre">Visit Our Help Centre <span aria-hidden="true">→</span></Link></ServiceFaq>
+      <ServiceCta eyebrow="Ready for the next step?" title="Let’s Get Started Now." copy="Sign up for a free account today, add your authorised property and explore the services available to you." label="Sign Up Today" href="/client"/>
     </>
   );
 }

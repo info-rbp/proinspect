@@ -3,6 +3,8 @@ import { CoSpacesLanding } from '../components/co-spaces-landing';
 import { Link, useLoaderData, type LoaderFunctionArgs, type MetaFunction } from 'react-router';
 import { EditorialHero } from '../components/editorial';
 import { RebuildSubscriptionTiles } from '../components/rebuild-subscription-tiles';
+import { ServiceSection, ServiceTiles, ServiceFeature, ServiceProcess, ServiceFaq, ServiceCta } from '../components/service-page';
+import { PLAN_TERM, PLAN_SCOPE, RESIDENTIAL_BILLING_UNIT } from '../../../../packages/marketing/public-facts';
 import type { BrandImageKey } from '../components/brand-image';
 import { seo } from '../lib/seo';
 
@@ -100,33 +102,125 @@ export function loader({ request }: LoaderFunctionArgs) {
 export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) =>
   page ? seo(page.label, page.intro, '/' + page.key, { noindex: true }) : [];
 
+// These sections are editorial, not a catalogue or an activation of services.
+function ProjectLanding({ page }: { page: Landing & {key:string} }) {
+  const modular = page.key === 'modular';
+  return <>
+    <EditorialHero eyebrow={page.label} title={page.title} intro={page.intro} image={page.image}
+      primary={{label:'Contact ProInspect',to:'/contact'}} secondary={{label:'Explore information',to:'#landing-options'}}/>
+    <ServiceSection id="landing-options" eyebrow={page.label} title={page.heading} intro={page.note} neutral>
+      <ServiceTiles items={(modular ? [
+        {title:'Residential possibilities',copy:'Discuss potential layouts and site considerations for a residential project.',image:'residential'},
+        {title:'Shared accommodation',copy:'Consider how a proposed layout could suit shared facilities and the people using them.',image:'co-living'},
+        {title:'Commercial possibilities',copy:'Discuss potential business-space requirements, subject to site suitability and approvals.',image:'commercial'},
+      ] : [
+        {title:'Project coordination',copy:'Discuss the proposed scope, milestones and responsibilities before any engagement.',image:'construction'},
+        {title:'Property attendance and progress records',copy:'Explore what observations or records may be useful to the responsible project team.',image:'innovation'},
+        {title:'Handover considerations',copy:'Discuss access, information and qualified-provider requirements for the project.',image:'subscription-care'},
+      ])}/>
+    </ServiceSection>
+    <ServiceFeature image={page.image} tone="deep" eyebrow={modular?'Building possibilities':'Project considerations'} title={modular?'Start with the property and the possibilities.':'Keep scope and responsibilities in view.'}>
+      <p>{modular?'Property layout, site constraints, intended use and required approvals need assessment. Discuss these considerations before any design or establishment commitment.':'A project-specific discussion helps identify the intended outcomes, responsible parties and work that would require separately authorised specialists.'}</p>
+      <p>{page.note}</p>
+      <Link className="pi-inline-link" to="/contact">Discuss your requirements <span aria-hidden="true">↗</span></Link>
+    </ServiceFeature>
+    <ServiceSection eyebrow="From concept to a reviewed scope" title="Understand the next steps before committing.">
+      <ServiceProcess steps={[
+        {title:'Discuss',copy:'Tell us about the property, intended outcome and general location.'},
+        {title:'Assess',copy:'Consider site constraints, required approvals, responsibilities and appropriate providers.'},
+        {title:'Review',copy:'Confirm whether a suitable scope can be proposed. No work or booking is established by an enquiry.'},
+      ]}/>
+    </ServiceSection>
+    <ServiceSection eyebrow="Related property information" title="Explore the existing ProInspect website." neutral>
+      <ServiceTiles items={[
+        ...page.resources.map(r=>({title:r.title,copy:r.description,href:r.href,action:r.action,image:page.image})),
+        {title:modular?'Construction':'Modular',copy:'Explore introductory property project information.',href:modular?'/construction':'/modular',image:modular?'construction':'modular'},
+        {title:'Maintenance',copy:'Read existing maintenance information and approved-work boundaries.',href:'/maintenance',image:'maintenance'},
+      ]}/>
+    </ServiceSection>
+    <ServiceFaq questions={[
+      ['Can I book this service online?', 'No. This page provides information and an enquiry pathway only. Detailed scope and availability must be confirmed.'],
+      ['Does an enquiry authorise project work?', 'No. Property-specific responsibilities, required approvals, scope and costs must be agreed before any work proceeds.'],
+      ['Are design, building or specialist certifications included?', 'No specialist qualification, certification or approved project scope is represented by this introductory page.'],
+    ]}/>
+    <ServiceCta title={modular?'Explore your modular requirements.':'Tell us about your project.'} copy="Discuss the property, your objectives and what needs to be confirmed. No new service availability is established here."/>
+  </>;
+}
+
+function SubscriptionLanding({page}:{page:Landing}) {
+  return <>
+    <EditorialHero eyebrow={page.label} title={page.title} intro={page.intro} image="subscription-care"
+      primary={{label:'Explore information',to:'#landing-options'}} secondary={{label:'Existing Residential subscription',to:'/residential/subscriptions'}}/>
+    <ServiceSection id="landing-options" eyebrow="Subscription information" title={page.heading} intro={page.note} neutral>
+      <div className="pi-subscription-landing-options"><RebuildSubscriptionTiles/>
+      <p>Subscription details and inclusions will be available as each offering is finalised. These concepts do not activate a paid service.</p></div>
+    </ServiceSection>
+    <ServiceFeature image="residential" tone="deep" eyebrow="Existing Residential subscription" title="Support throughout the life of your rental.">
+      <p>{RESIDENTIAL_BILLING_UNIT}</p><p>{PLAN_TERM} {PLAN_SCOPE}</p>
+      <p>Proposed contract terms and live payment activation remain subject to the necessary approvals.</p>
+      <Link className="pi-inline-link" to="/residential/subscriptions">View residential subscriptions <span aria-hidden="true">↗</span></Link>
+    </ServiceFeature>
+    <ServiceSection eyebrow="How subscriptions work" title="Understand the arrangement before joining.">
+      <ServiceProcess steps={[
+        {title:'Register',copy:'Create a free account and identify the authorised property.'},
+        {title:'Review scope',copy:'Confirm the service schedule, visit limits, applicable charges and availability.'},
+        {title:'Agree terms',copy:'Review approved contractual terms before accepting any paid arrangement.'},
+      ]}/>
+    </ServiceSection>
+    <ServiceSection eyebrow="Existing subscription information" title="Explore your options." neutral>
+      <ServiceTiles items={page.resources.map(r=>({title:r.title,copy:r.description,href:r.href,action:r.action,icon:'report' as const}))}/>
+    </ServiceSection>
+    <ServiceFeature image="maintenance" reverse eyebrow="Individual services" title="Choose a service when you need it.">
+      <p>Individual eligible services remain available independently of a subscription. Sign in for applicable pricing or request a quote; scope and availability must be confirmed.</p>
+      <Link className="button secondary" to="/residential/services">View individual services <span aria-hidden="true">→</span></Link>
+    </ServiceFeature>
+    <ServiceFaq questions={[
+      ['Does creating an account start a paid subscription?', 'No. Registration is free. Scope, availability and approved terms must be agreed before any paid arrangement begins.'],
+      ['Are the proposed subscription concepts available to purchase?', 'No. Their pricing, inclusions and availability are being finalised. Review existing Residential information separately.'],
+      ['Does the Residential subscription cover unlimited work?', 'No. The agreed service schedule sets inclusions, visit limits, extras and any early-exit terms.'],
+    ]}/>
+    <ServiceCta title="Explore the support that suits your property." copy="Review the existing Residential information or contact ProInspect about your requirements." label="Existing Residential subscription" href="/residential/subscriptions" secondary={{label:'Contact ProInspect',href:'/contact'}}/>
+  </>;
+}
+
+function InformationLanding({page}:{page:Landing}) {
+  const info = (href:string)=>page.resources.find(r=>r.href===href)!;
+  const tile=(href:string)=>{const r=info(href);return {title:r.title,copy:r.description,href:r.href,action:r.action}};
+  return <>
+    <EditorialHero eyebrow={page.label} title={page.title} intro={page.intro} image={page.image} primary={{label:'Explore information',to:'#landing-options'}} secondary={{label:'Contact ProInspect',to:'/contact'}}/>
+    <ServiceSection id="landing-options" eyebrow="Company information" title={page.heading} neutral>
+      <ServiceTiles items={[
+        {...tile('/about'),image:'innovation'},
+        {title:'Who we help',copy:'Explore the existing audience and property support information.',href:'/who-we-help',image:'residential'},
+        {title:'Areas we service',copy:'Check the service-area reference and individual coverage requirements.',href:'/areas-we-service',image:'maintenance'},
+      ]}/>
+    </ServiceSection>
+    <ServiceSection eyebrow="Property knowledge" title="Find practical information for your property.">
+      <ServiceTiles items={[{...tile('/resources'),image:'residential'},{...tile('/example-reports'),image:'subscription-care'},{title:'Service Finder',copy:'Identify a service around the task and intended outcome.',href:'/service-finder',image:'maintenance'}]}/>
+    </ServiceSection>
+    <ServiceFeature image="innovation" tone="deep" eyebrow="The ProInspect approach" title="Practical work. Connected information.">
+      <p>Learn how authorised property instructions, observations and issued records can support the people responsible for the property.</p>
+      <Link className="pi-inline-link" to="/how-it-works">How ProInspect works <span aria-hidden="true">↗</span></Link>
+      <p><Link className="pi-inline-link" to="/client-experience">The client experience <span aria-hidden="true">↗</span></Link></p>
+    </ServiceFeature>
+    <ServiceSection eyebrow="Customer assistance" title="Find the right help." neutral>
+      <ServiceTiles items={[tile('/help-centre'),tile('/contact')]}/>
+    </ServiceSection>
+    <ServiceSection eyebrow="Legal and policy information" title="Review the relevant documents.">
+      <p>Publication and approval status are shown on the individual document pages. Review drafts are not approved or operative terms.</p>
+      <ServiceTiles items={[tile('/privacy'),...[
+        ['Website terms','/website-terms'],['Platform terms','/platform-terms'],['Booking policy','/booking-policy'],['Service scopes','/service-scopes'],['Subscription terms','/subscription-terms'],['Terms overview','/terms'],
+      ].map(([title,href])=>({title,href,copy:'Review the document and its current publication status.',action:'View '+title.toLowerCase(),icon:'report' as const}))]}/>
+    </ServiceSection>
+    <ServiceCta title="How can we help you?" copy="Find general guidance or contact ProInspect about the property and your requirements." label="Contact ProInspect" href="/contact" secondary={{label:'Help Centre',href:'/help-centre'}}/>
+  </>;
+}
+
 export default function RebuildLanding() {
   const page = useLoaderData<typeof loader>();
   if (page.key === 'commercial') return <CommercialLanding/>;
   if (page.key === 'co-spaces') return <CoSpacesLanding/>;
-  return <>
-    <EditorialHero eyebrow={page.label} title={page.title} intro={page.intro} image={page.image}
-      primary={{ label: ['Modular', 'Commercial', 'Construction'].includes(page.label) ? 'Contact ProInspect' : 'Explore information', to: ['Modular', 'Commercial', 'Construction'].includes(page.label) ? '/contact' : '#landing-options' }} />
-    <section className="mkt-section pi-editorial-section pi-neutral" id="landing-options">
-      <div className="site-container">
-        <div className="pi-section-heading">
-          <p className="eyebrow">{page.label}</p>
-          <h2>{page.heading}</h2>
-          {page.note && <p>{page.note}</p>}
-        </div>
-        {page.key === 'subscriptions' && <div className="pi-subscription-landing-options">
-          <RebuildSubscriptionTiles/>
-          <p>Subscription details and inclusions will be available as each offering is finalised.</p>
-          <h2>Existing subscription information</h2>
-        </div>}
-        <div className="mkt-editorial-grid">
-          {page.resources.map(resource => <article className="mkt-editorial-panel" key={resource.href}>
-            <h3>{resource.title}</h3>
-            <p>{resource.description}</p>
-            <Link className="pi-inline-link" to={resource.href}>{resource.action} <span aria-hidden="true">↗</span></Link>
-          </article>)}
-        </div>
-      </div>
-    </section>
-  </>;
+  if (page.key === 'subscriptions') return <SubscriptionLanding page={page}/>;
+  if (page.key === 'information') return <InformationLanding page={page}/>;
+  return <ProjectLanding page={page}/>;
 }
