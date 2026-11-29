@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker from "./app.mjs";
+const origin="https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev";
+const env={APP_ENV:"staging",PLATFORM_ORIGIN:origin,DB:{prepare(sql){assert.equal(sql,"SELECT 1 AS ok");return {first:async()=>({ok:1})}}},PLATFORM_API:{fetch:async(req)=>{assert.equal(req.url,origin+"/api/health");assert.equal(req.method,"GET");return Response.json({ok:true,application:"platform"})}}};
+const req=(path,method="GET")=>new Request("https://onboarding.example"+path,{method});
+test("six preview pathways and no-store headers",async()=>{const r=await worker.fetch(req("/"),env);assert.equal(r.status,200);assert.match(r.headers.get("cache-control"),/no-store/);const s=await r.text();for(const id of ["residential","commercial","co-living","co-working","construction","subscriptions"]){assert.ok(s.includes('href="/'+id+'"'));assert.equal((await worker.fetch(req("/"+id+"/step/7"),env)).status,200)}});
+test("health uses fixed read-only query and fixed backend endpoint",async()=>{const r=await worker.fetch(req("/health"),env);assert.equal(r.status,200);assert.deepEqual(await r.json(),{ok:true,database:true,platform:true,mode:"staging-read-only"})});
+test("rejects mutation, invalid path and nonstaging config",async()=>{assert.equal((await worker.fetch(req("/","POST"),env)).status,405);assert.equal((await worker.fetch(req("/residential/step/99"),env)).status,404);assert.equal((await worker.fetch(req("/"),{...env,APP_ENV:"production"})).status,503)});
+test("fails health when backend or database unavailable",async()=>{const r=await worker.fetch(req("/health"),{...env,DB:{prepare(){throw Error("test")}},PLATFORM_API:{fetch:async()=>new Response("denied",{status:403})}});assert.equal(r.status,503);assert.deepEqual(await r.json(),{ok:false,database:false,platform:false,mode:"staging-read-only"})});
