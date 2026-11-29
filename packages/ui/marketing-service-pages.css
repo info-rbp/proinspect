@@ -271,8 +271,10 @@
 .site .pi-service-detail .pi-service-preparation h3,.site .pi-service-detail .pi-service-scope-intro h3 {font-size:1.2rem;}
 .site .pi-service-detail .pi-service-scope-intro {margin-block:1.6rem;align-items:start;}
 .site .pi-service-detail .pi-deep .pi-inline-link {color:#fff;text-decoration:underline;text-underline-offset:.18em;}
-.site .pi-service-detail .pi-deep .pi-service-outcome-list {color:#e5efed;}
-.site .pi-service-detail .pi-deep .pi-service-outcome-list li::before {color:#f0d2a3;}
+/* Override the legacy check-list's explicit li colour, not just its parent. */
+.site .pi-service-detail .pi-deep .pi-service-outcome-list,
+.site .pi-service-detail .pi-deep .pi-service-outcome-list li {color:#e5efed;}
+.site .pi-service-detail .pi-deep .pi-service-outcome-list li::before {background:#dcf0e5;color:#08715e;}
 .site .pi-pcr-preview {background:#fff;color:#163e42;border:1px solid #b8c8c5;border-radius:4px;padding:clamp(1.1rem,2.5vw,2rem);min-width:0;overflow-wrap:anywhere;}
 .site .pi-service-detail .pi-deep .pi-pcr-preview p {color:#163e42;}
 .site .pi-pcr-preview h3 {font-size:clamp(1.25rem,2vw,1.6rem);margin-block:.4rem 1rem;}

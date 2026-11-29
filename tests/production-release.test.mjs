@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyPlatformDelta, evaluateEvidence, assertCompatible, singleActive, promoteAndVerify } from '../scripts/release/production-release.mjs';
+import { classifyPlatformDelta, evaluateEvidence, assertCompatible, singleActive, promoteAndVerify, assertDesignMarkup } from '../scripts/release/production-release.mjs';
 const entry=(path,extra={})=>({path,mode:'100644',...extra});
 test('routine public content qualifies but unknown or sensitive changes do not',()=>{
  for(const path of ['apps/marketing/app/routes/home.tsx','apps/marketing/app/components/commercial-landing.tsx','packages/ui/marketing-service-pages.css','apps/marketing/app/components/images/photo.webp','tests/browser/service-pages.spec.ts'])
@@ -16,6 +16,28 @@ test('reviewed initial exception is bounded and does not authorise later private
  assert.equal(classifyPlatformDelta([scanner],{bootstrap:true}).lane,'public-platform');
  assert.equal(classifyPlatformDelta([scanner]).lane,'controlled');
  assert.equal(classifyPlatformDelta([entry(scanner.path)],{bootstrap:true}).lane,'controlled');
+});
+test('merged design snapshot is eligible only during the reviewed transition and only for enumerated exact blobs',()=>{
+ const route='apps/marketing/app/routes/service.tsx';
+ const reviewed=entry(route,{unchangedFromDesign:true});
+ const transition={bootstrap:true,designTransition:true};
+ assert.equal(classifyPlatformDelta([reviewed],transition).lane,'public-platform');
+ for(const [candidate,opts] of [
+  [entry(route),transition],
+  [reviewed,{bootstrap:true}],
+  [reviewed,{designTransition:true}],
+  [entry(route,{unchangedFromDesign:true,mode:'120000'}),transition],
+  [entry('apps/platform/worker/api.ts',{unchangedFromDesign:true}),transition],
+  [entry('apps/marketing/app/routes/leasing-property.tsx',{unchangedFromDesign:true}),transition],
+  [entry('packages/marketing/public-facts.ts',{unchangedFromDesign:true}),transition],
+  [entry('pnpm-lock.yaml',{unchangedFromDesign:true}),transition],
+ ])assert.equal(classifyPlatformDelta([candidate],opts).lane,'controlled',candidate.path);
+});
+test('live service smoke requires the complete design and unchanged booking intents',()=>{
+ const path='/services/property-condition-report';
+ const html='<div data-public-page="service-detail">'+['service-hero','purpose-and-scope','documented-outcome','delivery-and-preparation','guidance-and-related-services','booking-and-conversion'].map(b=>'<section data-public-band="'+b+'"></section>').join('')+'<a href="/book/property-condition-report">Book</a><a href="/contact?service=property-condition-report">Quote</a><div class="pi-pcr-preview">Synthetic example — not an issued PCR, genuine customer record or approved statutory form.</div></div>';
+ assert.doesNotThrow(()=>assertDesignMarkup(html,path));
+ for(const missing of ['data-public-page="service-detail"','data-public-band="documented-outcome"','href="/book/property-condition-report"','href="/contact?service=property-condition-report"','not an issued PCR, genuine customer record or approved statutory form'])assert.throws(()=>assertDesignMarkup(html.replace(missing,''),path),missing);
 });
 const good={risk:'public-platform',regression:'success',publicPages:'success',scanner:'success',verify:'success',verifyComplete:true,publicComplete:true};
 test('all applicable exact-source checks are mandatory; independent scanner failure never permits controlled release',()=>{
