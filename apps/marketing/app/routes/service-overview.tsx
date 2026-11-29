@@ -46,7 +46,7 @@ export default function ServiceOverview() {
         intro={page.summary}
         image={page.key === 'student-living' ? 'co-living' : page.key}
         primary={{label:'Explore Services', to:'#service-options'}}
-        secondary={{label:'Get Started Today',to:'/client'}}
+        secondary={{label:'Contact Us',to:'/contact'}}
       />
       <section className="mkt-section pi-editorial-section">
         <div className="site-container pi-introduction">
@@ -141,7 +141,7 @@ export default function ServiceOverview() {
         </div>
       </section>
       <MarketingCta title="Get the right support for your property."
-        description="Create a free account to explore services, or contact ProInspect for a tailored operating scope." />
+        description="Contact ProInspect to explore services and discuss a tailored operating scope." />
     </>
   );
 }

@@ -17,7 +17,22 @@ type Listing={id:string;kind:string;slug:string;title:string;display_address:str
 export async function loader({context,request}:LoaderFunctionArgs){
  const env=context.get(runtimeContext).env as Env;
  const url=new URL(request.url),type=leasingPropertyType(url.searchParams.get('type')),q=(url.searchParams.get('q')??'').slice(0,240);
- const rows=await publicListings(env) as unknown as Omit<Listing,'demo'|'applicationReady'>[];
+ let rows: Omit<Listing,'demo'|'applicationReady'>[] = [];
+ let unavailable=false;
+ // The unified platform retains its original data access. The independent marketing
+ // Worker has no database binding and uses only the existing public listing API.
+ if(env.DB) rows=await publicListings(env) as unknown as typeof rows;
+ else {
+   try {
+     const target=new URL('/api/public/leasing',env.PLATFORM_ORIGIN);
+     if(target.origin===url.origin||target.hostname.endsWith('.invalid'))throw new Error('Unconfigured');
+     const response=await fetch(target,{redirect:'manual',signal:AbortSignal.timeout(10000)});
+     if(!response.ok)throw new Error('Unavailable');
+     const result=await response.json() as {listings?:typeof rows};
+     if(!Array.isArray(result.listings))throw new Error('Invalid response');
+     rows=result.listings.filter(p=>p.kind==='residential'&&!isLeasingDemoListing(p.id)).map(p=>({id:p.id,kind:p.kind,slug:p.slug,title:p.title,display_address:p.display_address,suburb:p.suburb,postcode:p.postcode,price_cents:p.price_cents,price_period:p.price_period,bedrooms:p.bedrooms,bathrooms:p.bathrooms,parking:p.parking,area_sqm:p.area_sqm,available_from:p.available_from,application_mode:p.application_mode,application_url:p.application_url,photo_count:p.photo_count,inspection_count:p.inspection_count,available_inspection_count:p.available_inspection_count,next_inspection_at:p.next_inspection_at}));
+   }catch{unavailable=true;}
+ }
  const visible=rows.filter(p=>!isLeasingDemoListing(p.id)||env.APP_ENV!=='production');
  const selected=filterLeasingListings(visible,type,q);
  // A directory must not promise online applications without the same readiness
@@ -28,11 +43,11 @@ export async function loader({context,request}:LoaderFunctionArgs){
    const demo=isLeasingDemoListing(p.id);
    let applicationReady:boolean|null=false;
    if(!demo&&p.application_mode==='proinspect'&&!safeApplicationUrl(p.application_url)){
-     applicationReady=checks++<6?await rentalListingReady(env,p.slug):null;
+     applicationReady=env.DB&&checks++<6?await rentalListingReady(env,p.slug):null;
    }
    listings.push({...p,demo,applicationReady});
  }
- return {listings};
+ return {listings,unavailable};
 }
 function PropertyCard({property,suffix}:{property:Listing;suffix:string}){
  const url=propertyUrl(property.kind,property.slug)+suffix;
@@ -61,7 +76,7 @@ const steps=[
  {title:'Take the next step',copy:'Follow the property’s advertised application process when applications are open.',path:'M6 3h12l5 5v19H6zM18 3v6h5M10 17l3 3 6-7'},
 ];
 export default function LeasingIndex(){
- const {listings}=useLoaderData<typeof loader>();
+ const {listings,unavailable}=useLoaderData<typeof loader>();
  const [params]=useSearchParams();
  const kind=leasingPropertyType(params.get('type')),q=(params.get('q')??'').trim().slice(0,240);
  const items=filterLeasingListings(listings,kind,q),live=items.filter(p=>!p.demo),demos=items.filter(p=>p.demo);
@@ -79,8 +94,8 @@ export default function LeasingIndex(){
     <button className="button" type="submit">Search properties</button>
     {(kind||q)&&<Link className="pi-inline-link pi-leasing-clear" to={leasingResultsUrl('','')}>Clear filters</Link>}
    </form>
-   <p className="pi-results-count" role="status">{live.length} {live.length===1?'property':'properties'} available{q||kind?' matching your search':''}</p>
-   {live.length===0?<div className="panel pi-leasing-empty"><h3>No properties currently match.</h3><p>{selectedTypeLabel&&!q?'There are no published '+selectedTypeLabel+' properties available at present. Try another property type or view all properties.':'Try another suburb or property type, or check back for new listings. Only approved, published opportunities appear here.'}</p><Link className="pi-inline-link" to={leasingResultsUrl('','')}>View all properties <span aria-hidden="true">→</span></Link></div>:<div className="pi-listing-grid">{live.map(property=><PropertyCard key={property.id} property={property} suffix={suffix}/>)}</div>}
+   <p className="pi-results-count" role="status">{unavailable?'Listing feed temporarily unavailable. Please contact us for assistance.':<>{live.length} {live.length===1?'property':'properties'} available{q||kind?' matching your search':''}</>}</p>
+   {unavailable?<div className="panel"><Link to="/contact">Contact Us</Link></div>:live.length===0?<div className="panel pi-leasing-empty"><h3>No properties currently match.</h3><p>{selectedTypeLabel&&!q?'There are no published '+selectedTypeLabel+' properties available at present. Try another property type or view all properties.':'Try another suburb or property type, or check back for new listings. Only approved, published opportunities appear here.'}</p><Link className="pi-inline-link" to={leasingResultsUrl('','')}>View all properties <span aria-hidden="true">→</span></Link></div>:<div className="pi-listing-grid">{live.map(property=><PropertyCard key={property.id} property={property} suffix={suffix}/>)}</div>}
    {demos.length>0&&<section className="pi-leasing-demo-section" aria-labelledby="leasing-demo-heading"><h3 id="leasing-demo-heading">Demonstration listings</h3><p>For testing the website only. These examples are not available for lease and are excluded from the available-property count.</p><div className="pi-listing-grid">{demos.map(property=><PropertyCard key={property.id} property={property} suffix={suffix}/>)}</div></section>}
   </div></section>
   <section className="mkt-section pi-editorial-section pi-neutral pi-leasing-journey" aria-labelledby="leasing-journey-heading"><div className="site-container">

@@ -9,7 +9,9 @@
   ],
   "observability": {
     "enabled": true,
-    "traces": { "enabled": true }
+    "traces": {
+      "enabled": true
+    }
   },
   "vars": {
     "APP_ENV": "local",
@@ -20,5 +22,21 @@
     "PCR_LAUNCH_ENABLED": "false",
     "PCR_DISCOUNT_REDEMPTION_ENABLED": "false",
     "PCR_SAMPLE_PUBLICATION_ENABLED": "false"
+  },
+  "env": {
+    "website-preview": {
+      "name": "proinspect-website",
+      "workers_dev": true,
+      "vars": {
+        "APP_ENV": "preview",
+        "APP_ORIGIN": "https://preview.example.invalid",
+        "PLATFORM_ORIGIN": "https://portal.example.invalid",
+        "MARKETING_ORIGIN": "https://preview.example.invalid",
+        "BUILD_SHA": "development",
+        "PCR_LAUNCH_ENABLED": "false",
+        "PCR_DISCOUNT_REDEMPTION_ENABLED": "false",
+        "PCR_SAMPLE_PUBLICATION_ENABLED": "false"
+      }
+    }
   }
 }
