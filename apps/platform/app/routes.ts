@@ -1,4 +1,5 @@
 import { type RouteConfig, index, layout, route } from '@react-router/dev/routes';
+import { MODULAR_PUBLIC_PAGES, MODULAR_ENQUIRY_ALIAS } from '../../../packages/marketing/modular-release';
 
 // Public and authenticated pages are served by the same React Router application
 // and the same Cloudflare Worker. Keep the original marketing route modules as
@@ -17,6 +18,8 @@ export default [
     route('co-spaces', '../../marketing/app/routes/rebuild-landing.tsx', { id: 'marketing-landing-co-spaces' }),
     route('co-spaces/co-working', '../../marketing/app/routes/co-working.tsx'),
     route('modular', '../../marketing/app/routes/rebuild-landing.tsx', { id: 'marketing-landing-modular' }),
+    ...MODULAR_PUBLIC_PAGES.map(p=>route(p.path.slice(1),'../../marketing/app/routes/v2-page.tsx',{id:'modular-v2-'+p.ref})),
+    route(MODULAR_ENQUIRY_ALIAS.slice(1),'../../marketing/app/routes/v2-alias.tsx',{id:'modular-enquiry-alias'}),
     route('subscriptions', '../../marketing/app/routes/rebuild-landing.tsx', { id: 'marketing-landing-subscriptions' }),
     route('information', '../../marketing/app/routes/rebuild-landing.tsx', { id: 'marketing-landing-information' }),
     route('strata', '../../marketing/app/routes/service-overview.tsx', { id: 'sector-overview-strata' }),

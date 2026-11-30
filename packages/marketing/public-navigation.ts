@@ -1,3 +1,5 @@
+import { V2_SECONDARY } from './public-sitemap-v2.ts';
+
 /** Public marketing navigation is editorial, never a permission grant. */
 export const PUBLIC_NAVIGATION = [
   { label: 'Residential', href: '/residential' },
@@ -85,6 +87,7 @@ export const SECONDARY_NAVIGATION: Record<string, readonly { label: string; href
     { label: 'How property care works', href: '/maintenance#property-care-process' },
     { label: 'Tenant maintenance help', href: '/tenants#maintenance-help' },
   ],
+  '/modular': V2_SECONDARY['/modular'],
   '/tenants': [
     { label: 'Tenant assistance', href: '/tenants#tenant-actions' },
     { label: 'Inspection guidance', href: '/tenants#inspection-help' },

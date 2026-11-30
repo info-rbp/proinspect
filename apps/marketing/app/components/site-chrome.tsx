@@ -1,3 +1,4 @@
+import { isModularPublicPath } from '../../../../packages/marketing/modular-release';
 import { V2_PRIMARY, V2_SECONDARY, v2ReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
@@ -54,7 +55,7 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   }, [open]);
   const items = (mode: string) =>
     navItems.map((item) => {
-      const children = (standalone ? V2_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||!v2ReviewPath(p.href));
+      const children = (standalone ? V2_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||isModularPublicPath(p.href)||!v2ReviewPath(p.href));
       const id = mode + '-' + item.href.slice(1) + '-pages';
       return (
         <div

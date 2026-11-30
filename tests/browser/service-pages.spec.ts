@@ -120,7 +120,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
       expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
       await page.keyboard.press('Escape');
     }
-    await expect(nav.getByRole('button', { name: 'Modular pages' })).toHaveCount(0);
+    await expect(nav.getByRole('button', { name: 'Modular pages' })).toHaveCount(1);
     await expect(nav.getByRole('button', { name: 'Construction pages' })).toHaveCount(0);
     await toggle.click();
     await page.mouse.click(5, 200);

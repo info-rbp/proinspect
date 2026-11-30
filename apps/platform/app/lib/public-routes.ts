@@ -1,9 +1,11 @@
+import { isModularEditorialPath } from '../../../../packages/marketing/modular-release.ts';
 import { retiredPublicPath } from '../../../../packages/domain/residential-policy.ts';
 import { PUBLIC_LEGAL_APPROVAL, type PublicLegalKey } from '../../../../packages/marketing/legal-drafts.ts';
 import { RESIDENTIAL_SUPPORT_COMMERCIAL_APPROVED } from '../../../../packages/marketing/pricing-publication.ts';
 
 /** Public marketing route families for the unified Worker, including unapproved legal drafts. */
 export function isPublicSitePath(pathname: string): boolean {
+  if (isModularEditorialPath(pathname)) return true;
   if (pathname === '/' || pathname === '/help-centre' || pathname === '/example-reports' || pathname === '/residential/services' || pathname === '/residential/subscriptions' || /^\/residential\/services\/[a-z-]+$/.test(pathname) || pathname === '/services' || pathname === '/contact' || pathname === '/tenants' ||
       pathname === '/resources' || new Set(['/residential','/commercial','/strata','/co-living','/co-spaces','/co-spaces/co-working','/student-living','/construction','/leasing','/maintenance','/modular','/subscriptions','/information']).has(pathname) || pathname === '/service-finder' || pathname === '/who-we-help' || pathname === '/residential-property-support' || pathname === '/robots.txt' || pathname === '/sitemap.xml')
     return true;
@@ -18,7 +20,7 @@ export function isPublicSitePath(pathname: string): boolean {
 
 /** Never index the Worker preview alias or pages containing customer data. */
 export function shouldIndexPublicPage(pathname: string, requestOrigin: string, appEnv: string): boolean {
-  if (retiredPublicPath(pathname) || ['/co-spaces','/co-spaces/co-working','/modular','/subscriptions','/information'].includes(pathname) || pathname === '/student-living' || pathname === '/who-we-help') return false;
+  if (isModularEditorialPath(pathname) || retiredPublicPath(pathname) || ['/co-spaces','/co-spaces/co-working','/modular','/subscriptions','/information'].includes(pathname) || pathname === '/student-living' || pathname === '/who-we-help') return false;
   // Canonical sector redirects remain routable but must not be indexed as distinct pages.
   if (/^\/sectors\/(?:residential|commercial|strata-building)$/.test(pathname)) return false;
   // Do not publicly index unapproved leasing/visitor flows in V3.
