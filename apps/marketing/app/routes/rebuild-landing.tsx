@@ -1,3 +1,4 @@
+import { ModularLanding } from '../components/modular-pages';
 import { CommercialLanding } from '../components/commercial-landing';
 import { CoSpacesLanding } from '../components/co-spaces-landing';
 import { Link, useLoaderData, type LoaderFunctionArgs, type MetaFunction } from 'react-router';
@@ -43,7 +44,7 @@ const landings: Record<string, Landing> = {
   modular: {
     label: 'Modular',
     title: 'Modular.',
-    intro: 'Explore modular building possibilities and discuss your property requirements with ProInspect.',
+    intro: 'Explore Vikal Modular home designs and the proposed ProInspect property support pathway.',
     image: 'modular',
     heading: 'Modular information and enquiries.',
     note: 'The detailed Modular offering and its service boundaries are yet to be specified. No new service, pricing or booking availability is represented on this page.',
@@ -218,6 +219,7 @@ function InformationLanding({page}:{page:Landing}) {
 
 export default function RebuildLanding() {
   const page = useLoaderData<typeof loader>();
+  if (page.key === 'modular') return <ModularLanding/>;
   if (page.key === 'commercial') return <CommercialLanding/>;
   if (page.key === 'co-spaces') return <CoSpacesLanding/>;
   if (page.key === 'subscriptions') return <SubscriptionLanding page={page}/>;
