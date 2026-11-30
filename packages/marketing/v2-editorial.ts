@@ -1,8 +1,17 @@
 import { RESIDENTIAL_COMMERCIAL_EDITORIAL } from './v2-editorial-residential-commercial.ts';
+import { MODULAR_EDITORIAL } from './modular-vikal.ts';
 import { OTHER_V2_EDITORIAL } from './v2-editorial-other.ts';
 import { V2_PAGES, type V2Page } from './public-sitemap-v2.ts';
 import type { V2Editorial } from './v2-editorial-types.ts';
-export const V2_EDITORIAL: Readonly<Record<string,V2Editorial>> = {...RESIDENTIAL_COMMERCIAL_EDITORIAL,...OTHER_V2_EDITORIAL};
+export const V2_EDITORIAL: Readonly<Record<string,V2Editorial>> = {...RESIDENTIAL_COMMERCIAL_EDITORIAL,...OTHER_V2_EDITORIAL,...MODULAR_EDITORIAL,
+ '7.6': {
+   lead:'Explore the possibility of acquiring a modular home for your property and appointing ProInspect to support its rental, with net rental income contributing towards establishment costs over time.',
+   activities:['Assess site suitability, approvals and intended rental use.','Obtain a complete project quotation and consider finance and operating costs.','Explore separate authorised leasing and property-care arrangements after lawful completion.'],
+   outcome:'A proposed pathway from a suitable site and modular home acquisition to an established rental property, with project-specific feasibility and commercial terms still to be determined.',
+   prepare:'Bring your property address, site plans, budget, intended use, existing finance and any available rental appraisal.',
+   boundary:'Concept under development. Rental income may not cover acquisition, installation or financing costs. No guaranteed income, return, finance approval, management appointment, construction commitment or paid service is offered.',
+ },
+};
 export function editorialFor(page:V2Page):V2Editorial|undefined {
  return V2_EDITORIAL[page.ref] ?? V2_EDITORIAL[V2_PAGES.find(p=>p.mode==='review'&&p.path===page.href)?.ref??''];
 }
