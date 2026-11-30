@@ -1815,7 +1815,7 @@ export const V2_PAGES: readonly V2Page[] = [
   },
   {
     "ref": "7.6",
-    "title": "Buy To Rent with ProInspect",
+    "title": "Build to Rent with ProInspect",
     "type": "PT05-B",
     "parent": "7",
     "path": "/modular/buy-to-rent-with-proinspect",
