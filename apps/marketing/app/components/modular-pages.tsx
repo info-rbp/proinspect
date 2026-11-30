@@ -17,7 +17,7 @@ const illustration = 'Concept imagery only — not a photograph or plan of a par
 function CatalogueTiles() {
   return <ServiceTiles items={MODULAR_DESIGNS.map(m=>({
     title:m.name, copy:modularDesignFacts(m)+' — '+m.summary+(m.status==='coming-soon'?' Supplier concept coming soon.':''),
-    href:modularDesignPath(m),action:'Explore '+m.name,icon:'home',
+    href:modularDesignPath(m),action:'Explore '+m.name,icon:'home' as const,
   }))}/>;
 }
 
