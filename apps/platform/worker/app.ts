@@ -18,6 +18,7 @@ import { dispatchWaResidentialReminders } from './features/wa-reminders.server';
 import { dispatchBondAlerts } from './features/bond-alerts.server';
 import { dispatchNextDayOpenHomeReports } from './features/open-home-reports.server';
 import { shouldIndexPublicPage } from '../app/lib/public-routes';
+import { prelaunchPublicResponse } from '../app/lib/prelaunch';
 import { readOnlyCalendarDiagnostic, shouldRunCalendarReleaseProbe } from './features/google-calendar.server';
 import { calendarSchedulingEnabled, dispatchCalendarSync } from './features/calendar-scheduling.server';
 export { BookingScheduler } from './scheduler';
@@ -27,6 +28,8 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     const canonical = canonicalPageRedirect(request, env.APP_ORIGIN, env.APP_ENV);
     if (canonical) return canonical;
+    const prelaunch = prelaunchPublicResponse(request, env.APP_ENV);
+    if (prelaunch) return prelaunch;
     const retired = residentialPublicResponse(request);
     if (retired) return retired;
     const nonce = btoa(crypto.randomUUID());
