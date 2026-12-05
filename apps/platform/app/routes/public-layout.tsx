@@ -1,15 +1,19 @@
-import { Link, Outlet, useLoaderData, useRouteError, isRouteErrorResponse } from 'react-router';
+import { Link, Outlet, useLoaderData, useLocation, useRouteError, isRouteErrorResponse, type LoaderFunctionArgs } from 'react-router';
+import { platformEnv } from '../../../../packages/database/context';
+import { showPrelaunch } from '../lib/prelaunch';
 import { MarketingHeader, MarketingFooter } from '../../../marketing/app/components/site-chrome';
 
 /** The public marketing chrome is displayed inside the authenticated app's SSR root. */
-export function loader() {
+export function loader({ request, context }: LoaderFunctionArgs) {
   // Empty base ensures every customer link stays on the currently visited
   // origin, including workers.dev until the canonical domain is connected.
-  return { appOrigin: '' };
+  return { appOrigin: '', prelaunch: showPrelaunch(request, platformEnv(context).APP_ENV) };
 }
 
 export default function PublicLayout() {
-  const { appOrigin } = useLoaderData<typeof loader>();
+  const { appOrigin, prelaunch } = useLoaderData<typeof loader>();
+  const { pathname } = useLocation();
+  if (prelaunch && pathname === '/') return <Outlet context={{ appOrigin }} />;
   return (
     <>
       <MarketingHeader appOrigin={appOrigin} />

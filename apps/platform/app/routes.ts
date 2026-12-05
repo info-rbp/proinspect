@@ -6,7 +6,7 @@ import { MODULAR_PUBLIC_PAGES, MODULAR_ENQUIRY_ALIAS } from '../../../packages/m
 // the source of truth; do not maintain a second copy of the service catalogue.
 export default [
   layout('routes/public-layout.tsx', [
-    index('../../marketing/app/routes/home.tsx'),
+    index('routes/prelaunch.tsx'),
     route('services', '../../marketing/app/routes/services.tsx'),
     route('residential/services', '../../marketing/app/routes/residential-services.tsx'),
     route('residential/services/:category', '../../marketing/app/routes/residential-service-category.tsx'),
