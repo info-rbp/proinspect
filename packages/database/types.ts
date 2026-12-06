@@ -18,7 +18,6 @@ export interface Env {
   APP_ENV: 'local' | 'staging' | 'production';
   BUILD_SHA?: string;
   SANDBOX_MODE?: string;
-  SANDBOX_CREDENTIALS_JSON?: string;
   SANDBOX_ENCRYPTION_KEY?: string;
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;

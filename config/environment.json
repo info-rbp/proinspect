@@ -148,12 +148,6 @@
       "group": "commercial-application-security",
       "format": "signing-key"
     },
-    "SANDBOX_CREDENTIALS_JSON": {
-      "targets": [
-        "rebuild"
-      ],
-      "group": "sandbox"
-    },
     "SANDBOX_ENCRYPTION_KEY": {
       "targets": [
         "rebuild"

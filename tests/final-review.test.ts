@@ -21,7 +21,7 @@ test('configuration inventory covers runtime bindings and separates marketing se
   for (const m of text.matchAll(/^  ([A-Z][A-Z_]+)\??:/gm)) assert.ok(known.has(m[1]), m[1]);
   assert.deepEqual(secretTargets('marketing'), ['ENQUIRY_GATEWAY_SECRET']);
   assert.ok(!secretTargets('platform').includes('CLOUDFLARE_API_TOKEN'));
-  for (const name of ['SANDBOX_CREDENTIALS_JSON','SANDBOX_ENCRYPTION_KEY']) {
+  for (const name of ['SANDBOX_ENCRYPTION_KEY']) {
     assert.deepEqual(environmentManifest.secrets[name].targets,['rebuild']);
     assert.ok(!secretTargets('platform').includes(name));
     assert.ok(!secretTargets('marketing').includes(name));
@@ -31,7 +31,7 @@ test('configuration inventory covers runtime bindings and separates marketing se
 test('sandbox settings are rejected by the normal staging and production configuration tooling', () => {
   for (const environment of ['staging','production'] as const) {
     const value='synthetic-do-not-print';
-    const input={SANDBOX_MODE:'true',SANDBOX_CREDENTIALS_JSON:value,SANDBOX_ENCRYPTION_KEY:value,REBUILD_SANDBOX_DB_ID:value};
+    const input={SANDBOX_MODE:'true',SANDBOX_ENCRYPTION_KEY:value,REBUILD_SANDBOX_DB_ID:value};
     const result=checkConfiguration(input,{environment});
     assert.equal(result.ok,false);
     for (const name of Object.keys(input)) assert.ok(result.invalid.some((item:{name:string})=>item.name===name),name);
