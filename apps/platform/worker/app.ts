@@ -1,4 +1,4 @@
-import { assertSandboxDatabase, sandboxPage } from '../../../packages/auth/sandbox-boundary';
+import { assertSandboxDatabase, sandboxPage, sandboxRuntimeEnv } from '../../../packages/auth/sandbox-boundary';
 import { stagingAccess, STAGING_ACCESS_ISSUER } from '../../../packages/auth/staging-access';
 import { residentialPublicResponse } from '../../../packages/domain/residential-policy';
 import {dispatchTemporaryDocumentRetention} from './features/rental-temporary-documents.server';
@@ -27,7 +27,7 @@ const handle = createRequestHandler(() => import('virtual:react-router/server-bu
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     if (env.SANDBOX_MODE === 'true') {
-      try { if (!sandboxPage(request,env)) throw new Error('Wrong sandbox origin'); await assertSandboxDatabase(env); }
+      try { env=sandboxRuntimeEnv(env); if (!sandboxPage(request,env)) throw new Error('Wrong sandbox origin'); await assertSandboxDatabase(env); }
       catch { return new Response('Sandbox is not provisioned.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}}); }
     }
     const canonical = canonicalPageRedirect(request, env.APP_ORIGIN, env.APP_ENV);
@@ -98,7 +98,7 @@ export default {
     }
   },
   async queue(batch: MessageBatch<{ eventId: string }>, env: Env) {
-    if (env.SANDBOX_MODE === 'true') await assertSandboxDatabase(env);
+    if (env.SANDBOX_MODE === 'true') { env=sandboxRuntimeEnv(env); await assertSandboxDatabase(env); }
     await consumeQueue(batch, env);
   },
 } satisfies ExportedHandler<Env, { eventId: string }>;

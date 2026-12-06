@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { sandboxConfig, assertSandboxConfig } from './sandbox-config.mjs';
 
 const root = new URL('../../', import.meta.url);
 const name = 'proinspect-rebuild';
 const origin = 'https://proinspect-rebuild.delicate-dream-e4c9.workers.dev';
 const dbId = 'e66b8ebc-637d-4737-8d47-b0fbec3c082c';
 const aud = '51a53ffe08ac5e0e498e72d2a9d9fa908e0f824f41db96545b971112bbb92211';
+const sandboxId=process.env.REBUILD_SANDBOX_DB_ID;
 function check(c) {
+  if(sandboxId)return assertSandboxConfig(c,sandboxId);
+  assert.notEqual(c.vars?.SANDBOX_MODE,'true');
   assert.equal(c.name, name);
   assert.equal(c.vars.APP_ENV, 'staging');
   for (const v of ['APP_ORIGIN','MARKETING_ORIGIN','PLATFORM_ORIGIN']) assert.equal(c.vars[v], origin);
@@ -46,14 +50,15 @@ assert.match(sha,/^[a-f0-9]{40}$/);
 const sourcePath=new URL('apps/platform/wrangler.jsonc',root);
 const sourceText=readFileSync(sourcePath,'utf8');
 const source=JSON.parse(sourceText);
-check(source.env.rebuild);
+const target=sandboxId?sandboxConfig(source.env.rebuild,sandboxId):source.env.rebuild;
+check(target);
 const action=process.argv[2];
 assert.ok(['build','dry-run','deploy'].includes(action));
 const env={...process.env,WORKERS_CI:'0',CLOUDFLARE_ENV:''};
 if(action==='build') {
   // The staging scheduler is owned by its existing Worker. Do not inherit
   // the local or production Durable Object migration in the Vite output.
-  const buildConfig={...source,...source.env.rebuild,migrations:[]};
+  const buildConfig={...source,...target,migrations:target.migrations??[]};
   delete buildConfig.env;
   check(buildConfig);
   try {
@@ -73,4 +78,4 @@ if(action!=='build'){
   if(action==='dry-run')args.push('--dry-run');
   execFileSync('pnpm',args,{cwd:root,env:{...env,CLOUDFLARE_ENV:''},stdio:'inherit'});
 }
-console.log('Verified rebuild-only target, shared nonproduction staging database and separate notification queue for '+sha);
+console.log('Verified rebuild-only target ('+(sandboxId?'dedicated sandbox':'shared staging')+') for '+sha);

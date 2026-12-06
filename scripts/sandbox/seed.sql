@@ -89,5 +89,10 @@ INSERT INTO requests(id,reference,client_id,property_id,tenancy_id,created_by,so
 VALUES('req_sandbox_tap','DEMO-REQ-001','cli_pi_test_landlord','prop_pi_test_landlord','tnc_pi_test_landlord','usr_pi_test_tenant','tenant','maintenance','Demo: kitchen tap leaking','Synthetic maintenance scenario for portal testing.','routine','under_review',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now')) ON CONFLICT(id) DO NOTHING;
 INSERT INTO work_orders(id,reference,request_id,client_id,property_id,title,status,priority,assigned_staff_id,created_at,updated_at)
 VALUES('wo_sandbox_tap','DEMO-WO-001','req_sandbox_tap','cli_pi_test_landlord','prop_pi_test_landlord','Demo: inspect kitchen tap','triage','routine','usr_pi_test_staff',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now')) ON CONFLICT(id) DO NOTHING;
+-- Explicit synthetic inclusion only; no Stripe customer, subscription or payment receipt is created.
+INSERT INTO subscriptions(id,client_id,property_id,plan_code,status,allowance_json,created_at)
+VALUES('sub_sandbox_landlord','cli_pi_test_landlord','prop_pi_test_landlord','sandbox_fixture','active','{"includedServiceIds":["routine-inspection","property-condition-report"]}',strftime('%Y-%m-%dT%H:%M:%fZ','now')) ON CONFLICT(id) DO NOTHING;
+INSERT INTO subscriptions(id,client_id,property_id,plan_code,status,allowance_json,created_at)
+VALUES('sub_sandbox_agency','cli_pi_test_agency','prop_pi_test_agency','sandbox_fixture','active','{"includedServiceIds":["routine-inspection","property-condition-report"]}',strftime('%Y-%m-%dT%H:%M:%fZ','now')) ON CONFLICT(id) DO NOTHING;
 CREATE TABLE IF NOT EXISTS sandbox_environment(id INTEGER PRIMARY KEY CHECK(id=1),marker TEXT NOT NULL CHECK(marker='proinspect-rebuild-synthetic-only-v1')) STRICT;
 INSERT INTO sandbox_environment VALUES(1,'proinspect-rebuild-synthetic-only-v1') ON CONFLICT(id) DO NOTHING;

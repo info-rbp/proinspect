@@ -1,4 +1,4 @@
-import { assertSandboxDatabase } from '../../../packages/auth/sandbox-boundary';
+import { assertSandboxDatabase, sandboxRuntimeEnv } from '../../../packages/auth/sandbox-boundary';
 import { legalStatements } from './features/legal-acceptance.server';
 import { effectiveCashTerms, assertCashCreditCapacity } from './features/cash-terms.server';
 import { requireReleaseApproval } from './features/release-governance.server';
@@ -128,6 +128,7 @@ export async function availability(env: Env, serviceId: string, date: string, in
   };
 }
 export class BookingScheduler extends DurableObject<Env> {
+  constructor(ctx: DurableObjectState, env: Env) { super(ctx, sandboxRuntimeEnv(env)); }
   private tail: Promise<unknown> = Promise.resolve();
   async fetch(request: Request) {
     if (this.env.SANDBOX_MODE === 'true') await assertSandboxDatabase(this.env);
