@@ -10,7 +10,7 @@ import {
   isRouteErrorResponse,
   type LoaderFunctionArgs,
 } from 'react-router';
-import { runtimeContext } from '../../../packages/database/context';
+import { runtimeContext, platformEnv } from '../../../packages/database/context';
 import { sandboxEnvironment } from '../../../packages/auth/sandbox-boundary';
 import '../../../packages/ui/styles.css';
 import '../../../packages/ui/portal.css';
@@ -28,8 +28,8 @@ import '../../../packages/ui/rental-print.css';
 import '../../../packages/ui/open-home.css';
 import { isMarketingStylePath } from './lib/public-routes';
 export function loader({ context }: LoaderFunctionArgs) {
-  const { nonce, env } = context.get(runtimeContext);
-  return { nonce, sandbox: sandboxEnvironment(env) };
+  const { nonce } = context.get(runtimeContext);
+  return { nonce, sandbox: sandboxEnvironment(platformEnv(context)) };
 }
 export function Layout({ children }: { children: React.ReactNode }) {
   const data = useLoaderData<typeof loader>();

@@ -64,7 +64,7 @@ test('the deployed Worker has one origin for marketing, booking, sign-in and con
   assert.match(publicLayout, /<MarketingHeader appOrigin=\{appOrigin\}/);
   const chrome = source('apps/marketing/app/components/site-chrome.tsx');
   assert.match(chrome, /PUBLIC_NAVIGATION/);
-  assert.match(chrome, /PUBLIC_NAVIGATION\.filter\(\(?item\)?\s*=>\s*item\.href\s*!==\s*'\/client'\)/);
+  assert.match(chrome, /PUBLIC_NAVIGATION\.filter\(\(?item\)?\s*=>\s*item\.href\s*!==\s*'\/contact'\)/);
   assert.match(chrome, /navItems\.map/);
   assert.match(chrome, /to=\{clientHref\}>\s*Sign Up \/ Sign In/);
 });

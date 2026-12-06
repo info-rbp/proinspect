@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
-import { assert, statement, type Env } from '../database/types';
-import { digest } from './crypto';
-import { createVerifiedSession, rateLimit, requireOrigin } from './server';
+import { assert, statement, now, type Env } from '../database/types';
+import { digest, randomToken } from './crypto';
+import { sessionCookie, rateLimit, requireOrigin } from './server';
 import { assertSandboxDatabase, sandboxPage } from './sandbox-boundary';
 export const SANDBOX_ROLES = {
   landlord: 'landlord-testing@proinspect.test',
@@ -36,8 +36,11 @@ export async function sandboxSignIn(request: Request, env: Env, username: unknow
   const actual=await digest('proinspect-sandbox-v1:'+role+':'+password);
   assert(timingSafeEqual(new TextEncoder().encode(actual),new TextEncoder().encode(expected)),401,'INVALID_TEST_CREDENTIALS',generic);
   const email=SANDBOX_ROLES[role];
-  const user=await statement(env.DB,'SELECT id FROM users WHERE email=? AND active=1 AND verified_at IS NOT NULL AND id LIKE ?',email,'usr_pi_test_%').first();
+  const user=await statement(env.DB,'SELECT id FROM users WHERE email=? AND active=1 AND verified_at IS NOT NULL AND id LIKE ?',email,'usr_pi_test_%').first<{id:string}>();
   assert(user,401,'INVALID_TEST_CREDENTIALS',generic);
   // Use the normal session store and permission checks; do not accept arbitrary user IDs or roles.
-  return createVerifiedSession(request,env,email,Date.now()+8*60*60*1000);
+  const token=randomToken();
+  const maxAge=8*60*60;
+  await statement(env.DB,'INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)',await digest(token),user.id,new Date(Date.now()+maxAge*1000).toISOString(),now()).run();
+  return sessionCookie(request,env,token,false,maxAge);
 }

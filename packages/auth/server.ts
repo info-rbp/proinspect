@@ -17,7 +17,7 @@ export function requireOrigin(request: Request, env: Env) {
   assert(origin === expected, 403, 'INVALID_ORIGIN', 'Please reload the page before trying again.');
 }
 function cookieName(request: Request, env: Env) {
-  return isLocal(request, env) ? 'proinspect_local' : '__Host-proinspect';
+  return isLocal(request, env) ? 'proinspect_local' : env.SANDBOX_MODE === 'true' ? '__Host-proinspect-sandbox' : '__Host-proinspect';
 }
 function cookieValue(request: Request, env: Env) {
   return request.headers
@@ -75,6 +75,7 @@ export async function rateLimit(env: Env, key: string, limit: number) {
 }
 export async function beginSignIn(request: Request, env: Env, input: unknown) {
   requireOrigin(request, env);
+  assert(env.SANDBOX_MODE !== 'true',404,'NOT_FOUND','Use a provisioned sandbox account.');
   const data = signInSchema.parse(input);
   assert(
     env.DATA_ENCRYPTION_KEY,
@@ -148,6 +149,7 @@ export async function completeSignIn(
   input: { email: unknown; token: unknown },
 ) {
   requireOrigin(request, env);
+  assert(env.SANDBOX_MODE !== 'true',404,'NOT_FOUND','Use a provisioned sandbox account.');
   const email = emailSchema.parse(input.email);
   assert(
     typeof input.token === 'string' && /^[a-f0-9]{64}$/.test(input.token),
