@@ -147,6 +147,19 @@
       ],
       "group": "commercial-application-security",
       "format": "signing-key"
+    },
+    "SANDBOX_CREDENTIALS_JSON": {
+      "targets": [
+        "rebuild"
+      ],
+      "group": "sandbox"
+    },
+    "SANDBOX_ENCRYPTION_KEY": {
+      "targets": [
+        "rebuild"
+      ],
+      "group": "sandbox",
+      "format": "base64-32"
     }
   },
   "variables": {
@@ -175,7 +188,9 @@
       "group": "staging"
     },
     "STAGING_ACCESS_AUD": {
-      "targets": ["platform"],
+      "targets": [
+        "platform"
+      ],
       "group": "optional"
     },
     "TURNSTILE_SITE_KEY": {
@@ -430,7 +445,9 @@
       "default": "false"
     },
     "STRATA_AMENITIES_ENABLED": {
-      "targets": ["platform"],
+      "targets": [
+        "platform"
+      ],
       "group": "release",
       "default": "false"
     },
@@ -660,6 +677,18 @@
       ],
       "group": "commercial-application-privacy",
       "default": ""
+    },
+    "SANDBOX_MODE": {
+      "targets": [
+        "rebuild"
+      ],
+      "group": "sandbox"
+    },
+    "REBUILD_SANDBOX_DB_ID": {
+      "targets": [
+        "rebuild"
+      ],
+      "group": "sandbox"
     }
   },
   "generated": [

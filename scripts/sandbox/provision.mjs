@@ -49,7 +49,7 @@ writeFileSync(configPath,JSON.stringify({name:'proinspect-rebuild-sandbox-migrat
 const wrangler=args=>execFileSync('pnpm',['exec','wrangler','d1',...args,'--remote','--config',configPath.pathname],{cwd:root,env:{...process.env,CI:'true'},stdio:'inherit'});
 wrangler(['migrations','apply','DB']);
 if(!seeded) {
- const users=await query('SELECT COUNT(*) AS count FROM users');
+ const users=await query("SELECT COUNT(*) AS count FROM users WHERE NOT (id='usr_guest_booking_system' AND email='guest-bookings@proinspect.invalid' AND active=0)");
  assert.equal(users[0].count,0,'Refusing to seed database containing users.');
  wrangler(['execute','DB','--file',new URL('scripts/sandbox/seed.sql',root).pathname]);
 }

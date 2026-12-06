@@ -8,7 +8,7 @@ db.executescript(seed)
 db.executescript(seed)
 assert db.execute('PRAGMA foreign_key_check').fetchall()==[]
 assert db.execute("SELECT COUNT(*) FROM users WHERE email LIKE '%@proinspect.test' AND active=1 AND verified_at IS NOT NULL").fetchone()[0]==8
-assert db.execute("SELECT COUNT(*) FROM users WHERE email NOT LIKE '%@proinspect.test'").fetchone()[0]==0
+assert db.execute("SELECT COUNT(*) FROM users WHERE email NOT LIKE '%@proinspect.test' AND NOT (id='usr_guest_booking_system' AND email='guest-bookings@proinspect.invalid' AND active=0)").fetchone()[0]==0
 assert db.execute("SELECT COUNT(*) FROM staff_profiles WHERE role='administrator'").fetchone()[0]==1
 assert db.execute("SELECT COUNT(*) FROM subscriptions WHERE plan_code='sandbox_fixture'").fetchone()[0]==2
 assert db.execute("SELECT COUNT(*) FROM sessions").fetchone()[0]==0

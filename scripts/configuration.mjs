@@ -28,6 +28,10 @@ export function checkConfiguration(
     const value = input[name];
     if (enabled.has(rule.group) && !value) missing.push(name);
     if (!value) continue;
+    if (rule.group === 'sandbox') {
+      invalid.push({ name, reason: 'Dedicated Rebuild sandbox settings cannot be supplied to the normal staging or production configuration workflow.' });
+      continue;
+    }
     if (name === 'STAGING_ACCESS_AUD' && (environment !== 'staging' || !/^[a-f0-9]{64}$/.test(value)))
       invalid.push({name,reason:'Use the audience of the dedicated staging sign-in application.'});
     if (
