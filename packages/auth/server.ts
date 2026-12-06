@@ -182,6 +182,7 @@ export async function createVerifiedSession(
   email: string,
   expiresAt = Date.now() + 86400000,
 ) {
+  assert(env.SANDBOX_MODE !== 'true',404,'NOT_FOUND','Use the sandbox role selector.');
   const user = await statement(
     env.DB,
     `INSERT INTO users(id,email,created_at,verified_at) VALUES(?,?,?,?) ON CONFLICT(email) DO UPDATE SET verified_at=COALESCE(users.verified_at,excluded.verified_at) RETURNING id,active`,

@@ -2,6 +2,8 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { assert, type Env } from '../database/types';
 import { email as emailSchema } from '../validation/index';
 import { createVerifiedSession, requireOrigin } from './server';
+import { sandboxPage } from './sandbox-boundary';
+export const REBUILD_TESTER_AUDIENCE = '51a53ffe08ac5e0e498e72d2a9d9fa908e0f824f41db96545b971112bbb92211';
 
 const allowedOrigins = new Set([
   'https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev',
@@ -21,12 +23,22 @@ export function stagingAccess(request: Request, env: Env) {
 
 export async function verifyStagingIdentity(request: Request, env: Env) {
   assert(stagingAccess(request, env), 404, 'NOT_FOUND', 'Page unavailable.');
+  return verifyAccessIdentity(request, env.STAGING_ACCESS_AUD!);
+}
+
+/** One tester perimeter check, not the synthetic portal user's identity. */
+export async function verifySandboxTester(request: Request, env: Env) {
+  assert(sandboxPage(request, env) && new URL(request.url).pathname === '/auth/staging' && env.STAGING_ACCESS_AUD === REBUILD_TESTER_AUDIENCE, 404, 'NOT_FOUND', 'Page unavailable.');
+  return verifyAccessIdentity(request, REBUILD_TESTER_AUDIENCE);
+}
+
+async function verifyAccessIdentity(request: Request, audience: string) {
   const token = request.headers.get('Cf-Access-Jwt-Assertion');
   assert(token, 403, 'ACCESS_REQUIRED', 'Verify your staging email with Cloudflare to continue.');
   try {
     const { payload } = await jwtVerify(token, keys, {
       issuer: STAGING_ACCESS_ISSUER,
-      audience: env.STAGING_ACCESS_AUD,
+      audience,
       algorithms: ['RS256'],
       requiredClaims: ['exp', 'iat', 'sub', 'email'],
     });

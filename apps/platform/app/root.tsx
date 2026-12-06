@@ -46,7 +46,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        {data?.sandbox && <aside role="note" className="notice warning" style={{margin:0,borderRadius:0,textAlign:'center'}}>DEVELOPMENT SANDBOX — Synthetic data only · No live payments or external email</aside>}
+        {data?.sandbox && <aside role="note" className="notice warning" style={{margin:0,borderRadius:0,textAlign:'center'}}>DEVELOPMENT SANDBOX — Synthetic data only · No live payments or external email {' · '}<a href="/auth/staging">Switch test portal</a></aside>}
         {children}
         <ScrollRestoration nonce={data?.nonce} />
         <Scripts nonce={data?.nonce} />

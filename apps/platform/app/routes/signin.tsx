@@ -13,7 +13,6 @@ import { platformEnv } from '../../../../packages/database/context';
 import { beginSignIn, isLocal, requireOrigin } from '../../../../packages/auth/server';
 import { stagingAccess } from '../../../../packages/auth/staging-access';
 import { sandboxPage } from '../../../../packages/auth/sandbox-boundary';
-import { sandboxSignIn } from '../../../../packages/auth/sandbox';
 import { bookingIntent } from '../../../../packages/domain/booking-intent';
 import {
   authDestination,
@@ -30,6 +29,7 @@ export const meta = ({ data: settings }: { data?: { signup: boolean } }) => [
 ];
 export function loader({ request, context }: LoaderFunctionArgs) {
   const env = platformEnv(context);
+  if (sandboxPage(request, env)) throw redirectDocument('/auth/staging', 302);
   const url = new URL(request.url);
   const returnTo = authDestination(url.searchParams.get('returnTo'));
   const destination = new URL(returnTo, url.origin);
@@ -38,7 +38,6 @@ export function loader({ request, context }: LoaderFunctionArgs) {
     bookingIntent(url.searchParams.get('service'));
   return {
     signup: false,
-    sandbox: sandboxPage(request, env),
     staging: stagingAccess(request, env),
     returnTo: returnTo === '/start' ? withService(returnTo, serviceId) : returnTo,
     chooseRole: destination.pathname === '/start',
@@ -52,11 +51,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
   try {
     const form = await request.formData();
     const env = platformEnv(context);
-    if (form.get('mode') === 'sandbox') {
-      const cookie = await sandboxSignIn(request, env, form.get('username'), form.get('password'));
-      return redirectDocument('/workspaces', { status: 303, headers: { 'Set-Cookie': cookie, 'Cache-Control': 'no-store' } });
+    if (sandboxPage(request, env)) {
+      requireOrigin(request,env);
+      return redirectDocument('/auth/staging',303);
     }
-    if (sandboxPage(request, env)) return data({ error: 'Use a provisioned test username and password.' }, { status: 400 });
     let returnTo = authDestination(form.get('returnTo'));
     const destination = new URL(returnTo, request.url);
     if (form.get('mode') === 'signup' && destination.pathname === '/start') {
@@ -86,24 +84,6 @@ export default function SignIn() {
   const settings = useLoaderData<typeof loader>();
   const result = useActionData<any>();
   const pending = useNavigation().state !== 'idle';
-  if (settings.sandbox) return (
-    <main id="main" className="auth-page form-width">
-      <section className="panel stack">
-        <Link className="brand" to="/">ProInspect<span>PROPERTY OPERATIONS</span></Link>
-        <p className="eyebrow">Development sandbox</p>
-        <h1>Test account sign-in</h1>
-        <p>Use your provisioned test username and password. All records are synthetic. Never enter real customer or payment information.</p>
-        <Form method="post" reloadDocument className="form">
-          <input type="hidden" name="mode" value="sandbox" />
-          <Field label="Test username" name="username"><input id="username" name="username" autoComplete="username" required /></Field>
-          <Field label="Test password" name="password"><input id="password" name="password" type="password" autoComplete="current-password" required /></Field>
-          <Feedback value={result} />
-          <button className="primary" disabled={pending}>Sign in to sandbox</button>
-        </Form>
-        <p className="small">No email link, live payment, or real booking notification is required. Access remains role-specific.</p>
-      </section>
-    </main>
-  );
   return (
     <main id="main" className={settings.signup ? "auth-page auth-page-signup" : "auth-page"}>
       <Link className="brand" to="/">

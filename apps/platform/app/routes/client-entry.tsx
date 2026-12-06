@@ -3,7 +3,7 @@ import {sandboxPage} from '../../../../packages/auth/sandbox-boundary';
 import {principal} from '../../../../packages/auth/server';
 import {platformEnv} from '../../../../packages/database/context';
 export const meta=()=>[{title:'Sign Up or Sign In | ProInspect'},{name:'robots',content:'noindex,nofollow'}];
-export async function loader({request,context}:LoaderFunctionArgs){const env=platformEnv(context);const user=await principal(request,env);if(user)throw redirect('/start');return {sandbox:sandboxPage(request,env)};}
+export async function loader({request,context}:LoaderFunctionArgs){const env=platformEnv(context);if(sandboxPage(request,env))throw redirect('/signin');const user=await principal(request,env);if(user)throw redirect('/start');return {sandbox:false};}
 const paths=[
  {title:'Residential Landlords',description:'Create a free account, add a property you are authorised to manage and explore individual inspections or ongoing property support.',signup:true},
  {title:'Residential Property Managers',description:'Sign in or create an account to explore agency services and the appropriate authorisation process for your portfolio.',signup:true},

@@ -9,7 +9,7 @@ export function validSandboxId(id) {
 export function sandboxConfig(config,id) {
  const copy=structuredClone(config);
  copy.vars={...copy.vars,SANDBOX_MODE:'true'};
- delete copy.vars.STAGING_ACCESS_AUD;
+ assert.equal(copy.vars.STAGING_ACCESS_AUD,'51a53ffe08ac5e0e498e72d2a9d9fa908e0f824f41db96545b971112bbb92211','Existing owner-nominated tester gate is required');
  copy.d1_databases=[{binding:'DB',database_name:SANDBOX_PREFIX+'-data',database_id:validSandboxId(id),migrations_dir:'../../database/migrations'}];
  copy.r2_buckets=[{binding:'DOCUMENTS',bucket_name:SANDBOX_PREFIX+'-documents'},{binding:'RESTRICTED_DOCUMENTS',bucket_name:SANDBOX_PREFIX+'-restricted'}];
  copy.services=[];
@@ -24,6 +24,7 @@ export function assertSandboxConfig(c,id) {
  assert.equal(c.vars.APP_ENV,'staging');
  assert.equal(c.vars.SANDBOX_MODE,'true');
  assert.equal(c.vars.EMAIL_PROVIDER,'local');
+ assert.equal(c.vars.STAGING_ACCESS_AUD,'51a53ffe08ac5e0e498e72d2a9d9fa908e0f824f41db96545b971112bbb92211');
  assert.equal(c.vars.APP_ORIGIN,'https://proinspect-rebuild.delicate-dream-e4c9.workers.dev');
  assert.deepEqual(c.d1_databases,[{binding:'DB',database_name:SANDBOX_PREFIX+'-data',database_id:validSandboxId(id),migrations_dir:'../../database/migrations'}]);
  assert.deepEqual(c.r2_buckets,[{binding:'DOCUMENTS',bucket_name:SANDBOX_PREFIX+'-documents'},{binding:'RESTRICTED_DOCUMENTS',bucket_name:SANDBOX_PREFIX+'-restricted'}]);
