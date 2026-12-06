@@ -1,3 +1,4 @@
+import { assertSandboxDatabase, sandboxPage } from '../../../packages/auth/sandbox-boundary';
 import { stagingAccess, STAGING_ACCESS_ISSUER } from '../../../packages/auth/staging-access';
 import { residentialPublicResponse } from '../../../packages/domain/residential-policy';
 import {dispatchTemporaryDocumentRetention} from './features/rental-temporary-documents.server';
@@ -25,6 +26,10 @@ export { BookingCoordinator } from './legacy-booking-coordinator';
 const handle = createRequestHandler(() => import('virtual:react-router/server-build'),import.meta.env.MODE);
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    if (env.SANDBOX_MODE === 'true') {
+      try { if (!sandboxPage(request,env)) throw new Error('Wrong sandbox origin'); await assertSandboxDatabase(env); }
+      catch { return new Response('Sandbox is not provisioned.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}}); }
+    }
     const canonical = canonicalPageRedirect(request, env.APP_ORIGIN, env.APP_ENV);
     if (canonical) return canonical;
     const retired = residentialPublicResponse(request);
@@ -58,6 +63,7 @@ export default {
     return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
   },
   async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
+    if (env.SANDBOX_MODE === 'true') return;
     if (env.OPEN_HOME_REPORTS_ENABLED === 'true' && _event.cron === '0 1 * * *') {
       ctx.waitUntil(dispatchNextDayOpenHomeReports(env, _event.scheduledTime).then(() => dispatchOutbox(env)));
     }
@@ -91,5 +97,8 @@ export default {
       );
     }
   },
-  async queue(batch: MessageBatch<{ eventId: string }>, env: Env) { await consumeQueue(batch, env); },
+  async queue(batch: MessageBatch<{ eventId: string }>, env: Env) {
+    if (env.SANDBOX_MODE === 'true') await assertSandboxDatabase(env);
+    await consumeQueue(batch, env);
+  },
 } satisfies ExportedHandler<Env, { eventId: string }>;

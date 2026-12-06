@@ -55,7 +55,7 @@ export function sessionCookie(
 ) {
   return `${cookieName(request, env)}=${clear ? '' : token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${clear ? 0 : maxAge}${isLocal(request, env) ? '' : '; Secure'}`;
 }
-async function rateLimit(env: Env, key: string, limit: number) {
+export async function rateLimit(env: Env, key: string, limit: number) {
   const expires = new Date(Date.now() + 900000).toISOString();
   const current = now();
   const count = await statement(

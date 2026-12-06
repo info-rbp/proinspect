@@ -1,0 +1,23 @@
+import type { Env } from '../database/types';
+import { assert } from '../database/types';
+export const SANDBOX_ORIGIN = 'https://proinspect-rebuild.delicate-dream-e4c9.workers.dev';
+export const SANDBOX_MARKER = 'proinspect-rebuild-synthetic-only-v1';
+
+export function sandboxEnvironment(env: Env) {
+  return env.SANDBOX_MODE === 'true' &&
+    env.APP_ENV === 'staging' && env.APP_ORIGIN === SANDBOX_ORIGIN &&
+    env.EMAIL_PROVIDER === 'local';
+}
+export function sandboxPage(request: Request, env: Env) {
+  return sandboxEnvironment(env) && new URL(request.url).origin === SANDBOX_ORIGIN;
+}
+export async function assertSandboxDatabase(env: Env) {
+  assert(sandboxEnvironment(env), 404, 'NOT_FOUND', 'Sandbox unavailable.');
+  const marker = await env.DB.prepare('SELECT marker FROM sandbox_environment WHERE id=1').first<{marker:string}>().catch(()=>null);
+  assert(marker?.marker === SANDBOX_MARKER, 503, 'SANDBOX_NOT_PROVISIONED', 'The isolated test database is not ready.');
+  // Refuse a sandbox that has been configured with an external provider.
+  assert(!env.RESEND_API_KEY && !env.STRIPE_SECRET_KEY && !env.STRIPE_RESIDENTIAL_LIVE_KEY &&
+    !env.GOOGLE_CALENDAR_PRIVATE_KEY && !env.REPORT_TOOL_SECRET && !env.REPORT_TOOL_V2_HANDOFF_KEY &&
+    !env.SHEETS_WEBHOOK_SECRET && !env.RENTAL_APPS_SCRIPT_SECRET && !env.EMAIL,
+    503, 'SANDBOX_PROVIDER_CONFIGURED', 'External credentials are not permitted in this test environment.');
+}

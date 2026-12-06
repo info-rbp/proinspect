@@ -12,7 +12,7 @@ const keys = createRemoteJWKSet(new URL('/cdn-cgi/access/certs', STAGING_ACCESS_
 
 export function stagingAccess(request: Request, env: Env) {
   return (
-    env.APP_ENV === 'staging' &&
+    env.APP_ENV === 'staging' && env.SANDBOX_MODE !== 'true' &&
     allowedOrigins.has(env.APP_ORIGIN) &&
     new URL(request.url).origin === env.APP_ORIGIN &&
     /^[a-f0-9]{64}$/.test(env.STAGING_ACCESS_AUD ?? '')

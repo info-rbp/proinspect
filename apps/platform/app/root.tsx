@@ -11,6 +11,7 @@ import {
   type LoaderFunctionArgs,
 } from 'react-router';
 import { runtimeContext } from '../../../packages/database/context';
+import { sandboxEnvironment } from '../../../packages/auth/sandbox-boundary';
 import '../../../packages/ui/styles.css';
 import '../../../packages/ui/portal.css';
 import '../../../packages/ui/marketing-nav.css';
@@ -27,7 +28,8 @@ import '../../../packages/ui/rental-print.css';
 import '../../../packages/ui/open-home.css';
 import { isMarketingStylePath } from './lib/public-routes';
 export function loader({ context }: LoaderFunctionArgs) {
-  return { nonce: context.get(runtimeContext).nonce };
+  const { nonce, env } = context.get(runtimeContext);
+  return { nonce, sandbox: sandboxEnvironment(env) };
 }
 export function Layout({ children }: { children: React.ReactNode }) {
   const data = useLoaderData<typeof loader>();
@@ -44,6 +46,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        {data?.sandbox && <aside role="note" className="notice warning" style={{margin:0,borderRadius:0,textAlign:'center'}}>DEVELOPMENT SANDBOX — Synthetic data only · No live payments or external email</aside>}
         {children}
         <ScrollRestoration nonce={data?.nonce} />
         <Scripts nonce={data?.nonce} />
