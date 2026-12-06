@@ -64,9 +64,10 @@ test('the deployed Worker has one origin for marketing, booking, sign-in and con
   assert.match(publicLayout, /<MarketingHeader appOrigin=\{appOrigin\}/);
   const chrome = source('apps/marketing/app/components/site-chrome.tsx');
   assert.match(chrome, /PUBLIC_NAVIGATION/);
-  assert.match(chrome, /PUBLIC_NAVIGATION\.filter\(\(?item\)?\s*=>\s*item\.href\s*!==\s*'\/client'\)/);
+  assert.match(chrome, /PUBLIC_NAVIGATION\.filter\(\(?item\)?\s*=>\s*item\.href\s*!==\s*'\/contact'\)/);
   assert.match(chrome, /navItems\.map/);
-  assert.match(chrome, /to=\{clientHref\}>\s*Sign Up \/ Sign In/);
+  assert.match(chrome, /to="\/contact">\s*Contact Us/);
+  assert.match(source('apps/platform/app/routes.ts'), /route\('client', 'routes\/client-entry\.tsx'\)/);
 });
 
 test('the original contact form uses a signed in-process receiver instead of a second Worker', () => {

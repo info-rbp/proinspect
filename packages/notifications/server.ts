@@ -1,3 +1,4 @@
+import { assertSandboxDatabase, sandboxEnvironment } from '../auth/sandbox-boundary';
 import {rentalPackageMailAllowed,rentalPackageSentStatements} from './rental-package';
 import type { Env } from '../database/types';
 import { statement, now, uid } from '../database/types';
@@ -64,6 +65,7 @@ export async function dispatchOutbox(env: Env) {
   ).run();
 }
 export async function deliverEvent(env: Env, eventId: string) {
+  if (env.SANDBOX_MODE === 'true') await assertSandboxDatabase(env);
   const lease = uid('lease');
   const row = await statement(
     env.DB,
@@ -139,11 +141,12 @@ export async function deliverEvent(env: Env, eventId: string) {
         return;
       }
     }
-    if (env.EMAIL_PROVIDER === 'local' && env.APP_ENV === 'local') {
+    if (env.EMAIL_PROVIDER === 'local' && (env.APP_ENV === 'local' || sandboxEnvironment(env))) {
       await statement(
         env.DB,
-        `UPDATE outbox_events SET status='sent',sent_at=?,lease_token=NULL,lease_until=NULL WHERE id=? AND lease_token=?`,
+        `UPDATE outbox_events SET status='sent',sent_at=?,lease_token=NULL,lease_until=NULL,error_code=? WHERE id=? AND lease_token=?`,
         now(),
+        sandboxEnvironment(env) ? 'SANDBOX_SIMULATED' : null,
         row.id,
         lease,
       ).run();

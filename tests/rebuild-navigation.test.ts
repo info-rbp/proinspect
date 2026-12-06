@@ -9,11 +9,11 @@ const origin = 'https://proinspect-rebuild.delicate-dream-e4c9.workers.dev';
 test('all eleven top-level menu destinations match the approved order', () => {
   assert.deepEqual(PUBLIC_NAVIGATION.map(x=>[x.label,x.href]), [
     ['Residential','/residential'],['Commercial','/commercial'],['Co-Spaces','/co-spaces'],
-    ['Maintenance','/maintenance'],['Modular','/modular'],['Construction','/construction'],['Tenants','/tenants'],
+    ['Maintenance','/maintenance'],['Construction','/construction'],['Modular','/modular'],['Tenants','/tenants'],
     ['Leasing','/leasing'],['Subscriptions','/subscriptions'],['Information','/information'],
-    ['Sign Up / Sign In','/client'],
+    ['Contact Us','/contact'],
   ]);
-  for (const item of PUBLIC_NAVIGATION.filter(x=>x.href!=='/client')) {
+  for (const item of PUBLIC_NAVIGATION) {
     assert.ok(isMarketingStylePath(item.href), item.href);
     assert.equal(shouldIndexPublicPage(item.href,origin,'staging'),false);
     for (const file of ['apps/platform/app/routes.ts','apps/marketing/app/routes.ts'])

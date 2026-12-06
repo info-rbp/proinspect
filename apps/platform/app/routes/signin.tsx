@@ -12,6 +12,7 @@ import {
 import { platformEnv } from '../../../../packages/database/context';
 import { beginSignIn, isLocal, requireOrigin } from '../../../../packages/auth/server';
 import { stagingAccess } from '../../../../packages/auth/staging-access';
+import { sandboxPage } from '../../../../packages/auth/sandbox-boundary';
 import { bookingIntent } from '../../../../packages/domain/booking-intent';
 import {
   authDestination,
@@ -28,6 +29,7 @@ export const meta = ({ data: settings }: { data?: { signup: boolean } }) => [
 ];
 export function loader({ request, context }: LoaderFunctionArgs) {
   const env = platformEnv(context);
+  if (sandboxPage(request, env)) throw redirectDocument('/auth/staging', 302);
   const url = new URL(request.url);
   const returnTo = authDestination(url.searchParams.get('returnTo'));
   const destination = new URL(returnTo, url.origin);
@@ -48,6 +50,11 @@ export function loader({ request, context }: LoaderFunctionArgs) {
 export async function action({ request, context }: ActionFunctionArgs) {
   try {
     const form = await request.formData();
+    const env = platformEnv(context);
+    if (sandboxPage(request, env)) {
+      requireOrigin(request,env);
+      return redirectDocument('/auth/staging',303);
+    }
     let returnTo = authDestination(form.get('returnTo'));
     const destination = new URL(returnTo, request.url);
     if (form.get('mode') === 'signup' && destination.pathname === '/start') {
@@ -59,7 +66,6 @@ export async function action({ request, context }: ActionFunctionArgs) {
         );
       returnTo = entryPath(flow, destination.searchParams.get('service'));
     }
-    const env = platformEnv(context);
     if (stagingAccess(request, env)) {
       requireOrigin(request, env);
       return redirectDocument('/auth/staging?' + new URLSearchParams({returnTo}), 303);
