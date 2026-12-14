@@ -166,8 +166,8 @@ export function SubscriptionFeature({
         {kind === 'commercial'
           ? 'The Commercial Property Support Subscription is a concept under development. Pricing, inclusions and availability are not finalised; contact us to discuss your requirements.'
           : kind === 'co-spaces'
-            ? 'Future Co-Living and Co-Working subscriptions are being developed. They do not replace an existing Co-Living management arrangement or establish new pricing or inclusions.'
-            : 'Explore the Inspections and Outsourced subscription concepts alongside the existing Residential subscription information. New offerings remain subject to finalised details and approved terms.'}
+            ? 'Co-Living support is agreed for the individual property. Review the existing Co-Living information; no new subscription pricing or inclusions are established.'
+            : 'Review the existing Residential subscription information. Scope and availability remain subject to the applicable approved terms.'}
       </p>
       {(kind === 'residential' || kind === 'maintenance') && (
         <div className="pi-subscription-terms">
@@ -179,11 +179,11 @@ export function SubscriptionFeature({
         </div>
       )}
       <p>
-        Creating an account does not activate a paid subscription. Scope, availability and terms
+        Making an enquiry does not activate a paid subscription. Scope, availability and terms
         must be agreed before any paid arrangement begins.
       </p>
-      <Link className="button secondary" to="/subscriptions">
-        Explore subscriptions <span aria-hidden="true">→</span>
+      <Link className="button secondary" to={kind === 'co-spaces' ? '/co-living/inclusions' : '/residential/subscriptions'}>
+        {kind === 'co-spaces' ? 'Explore Co-Living inclusions' : 'Explore Residential subscription information'} <span aria-hidden="true">→</span>
       </Link>
       {(kind === 'residential' || kind === 'maintenance') && (
         <p>

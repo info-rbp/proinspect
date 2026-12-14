@@ -63,13 +63,14 @@ test('Co-Working is public editorial content, not a booking or indexed release',
   assert.match(home,/name="subscription-care"/);
   assert.doesNotMatch(home,/RebuildSubscriptionTiles/);
   assert.match(readFileSync('apps/marketing/app/routes/rebuild-landing.tsx','utf8'),/<RebuildSubscriptionTiles\/>/);
-  assert.match(home,/to="\/subscriptions"/);
+  assert.match(home,/to="\/residential\/subscriptions"/);
   assert.doesNotMatch(home,/PlanComparison|EditorialSteps|Have something specific in mind\?/);
 });
 
 test('final home notes preserve the approved title and exact replacement copy', () => {
   const home=readFileSync('apps/marketing/app/routes/home.tsx','utf8');
-  for(const copy of ["From residential and commercial properties to shared spaces and building projects, ProInspect helps unlock the potential of your property through innovative solutions, practical expertise and support designed around your needs.","Let us help you discover a more connected approach to shared living, with property setup, resident support and ongoing care.","Take the stress out of managing your commercial properties with regular inspections, tenant engagement and responsive support when you need it most.","Transform your commercial property into a co-working space with flexible, tailored workspaces, shared environments and fully managed solutions.","Take the stress out of your construction project and keep it on track with our dedicated construction project management services.","Find your next place with ProInspect. Browse our available homes, discover upcoming open homes and follow the advertised online application process where available."]) assert.ok(home.includes(copy),copy);
+  for(const copy of ["Residential property services, Co-Living and leasing support, backed by practical inspections, maintenance and connected property records.","Let us help you discover a more connected approach to shared living, with property setup, resident support and ongoing care.","Find your next place with ProInspect. Browse our available homes, discover upcoming open homes and follow the advertised online application process where available."]) assert.ok(home.includes(copy),copy);
+  for(const href of ['/commercial','/co-spaces/co-working','/construction','/modular','/subscriptions']) assert.ok(!home.includes("href: '"+href+"'"),href);
   assert.ok(home.includes('eyebrow="ProInspect Property Services"'));
   assert.ok(home.includes("label: 'Learn More About ProInspect', to: '/about'"));
   assert.match(home,/name="innovation"/);

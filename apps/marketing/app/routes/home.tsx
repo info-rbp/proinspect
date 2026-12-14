@@ -5,7 +5,7 @@ import { seo } from '../lib/seo';
 
 export const meta = () => seo(
   'Property Solutions. Built Around You. — Western Australia',
-  'Explore ProInspect residential and commercial property services, co-living and co-working, construction project management, modular building and maintenance.',
+  'Explore ProInspect residential property services, Co-Living, leasing and maintenance in Western Australia.',
   '/'
 );
 
@@ -14,14 +14,9 @@ const residential: ServiceTile[] = [
   { title: 'Residential Solutions', copy: 'From inspections and leasing to tenancy administration and ongoing property support, we help make looking after your residential property easier.', image: 'residential', href: '/residential', action: 'Explore Our Residential Solutions' },
   { title: 'Co-Living Spaces', copy: 'Let us help you discover a more connected approach to shared living, with property setup, resident support and ongoing care.', image: 'co-living', href: '/co-living', action: 'Explore Our Co-Living Solutions' },
 ];
-const commercial: ServiceTile[] = [
-  { title: 'Commercial Solutions', copy: 'Take the stress out of managing your commercial properties with regular inspections, tenant engagement and responsive support when you need it most.', image: 'commercial', href: '/commercial', action: 'Explore Our Commercial Solutions' },
-  { title: 'Co-Working Spaces', copy: 'Transform your commercial property into a co-working space with flexible, tailored workspaces, shared environments and fully managed solutions.', image: 'co-working', href: '/co-spaces/co-working', action: 'Explore Our Co-Working Solutions' },
-];
-const projects: ServiceTile[] = [
-  { title: 'Construction Project Management', copy: 'Take the stress out of your construction project and keep it on track with our dedicated construction project management services.', image: 'construction', href: '/construction', action: 'Explore Construction' },
-  { title: 'Modular Building', copy: 'Discover a more flexible approach to building with modular solutions for evolving residential and commercial property needs.', image: 'modular', href: '/modular', action: 'Explore Modular' },
-  { title: 'Maintenance', copy: 'Keep your property functioning at its best through practical maintenance support, approved contractor coordination and ongoing care.', image: 'maintenance', href: '/maintenance', action: 'Explore Maintenance' },
+const ongoingCare: ServiceTile[] = [
+  { title: 'Maintenance', copy: 'Keep your rental property functioning well through practical maintenance support and approved contractor coordination.', image: 'maintenance', href: '/maintenance', action: 'Explore Maintenance' },
+  { title: 'Tenant Support', copy: 'Find tenant information, maintenance guidance and the right authorised support pathway.', image: 'leasing', href: '/tenants', action: 'Explore Tenant Support' },
 ];
 function ServiceBanner({ id, eyebrow, title, intro, tiles, neutral = false }: {
   id: string; eyebrow: string; title: string; intro: string; tiles: ServiceTile[]; neutral?: boolean;
@@ -63,15 +58,13 @@ export default function Home() {
   return <div className="pi-public-home pi-home-rebuild">
     <EditorialHero home eyebrow="ProInspect Property Services"
       title={'Property Solutions.\nBuilt Around You.'}
-      intro="From residential and commercial properties to shared spaces and building projects, ProInspect helps unlock the potential of your property through innovative solutions, practical expertise and support designed around your needs."
+      intro="Residential property services, Co-Living and leasing support, backed by practical inspections, maintenance and connected property records."
       image="residential" primary={{ label: 'Learn More About ProInspect', to: '/about' }}
       secondary={{ label: 'Contact Us', to: '/contact' }}/>
     <ServiceBanner id="property-services" eyebrow="How we can help" title="The right support for your residential property."
       intro="Whether you own a single rental, manage a property portfolio or operate shared accommodation, discover flexible property solutions designed around your needs." tiles={residential}/>
-    <ServiceBanner id="commercial-property-services" eyebrow="Commercial Property Services" title="Spaces that work better for your business."
-      intro="Practical, flexible property solutions for commercial owners, property managers and operators who want to focus on what matters most to their business." tiles={commercial} neutral/>
-    <ServiceBanner id="property-projects" eyebrow="Building, developing and maintaining property" title="Build it. Improve it. Keep it working."
-      intro="From bringing a new project to life to keeping an existing property at its best, our solutions support every stage of the property journey." tiles={projects}/>
+    <ServiceBanner id="property-care" eyebrow="Maintenance and tenant support" title="Keep your rental property moving."
+      intro="Practical assistance for owners, property managers and residents throughout the tenancy." tiles={ongoingCare}/>
  <section className="mkt-section pi-editorial-section pi-neutral" id="home-leasing" aria-labelledby="home-leasing-heading"><div className="site-container pi-residential-feature">
   <div className="pi-residential-feature-image"><BrandImage name="leasing"/></div>
   <div className="pi-residential-feature-content"><p className="eyebrow">Looking for your next home?</p><h2 id="home-leasing-heading">Properties Available</h2>
@@ -85,8 +78,8 @@ export default function Home() {
         <div className="pi-residential-feature-content">
           <p className="eyebrow">Innovation with purpose</p><h2 id="home-innovation-heading">Innovative property solutions.<br/>Connected by design.</h2>
           <p>Property needs are constantly evolving.</p>
-          <p>We bring together innovative property solutions, practical expertise and connected technology to support residential and commercial properties in a more effective way.</p>
-          <p>From shared living and working environments to construction, modular building, inspections and maintenance, our approach is designed to simplify the way you look after, develop and operate your property.</p>
+          <p>We bring together innovative property solutions, practical expertise and connected technology to support residential rental properties and shared living in a more effective way.</p>
+          <p>From shared accommodation and leasing to inspections and maintenance, our approach helps simplify the way you look after your rental property.</p>
           <Link to="/about" className="pi-inline-link">Discover the ProInspect Approach <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
@@ -98,8 +91,8 @@ export default function Home() {
           <p className="eyebrow">ProInspect Subscriptions</p>
           <h2 id="home-subscriptions-heading">A smarter way to support your property.</h2>
           <p>Property support should be simple, flexible and connected. Our innovative subscription solutions bring together the services your property needs through a more coordinated approach to ongoing property care.</p>
-          <p>Whether you require inspections, outsourced support, Co-Living, Co-Working or commercial property services, discover a subscription designed around your evolving needs.</p>
-          <Link className="button" to="/subscriptions">Explore Our Subscriptions <span aria-hidden="true">→</span></Link>
+          <p>Review the existing Residential subscription information, including its scope and proposed terms.</p>
+          <Link className="button" to="/residential/subscriptions">Explore Residential Subscription Information <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section>

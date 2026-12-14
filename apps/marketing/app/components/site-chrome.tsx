@@ -1,4 +1,4 @@
-import { V2_PRIMARY, V2_SECONDARY, v2ReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
+import { V2_LAUNCH_PRIMARY, V2_LAUNCH_SECONDARY, v2ReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import {
@@ -14,8 +14,8 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   const [open, setOpen] = useState<string | null>(null);
 
   const standalone = Boolean(appOrigin);
-  const navItems = standalone ? V2_PRIMARY.map(p=>({label:p.title,href:p.href})) : PUBLIC_NAVIGATION.filter(item=>item.href!=='/contact');
-  const active = activePublicCategory(pathname);
+  const navItems = standalone ? V2_LAUNCH_PRIMARY.map(p=>({label:p.title,href:p.href})) : PUBLIC_NAVIGATION.filter(item=>item.href!=='/contact');
+  const active = standalone && pathname.startsWith('/residential/subscriptions') ? '/residential' : activePublicCategory(pathname);
   const current = (href: string) =>
     pathname.replace(/\/+$/, '') === href ? 'page' : active === href ? 'location' : undefined;
   useEffect(() => {
@@ -54,7 +54,7 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   }, [open]);
   const items = (mode: string) =>
     navItems.map((item) => {
-      const children = (standalone ? V2_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||!v2ReviewPath(p.href));
+      const children = (standalone ? V2_LAUNCH_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||!v2ReviewPath(p.href));
       const id = mode + '-' + item.href.slice(1) + '-pages';
       return (
         <div
@@ -164,8 +164,7 @@ export function MarketingFooter(_props: { appOrigin?: string } = {}) {
               ProInspect<span>PROPERTY SERVICES</span>
             </Link>
             <p>
-              Providing innovative property solutions and practical support across residential and
-              commercial properties, shared spaces and building projects in Western Australia.
+              Providing practical residential property services, Co-Living support, maintenance and leasing assistance in Western Australia.
             </p>
           </div>
           <nav className="pi-footer-actions" aria-label="Footer navigation">

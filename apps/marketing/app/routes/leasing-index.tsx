@@ -13,7 +13,7 @@ import { ServiceFeature, ServiceCta } from '../components/service-page';
 import { ListingPhotoMedia, PhotoPlaceholder } from '../components/leasing-gallery';
 import '../../../../packages/ui/leasing.css';
 
-export const meta=()=>seo('Properties for Lease & Open Homes — Western Australia','Explore available residential and commercial property opportunities, shared spaces and advertised inspection and application information.','/leasing',{noindex:true});
+export const meta=()=>seo('Properties for Lease & Open Homes — Western Australia','Explore advertised residential and Co-Living properties, inspections and application information.','/leasing',{noindex:true});
 type Listing={id:string;kind:string;slug:string;title:string;display_address:string;suburb:string;postcode:string;price_cents:number|null;price_period:string;bedrooms:number|null;bathrooms:number|null;parking:number|null;area_sqm:number|null;available_from:string|null;application_mode:string;application_url:string|null;photo_count:number;inspection_count:number;available_inspection_count:number;next_inspection_at:string|null;demo:boolean;applicationReady:boolean|null};
 export async function loader({context,request}:LoaderFunctionArgs){
  const env=context.get(runtimeContext).env as Env & { PLATFORM_ORIGIN?: string };
@@ -29,7 +29,7 @@ export async function loader({context,request}:LoaderFunctionArgs){
    }catch{unavailable=true;}
  }
  const visible=rows.filter(p=>!isLeasingDemoListing(p.id)||env.APP_ENV!=='production');
- const selected=filterLeasingListings(visible,type,q);
+ const selected=filterLeasingListings(visible.filter(p=>p.kind==='residential'||p.kind==='co-living'),type,q);
  // A directory must not promise online applications without the same readiness
  // gates as the detail page. Bound the additional D1 work for large inventories.
  let checks=0;
@@ -66,7 +66,7 @@ function PropertyCard({property,suffix}:{property:Listing;suffix:string}){
  </article>;
 }
 const steps=[
- {title:'Explore',copy:'Discover available properties that suit your needs, lifestyle or business.',path:'M22 22l-6-6M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0z'},
+ {title:'Explore',copy:'Discover available homes and shared accommodation that suit your needs.',path:'M22 22l-6-6M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0z'},
  {title:'Take a look',copy:'Explore advertised inspection times or register your interest where available.',path:'M4 7h20v16H4zM4 12h20M9 4v6M19 4v6M10 17l3 3 5-5'},
  {title:'Take the next step',copy:'Follow the property’s advertised application process when applications are open.',path:'M6 3h12l5 5v19H6zM18 3v6h5M10 17l3 3 6-7'},
 ];
@@ -79,13 +79,13 @@ export default function LeasingIndex(){
  const suffix=leasingSearchSuffix(kind,q);
  return <div className="pi-leasing-page">
   <EditorialHero eyebrow="Properties Available" title="Find Your Next Place."
-    intro="Whether you’re looking for your next home, a space for your business or a more flexible way to live and work, explore available properties, discover upcoming inspections and find the right space for your needs."
+    intro="Whether you’re looking for your next home or shared accommodation, explore advertised residential and Co-Living properties and upcoming inspections."
     image="leasing" primary={{label:"See What's Available",to:'#available-properties'}} secondary={{label:'Tenant Information',to:'/tenants'}}/>
   <section className="mkt-section pi-editorial-section pi-leasing-results" id="available-properties" aria-labelledby="leasing-results-heading"><div className="site-container">
    <div className="pi-section-heading pi-leasing-heading"><p className="eyebrow">Current opportunities</p><h2 id="leasing-results-heading">Current Properties Available.</h2><p>Find a property that fits your needs. View published listings, available photographs, advertised inspections and application information in one place.</p></div>
    <form className="leasing-filters" method="get" key={params.toString()} action="/leasing#available-properties" aria-label="Search properties for lease">
     <label>Find a suburb or address<input aria-label="Search property location" name="q" placeholder="Suburb, property or postcode" maxLength={240} defaultValue={params.get('q')??''}/></label>
-    <label>Property type<select name="type" defaultValue={kind}><option value="">All types</option>{LEASING_PROPERTY_TYPES.map(type=><option key={type.value} value={type.value}>{type.label}</option>)}</select></label>
+    <label>Property type<select name="type" defaultValue={kind}><option value="">All residential types</option>{LEASING_PROPERTY_TYPES.filter(type=>type.value==='residential'||type.value==='co-living').map(type=><option key={type.value} value={type.value}>{type.label}</option>)}</select></label>
     <button className="button" type="submit">Search properties</button>
     {(kind||q)&&<Link className="pi-inline-link pi-leasing-clear" to={leasingResultsUrl('','')}>Clear filters</Link>}
    </form>

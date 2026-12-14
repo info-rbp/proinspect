@@ -1,3 +1,4 @@
+import { isLaunchArchivedPath } from '../../../../packages/marketing/public-sitemap-v2';
 import { RESIDENTIAL_CATEGORIES } from '../../../../packages/marketing/residential-categories';
 import { ENGAGEMENTS, GUIDES } from '../../../../packages/marketing/content';
 import { SERVICE_SEEDS, FAMILIES } from '../../../../packages/service-catalogue/index';
@@ -47,7 +48,7 @@ export function loader() {
     ...SERVICE_SEEDS.filter(s => s.sectors.includes('residential')).map(s => '/services/' + s.id),
   ];
   const indexable = [...new Set(paths)].filter(path =>
-    shouldIndexPublicPage(path, 'https://proinspect.systems', 'production'));
+    !isLaunchArchivedPath(path) && shouldIndexPublicPage(path, 'https://proinspect.systems', 'production'));
   const items = indexable.map(path =>
     '<url><loc>https://proinspect.systems' + path + '</loc></url>').join('');
   return new Response(

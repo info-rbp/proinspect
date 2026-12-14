@@ -88,22 +88,6 @@ export function MaintenanceLanding() {
               href: '/co-living',
               action: 'Co-Living information',
             },
-            {
-              title: 'Commercial',
-              image: 'commercial',
-              copy: 'Discuss premises care and operating requirements. Commercial services remain enquiry-based.',
-              icon: 'building',
-              href: '/contact?topic=commercial-maintenance',
-              action: 'Discuss commercial requirements',
-            },
-            {
-              title: 'Co-Working',
-              image: 'co-working',
-              copy: 'Discuss workplace presentation and shared facilities. Scope and availability are yet to be confirmed.',
-              icon: 'building',
-              href: '/contact?topic=co-working-maintenance',
-              action: 'Discuss Co-Working requirements',
-            },
           ]}
         />
       </ServiceSection>

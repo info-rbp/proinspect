@@ -1,10 +1,10 @@
 import { mkdirSync,writeFileSync } from 'node:fs';
 import { test,expect } from '@playwright/test';
-import { V2_PAGES,V2_ALIASES } from '../../packages/marketing/public-sitemap-v2';
+import { V2_PAGES,V2_LAUNCH_PAGES,V2_LAUNCH_ALIASES,V2_LAUNCH_PRIMARY,isLaunchPage } from '../../packages/marketing/public-sitemap-v2';
 import { V2_EDITORIAL } from '../../packages/marketing/v2-editorial';
-test('independent marketing worker serves every authored review page without publishing it',async({request})=>{
+test('independent marketing worker serves every retained review page without indexing it',async({request})=>{
  test.setTimeout(300000);
- const pages=V2_PAGES.filter(p=>p.mode==='review');
+ const pages=V2_LAUNCH_PAGES.filter(p=>p.mode==='review');
  const evidence:{ref:string;path:string;status:number;noindex:boolean;matches:boolean}[]=[];
  for(let i=0;i<pages.length;i+=6){
   await Promise.all(pages.slice(i,i+6).map(async p=>{
@@ -23,8 +23,8 @@ test('independent marketing worker serves every authored review page without pub
 });
 test('every sitemap alias resolves to its registered canonical destination',async({request})=>{
  test.setTimeout(180000);
- for(let i=0;i<V2_ALIASES.length;i+=6){
-  await Promise.all(V2_ALIASES.slice(i,i+6).map(async p=>{
+ for(let i=0;i<V2_LAUNCH_ALIASES.length;i+=6){
+  await Promise.all(V2_LAUNCH_ALIASES.slice(i,i+6).map(async p=>{
    const res=await request.get(p.path,{maxRedirects:0});
    expect.soft(res.status(),p.path).toBe(302);
    expect.soft(res.headers().location,p.path).toBe(p.href);
@@ -33,7 +33,7 @@ test('every sitemap alias resolves to its registered canonical destination',asyn
 });
 test('mobile and desktop layouts show contact navigation and page-specific content',async({page})=>{
  test.setTimeout(300000);
- const refs=['2.2.3','2.4.1','2.9.1.1','3.7.3','4.6.1.2','4.4.1','5.1','7.2.1','10.2.1','11.2.1','11.5.2'];
+ const refs=['2.2.3','2.4.1','2.9.1.1','4.6.1.2','4.4.1','5.1','11.2.1','11.5.2'];
  mkdirSync('artifacts/marketing-v2-screenshots',{recursive:true});
  for(const width of [390,1280]){
   await page.setViewportSize({width,height:900});
@@ -60,7 +60,7 @@ test('standalone worker excludes private API and does not invent listing availab
 
 test('every registered canonical existing destination renders with a single main heading',async({request})=>{
  test.setTimeout(180000);
- const paths=[...new Set(V2_PAGES.filter(p=>p.mode!=='review').map(p=>p.href.split('#')[0]))];
+ const paths=[...new Set(V2_LAUNCH_PAGES.filter(p=>p.mode!=='review').map(p=>p.href.split('#')[0]))];
  for(let i=0;i<paths.length;i+=6){
   await Promise.all(paths.slice(i,i+6).map(async path=>{
    const res=await request.get(path);const body=await res.text();
@@ -82,4 +82,24 @@ test('hosted preview identity, read-only status and production separation',async
  expect(await contact.text()).toContain('The enquiry service is not configured in this environment');
  const live=await request.get('https://proinspect.systems/api/health');
  expect((await live.json()).application).toBe('platform');
+});
+
+test('residential launch hides deferred pages and limits visible menus and leasing filters',async({page,request})=>{
+ test.setTimeout(180000);
+ const archived=V2_PAGES.filter(p=>!isLaunchPage(p));
+ for(let i=0;i<archived.length;i+=6)await Promise.all(archived.slice(i,i+6).map(async p=>{
+  const response=await request.get(p.path,{maxRedirects:0});
+  expect.soft(response.status(),p.path).toBe(404);
+  expect.soft(response.headers()['x-robots-tag'],p.path).toContain('noindex');
+ }));
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/');
+  const nav=page.locator('nav[aria-label="Primary navigation"] .pi-nav-top > a');
+  expect(await nav.allTextContents()).toEqual(V2_LAUNCH_PRIMARY.map(p=>p.title));
+  const home=page.locator('main');
+  for(const path of ['/commercial','/construction','/modular','/subscriptions','/co-spaces/co-working'])await expect(home.locator('a[href="'+path+'"]')).toHaveCount(0);
+  await page.goto('/co-spaces');await expect(page.locator('main')).not.toContainText('Co-Working');
+  await page.goto('/leasing');expect(await page.locator('select[name="type"] option').evaluateAll(es=>es.map(e=>(e as HTMLOptionElement).value))).toEqual(['','residential','co-living']);
+ }
 });
