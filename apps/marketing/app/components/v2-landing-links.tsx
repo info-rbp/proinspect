@@ -3,7 +3,7 @@ import { V2_LAUNCH_PAGES, v2LaunchChildren } from '../../../../packages/marketin
 import { editorialFor } from '../../../../packages/marketing/v2-editorial';
 import { ServiceSection, ServiceTiles } from './service-page';
 export function V2LandingLinks({preview}:{preview:boolean}){
- const {pathname}=useLocation();
+ const pathname=useLocation().pathname.replace(/\/+$/,'')||'/';
  const page=V2_LAUNCH_PAGES.find(p=>p.mode==='existing'&&p.href===pathname&&v2LaunchChildren(p.ref).length>0);
  if(!page)return null;
  const children=v2LaunchChildren(page.ref).filter(p=>preview||!V2_LAUNCH_PAGES.some(r=>r.mode==='review'&&r.path===p.href));

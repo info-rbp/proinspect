@@ -48,7 +48,7 @@ export function MaintenanceLanding() {
             },
             {
               title: 'Contractor coordination',
-              image: 'construction',
+              image: 'maintenance',
               copy: 'Keep approved quotations, qualified trades, lawful site access and practical follow-up together.',
               icon: 'people',
               href: '/residential/services/maintenance-management',

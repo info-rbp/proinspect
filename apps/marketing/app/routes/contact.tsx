@@ -13,7 +13,8 @@ export const meta=()=>seo('Contact ProInspect — Property Inspections & Support
 export function loader({request,context}:LoaderFunctionArgs) {
  const env=context.get(runtimeContext).env as Record<string,string>;
  const url=new URL(request.url),requested=url.searchParams.get('service')??'';
- const requestedTopic=url.searchParams.get('topic')??'';
+ const rawTopic=url.searchParams.get('topic')??'';
+ const requestedTopic=rawTopic==='co-space-discovery-call'?'co-living-discovery-call':rawTopic;
  const topics:Record<string,string>={
   'open-homes':'I would like to discuss scheduled Open Home support for my Residential property.',
   'private-viewings':'I would like to discuss a private property viewing and availability.',
@@ -23,10 +24,11 @@ export function loader({request,context}:LoaderFunctionArgs) {
   'vacate':'I would like to discuss vacate support and outgoing property inspection arrangements.',
   'bond':'I would like to discuss bond-related records and administrative support.',
   'bond-disputes':'I would like to discuss the factual records needed for a bond-related enquiry.',
+  'co-living-discovery-call':'I would like to request a Co-Living discovery call about my residential property.',
   'co-living':'I own or represent a residential property and would like to discuss a Co-Living suitability assessment, potential furnishing and the proposed operating arrangement.'
  };
  const initialMessage=topics[requestedTopic]??(requestedTopic?'I would like to discuss '+requestedTopic.slice(0,150)+'.':'');
- return data({requestKey:crypto.randomUUID(),serviceId:SERVICES.some(s=>s.id===requested)?requested:'',initialMessage,
+ return data({requestKey:crypto.randomUUID(),serviceId:SERVICES.some(s=>s.id===requested&&s.sectors.includes('residential'))?requested:'',initialMessage,
  requestedTopic,siteKey:env.MARKETING_TURNSTILE_SITE_KEY,ready:Boolean(env.ENQUIRY_GATEWAY_SECRET&&(env.APP_ENV==='local'||env.MARKETING_TURNSTILE_SITE_KEY)),local:env.APP_ENV==='local'},
  {headers:{'Cache-Control':'no-store'}});
 }

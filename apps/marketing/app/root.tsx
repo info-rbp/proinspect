@@ -1,4 +1,4 @@
-import { v2EditorialPath, isLaunchArchivedPath } from '../../../packages/marketing/public-sitemap-v2';
+import { v2EditorialPath, v2LaunchReviewPath, isLaunchArchivedPath } from '../../../packages/marketing/public-sitemap-v2';
 import { residentialPublicResponse } from '../../../packages/domain/residential-policy';
 import {
   Links,
@@ -32,7 +32,7 @@ export function loader({ request, context }: LoaderFunctionArgs) {
   const env = context.get(runtimeContext).env as Record<string, string>;
   const path = new URL(request.url).pathname.replace(/\.data$/, '').replace(/\/$/, '');
   if (['GET','HEAD'].includes(request.method) && isLaunchArchivedPath(path)) throw new Response('Not found',{status:404});
-  const editorialPreview = env.APP_ENV !== 'production' && ['GET','HEAD'].includes(request.method) && v2EditorialPath(path);
+  const editorialPreview = env.APP_ENV !== 'production' && ['GET','HEAD'].includes(request.method) && (v2EditorialPath(path)||v2LaunchReviewPath(path));
   const retired = editorialPreview ? null : residentialPublicResponse(request); if (retired) throw retired;
   return { appOrigin: env.PLATFORM_ORIGIN || 'https://app.proinspect.systems', preview: env.APP_ENV !== 'production' };
 }

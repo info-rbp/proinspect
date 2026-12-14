@@ -1,4 +1,4 @@
-import { V2_LAUNCH_PRIMARY, V2_LAUNCH_SECONDARY, v2ReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
+import { V2_LAUNCH_PRIMARY, V2_LAUNCH_SECONDARY, v2LaunchReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import {
@@ -15,7 +15,8 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
 
   const standalone = Boolean(appOrigin);
   const navItems = standalone ? V2_LAUNCH_PRIMARY.map(p=>({label:p.title,href:p.href})) : PUBLIC_NAVIGATION.filter(item=>item.href!=='/contact');
-  const active = standalone && pathname.startsWith('/residential/subscriptions') ? '/residential' : activePublicCategory(pathname);
+  const category=activePublicCategory(pathname);
+  const active = standalone && pathname.startsWith('/residential/subscriptions') ? '/residential' : standalone && (category==='/co-spaces'||pathname==='/co-living'||pathname.startsWith('/co-living/')) ? '/co-living' : category;
   const current = (href: string) =>
     pathname.replace(/\/+$/, '') === href ? 'page' : active === href ? 'location' : undefined;
   useEffect(() => {
@@ -54,7 +55,7 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   }, [open]);
   const items = (mode: string) =>
     navItems.map((item) => {
-      const children = (standalone ? V2_LAUNCH_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||!v2ReviewPath(p.href));
+      const children = (standalone ? V2_LAUNCH_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||!v2LaunchReviewPath(p.href));
       const id = mode + '-' + item.href.slice(1) + '-pages';
       return (
         <div

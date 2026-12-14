@@ -27,7 +27,7 @@ test('V2 register has unique ids and routes, and every draft has relevant struct
 
 import { V2_LAUNCH_PRIMARY,V2_LAUNCH_PAGES,v2LaunchChildren,isLaunchArchivedPath,isLaunchPage } from '../packages/marketing/public-sitemap-v2.ts';
 test('residential launch retains archive and exposes only requested sections',()=>{
- assert.deepEqual(V2_LAUNCH_PRIMARY.map(p=>p.title),['Residential','Co-Spaces','Maintenance','Tenants','Leasing','Information']);
+ assert.deepEqual(V2_LAUNCH_PRIMARY.map(p=>p.title),['Residential','Co-Living','Maintenance','Tenants','Leasing','Information']);
  assert.equal(V2_PAGES.length,271);
  assert.equal(V2_LAUNCH_PAGES.length,168);
  assert.ok(v2LaunchChildren('4').every(p=>p.ref!=='4.3'));

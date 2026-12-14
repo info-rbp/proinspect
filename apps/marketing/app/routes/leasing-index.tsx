@@ -14,10 +14,11 @@ import { ListingPhotoMedia, PhotoPlaceholder } from '../components/leasing-galle
 import '../../../../packages/ui/leasing.css';
 
 export const meta=()=>seo('Properties for Lease & Open Homes — Western Australia','Explore advertised residential and Co-Living properties, inspections and application information.','/leasing',{noindex:true});
+const launchLeasingType=(value:unknown)=>{const type=leasingPropertyType(value);return type==='residential'||type==='co-living'?type:'';};
 type Listing={id:string;kind:string;slug:string;title:string;display_address:string;suburb:string;postcode:string;price_cents:number|null;price_period:string;bedrooms:number|null;bathrooms:number|null;parking:number|null;area_sqm:number|null;available_from:string|null;application_mode:string;application_url:string|null;photo_count:number;inspection_count:number;available_inspection_count:number;next_inspection_at:string|null;demo:boolean;applicationReady:boolean|null};
 export async function loader({context,request}:LoaderFunctionArgs){
  const env=context.get(runtimeContext).env as Env & { PLATFORM_ORIGIN?: string };
- const url=new URL(request.url),type=leasingPropertyType(url.searchParams.get('type')),q=(url.searchParams.get('q')??'').slice(0,240);
+ const url=new URL(request.url),type=launchLeasingType(url.searchParams.get('type')),q=(url.searchParams.get('q')??'').slice(0,240);
  let rows: Omit<Listing,'demo'|'applicationReady'>[] = [];
  let unavailable=false;
  // The unified platform retains its original data access. The independent marketing
@@ -73,7 +74,7 @@ const steps=[
 export default function LeasingIndex(){
  const {listings,unavailable}=useLoaderData<typeof loader>();
  const [params]=useSearchParams();
- const kind=leasingPropertyType(params.get('type')),q=(params.get('q')??'').trim().slice(0,240);
+ const kind=launchLeasingType(params.get('type')),q=(params.get('q')??'').trim().slice(0,240);
  const items=filterLeasingListings(listings,kind,q),live=items.filter(p=>!p.demo),demos=items.filter(p=>p.demo);
  const selectedTypeLabel=leasingPropertyTypeLabel(kind);
  const suffix=leasingSearchSuffix(kind,q);

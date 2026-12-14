@@ -38,7 +38,7 @@ test('mobile and desktop layouts show contact navigation and page-specific conte
  for(const width of [390,1280]){
   await page.setViewportSize({width,height:900});
   for(const ref of refs){
-   const p=V2_PAGES.find(p=>p.ref===ref)!;
+   const p=V2_LAUNCH_PAGES.find(p=>p.ref===ref)!;
    await page.goto(p.path);
    await expect(page.locator('main h1')).toHaveText(p.title);
    await expect(page.locator('.mkt-header-book')).toHaveAttribute('href','/contact');
@@ -99,7 +99,7 @@ test('residential launch hides deferred pages and limits visible menus and leasi
   expect(await nav.allTextContents()).toEqual(V2_LAUNCH_PRIMARY.map(p=>p.title));
   const home=page.locator('main');
   for(const path of ['/commercial','/construction','/modular','/subscriptions','/co-spaces/co-working'])await expect(home.locator('a[href="'+path+'"]')).toHaveCount(0);
-  await page.goto('/co-spaces');await expect(page.locator('main')).not.toContainText('Co-Working');
+  await page.goto('/co-living');await expect(page.locator('main')).not.toContainText(/Co-Spaces|Co-Working/i);
   await page.goto('/leasing');expect(await page.locator('select[name="type"] option').evaluateAll(es=>es.map(e=>(e as HTMLOptionElement).value))).toEqual(['','residential','co-living']);
  }
 });

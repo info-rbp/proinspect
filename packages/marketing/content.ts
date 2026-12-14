@@ -150,10 +150,10 @@ export const ENGAGEMENTS: Record<string,{ title: string; intro: string; sections
   },
   'outsourced-operations': {
     title:'Outsourced property operations',
-    intro:'Combine administration, attendance and building care around your portfolio, facility or accommodation operating model while retaining the appropriate legal and financial authorities.',
+    intro:'Combine administration, attendance and property care around your residential rental portfolio or Co-Living accommodation while retaining the appropriate legal and financial authorities.',
     sections:[
       ['Initial consultation','Identify your sites or portfolio, the problems to solve, estimated workload, service locations and appropriate decision-maker.'],
-      ['Operational discovery and handover','Map active tenancies or occupants, building facilities, contractors, existing records, instructions, access constraints, known issues and current responsibilities.'],
+      ['Operational discovery and handover','Map active tenancies or residents, shared residential facilities, contractors, existing records, instructions, access constraints, known issues and current responsibilities.'],
       ['Document the responsibility matrix','Agree the tasks ProInspect coordinates, the person who approves spending, who communicates with residents, reporting cadence, service boundaries and any professional appointments.'],
       ['Commence the programme','Confirm onboarding, service standards, staff and contractor access, scheduled activities and nominated escalation routes.'],
       ['Maintain accountability','Issue agreed property-linked updates, log open items and request approvals before non-included expenditure, specialist works or scope changes.'],
@@ -222,15 +222,15 @@ export const GUIDES: Record<string,{ title: string; intro: string; sections: [st
     services:['routine-inspection','maintenance-attendance'],
   },
   'building-issue-routing': {
-    title:'Reporting a building issue',
-    intro:'A useful description and the right recipient help building problems reach the authorised decision-maker.',
+    title:'Reporting a rental property maintenance issue',
+    intro:'A useful description and the right recipient help residential maintenance concerns reach the authorised decision-maker.',
     sections:[
-      ['Describe exactly where it occurs','Identify the building, level, room, lot or shared space, issue type, observations and when it was noticed. Do not include private access codes in a general enquiry.'],
-      ['Determine the appropriate recipient','Private tenancy concerns generally go to the responsible landlord or property manager; shared areas go through the authorised strata or building channel. Occupying a lot does not confer authority to instruct works on common property.'],
+      ['Describe exactly where it occurs','Identify the rental property, room or shared residential area, issue type, observations and when it was noticed. Do not include private access codes in a general enquiry.'],
+      ['Determine the appropriate recipient','Private tenancy and Co-Living concerns go to the responsible landlord, property manager or authorised operator through the nominated reporting channel. Occupancy does not confer authority to instruct repairs.'],
       ['Record and triage','Provide clear photographs where safe and permitted. A report may need an inspection, specialist assessment, quoted repair, or action by the responsible manager. Location alone does not determine legal boundaries or liability.'],
       ['Urgent hazards need the correct pathway','Follow the manager’s emergency directions and contact emergency services where there is immediate danger. Public enquiries are not a monitored emergency-response channel.'],
-      ['Keep an issue record','Track the reported concern, approval, assigned contractor, visible completion and remaining actions using the relevant property or scheme record.'],
+      ['Keep an issue record','Track the reported concern, approval, assigned contractor, visible completion and remaining actions using the relevant authorised property record.'],
     ],
-    services:['common-property-inspection','maintenance-attendance'],
+    services:['maintenance-attendance'],
   },
 };

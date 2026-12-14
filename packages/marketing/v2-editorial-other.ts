@@ -8,7 +8,7 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
       "Compare the establishment and ongoing management requirements",
       "Consider occupancy, operating costs and the proposed management scope"
     ],
-    "outcome": "A clearer understanding of whether a shared-space arrangement merits further assessment.",
+    "outcome": "A clearer understanding of whether a Co-Living arrangement merits further assessment.",
     "prepare": "Bring your property details, current occupancy and intended use.",
     "boundary": "The suitability and lawful use of the property must be verified; neither occupancy nor investment return is guaranteed."
   },
@@ -387,7 +387,7 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     "boundary": "No advertisement, open inspection or occupancy is automatically created."
   },
   "4.7.7": {
-    "lead": "Coordinate the practical commencement steps for approved occupants within the agreed shared-space arrangement.",
+    "lead": "Coordinate the practical move-in steps for approved residents within the agreed Co-Living arrangement.",
     "activities": [
       "Confirm the approved occupancy and commencement details",
       "Arrange authorised access, condition records and inventory",
@@ -395,21 +395,21 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     ],
     "outcome": "A commencement and handover record for the responsible parties.",
     "prepare": "Confirm the actual agreement, lawful occupancy and nominated handover authority.",
-    "boundary": "No tenancy or workspace agreement is executed through the marketing site."
+    "boundary": "No tenancy agreement is executed through the marketing site."
   },
   "4.8": {
-    "lead": "Explore a coordinated Co-Space offering that combines an assessed property setup with a separately agreed operating arrangement.",
+    "lead": "Explore a coordinated Co-Living offering that combines an assessed residential property setup with a separately agreed operating arrangement.",
     "activities": [
       "Review Co-Living suitability",
       "Define approved setup costs and ongoing responsibilities",
-      "Confirm commercial terms, inclusions and eligibility"
+      "Confirm agreed terms, inclusions and eligibility"
     ],
     "outcome": "A property-specific proposal for review before engagement.",
     "prepare": "Bring property details, desired use and investment objectives.",
     "boundary": "Existing Co-Living proposals remain subject to property-specific assessment; no new entitlement is activated."
   },
   "4.8.1": {
-    "lead": "The proposed Co-Space offer begins with a property discussion and assessment, then progresses through a reviewed establishment scope and operating arrangement.",
+    "lead": "The proposed Co-Living offer begins with a residential property discussion and assessment, then progresses through a reviewed establishment scope and operating arrangement.",
     "activities": [
       "Clarify the intended property use",
       "Assess suitability and review a proposed setup budget",
@@ -420,10 +420,10 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     "boundary": "The offer is subject to assessment, lawful use, approved terms and authority."
   },
   "4.8.2": {
-    "lead": "Understand what the actual Co-Space arrangement could cover by separating establishment activities from ongoing property support.",
+    "lead": "Understand what the actual Co-Living arrangement could cover by separating establishment activities from ongoing property support.",
     "activities": [
       "Review approved assessment, procurement and setup tasks",
-      "Consider agreed resident or member administration, inspections and property care",
+      "Consider agreed resident administration, inspections and property care",
       "Identify separate owner costs and exclusions"
     ],
     "outcome": "A property-specific inclusions and responsibilities schedule.",
@@ -497,7 +497,7 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     "boundary": "The insurer determines coverage and settlement; no claim outcome is guaranteed."
   },
   "5.4": {
-    "lead": "Explore fit-out and refurbishment coordination for property changes that need a clearly agreed brief, budget and provider scope.",
+    "lead": "Explore coordination of residential refurbishment and maintenance improvements that need a clearly agreed brief, budget and provider scope.",
     "activities": [
       "Clarify the intended property improvements",
       "Review required approvals, specialist inputs and quotes",
@@ -505,7 +505,7 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     ],
     "outcome": "A proposed project scope and record of agreed work.",
     "prepare": "Bring the property brief, intended use, budget and relevant provider information.",
-    "boundary": "No construction contract, approval or specialist certification is established by this enquiry."
+    "boundary": "No building approval, specialist certification or authority to commence work is established by this enquiry."
   },
   "5.5": {
     "lead": "Find the right maintenance request pathway for a property you own or are authorised to manage. Existing requests and approvals belong in the operational application.",
@@ -838,15 +838,15 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     "boundary": "Commercial acquisition and application routes remain restricted; no commercial application is enabled."
   },
   "9.4.3": {
-    "lead": "A shared-space application should follow the requirements of the actual advertised room or workspace and its intended occupancy arrangement.",
+    "lead": "A Co-Living application should follow the requirements of the advertised residential room and its intended occupancy arrangement.",
     "activities": [
-      "Identify the specific advertised space and intended use",
+      "Identify the specific advertised room and occupancy requirements",
       "Review the responsible party's eligibility and application instructions",
       "Use only the approved secure submission pathway"
     ],
-    "outcome": "A clear direction to the relevant Co-Space application process when available.",
+    "outcome": "A clear direction to the relevant Co-Living application process when available.",
     "prepare": "Prepare the general occupancy requirements and follow the nominated instructions.",
-    "boundary": "No universal Co-Space application, membership or occupancy decision is established."
+    "boundary": "No universal Co-Living application or occupancy decision is established."
   },
   "10.1": {
     "lead": "ProInspect subscriptions are intended to bring agreed recurring property tasks into a defined service arrangement instead of requiring an unrelated instruction for every task.",
@@ -1075,7 +1075,7 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
       "Review establishment and management inclusions",
       "Understand illustrative income assumptions and discovery enquiries"
     ],
-    "outcome": "A practical guide to Co-Space information.",
+    "outcome": "A practical guide to Co-Living information.",
     "prepare": "Bring the property type, intended use and question.",
     "boundary": "No property eligibility, fee, occupancy or return is confirmed by general guidance."
   },
@@ -1168,13 +1168,13 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     "boundary": "Resources are editorial and do not activate restricted commercial acquisition."
   },
   "11.3.3": {
-    "lead": "Explore Co-Space resources covering property suitability, setup, management responsibilities and illustrative cost comparisons.",
+    "lead": "Explore Co-Living resources covering property suitability, setup, management responsibilities and illustrative cost comparisons.",
     "activities": [
       "Review Co-Living onboarding and inclusions",
-      "Compare shared-workspace considerations",
+      "Review shared residential accommodation considerations",
       "Explore example income and setup guidance"
     ],
-    "outcome": "A collection of shared-space information pathways.",
+    "outcome": "A collection of Co-Living information pathways.",
     "prepare": "Bring property details and intended use.",
     "boundary": "Examples are illustrative, not financial forecasts or approval of a property."
   },

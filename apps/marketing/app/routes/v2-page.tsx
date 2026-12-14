@@ -1,6 +1,6 @@
 import { Link, useLoaderData, type LoaderFunctionArgs, type MetaFunction } from 'react-router';
 import { runtimeContext } from '../../../../packages/database/context';
-import { v2ByPath, v2ByRef, v2LaunchChildren, isLaunchPage, type V2Page } from '../../../../packages/marketing/public-sitemap-v2';
+import { v2LaunchByPath, v2LaunchByRef, v2LaunchChildren, isLaunchPage, type V2Page } from '../../../../packages/marketing/public-sitemap-v2';
 import { editorialFor, V2_RESOURCE_LINKS } from '../../../../packages/marketing/v2-editorial';
 import { EditorialHero } from '../components/editorial';
 import { ServiceSection, ServiceTiles, ServiceProcess, ServiceCta, ServiceFeature } from '../components/service-page';
@@ -20,7 +20,7 @@ function tile(p:V2Page,photo=false){
 }
 export function loader({request,context}:LoaderFunctionArgs) {
  const path=new URL(request.url).pathname.replace(/\.data$/,'').replace(/\/$/,'');
- const page=v2ByPath(path);
+ const page=v2LaunchByPath(path);
  if(!page||!isLaunchPage(page)||page.mode!=='review'||!editorialFor(page))throw new Response('Not found',{status:404});
  const env=context.get(runtimeContext).env as Record<string,string>;
  if(env.APP_ENV==='production')throw new Response('Not available',{status:404,headers:{'X-Robots-Tag':'noindex, nofollow'}});
@@ -29,12 +29,12 @@ export function loader({request,context}:LoaderFunctionArgs) {
 export const meta:MetaFunction<typeof loader>=({loaderData:p})=>p?seo(p.title,editorialFor(p)?.lead??p.title,p.path,{noindex:true}):[];
 export default function V2PageRoute(){
  const p=useLoaderData<typeof loader>(), d=editorialFor(p)!;
- const root=p.ref.split('.')[0], parent=p.parent?v2ByRef(p.parent):undefined, primary=v2ByRef(root), image=imageFor(p);
+ const root=p.ref.split('.')[0], parent=p.parent?v2LaunchByRef(p.parent):undefined, primary=v2LaunchByRef(root), image=imageFor(p);
  const children=v2LaunchChildren(p.ref);
  const refs=V2_RESOURCE_LINKS[p.ref]??[];
- const related=[...new Map([...refs.map(v2ByRef),...(parent?v2LaunchChildren(parent.ref):[])].filter((x):x is V2Page=>Boolean(x)&&isLaunchPage(x!)&&x!.ref!==p.ref&&!children.some(c=>c.ref===x!.ref)).map(x=>[x.href,x] as const)).values()].slice(0,6);
- const enquiry='/contact?topic='+encodeURIComponent(p.title);
- const crumbs=p.ref.split('.').slice(0,-1).map((_,i)=>v2ByRef(p.ref.split('.').slice(0,i+1).join('.'))!).filter(Boolean).map(x=>({label:x.title,to:x.href}));
+ const related=[...new Map([...refs.map(v2LaunchByRef),...(parent?v2LaunchChildren(parent.ref):[])].filter((x):x is V2Page=>Boolean(x)&&isLaunchPage(x!)&&x!.ref!==p.ref&&!children.some(c=>c.ref===x!.ref)).map(x=>[x.href,x] as const)).values()].slice(0,6);
+ const enquiry='/contact?topic='+encodeURIComponent(p.ref==='4.9'?'co-living-discovery-call':p.title);
+ const crumbs=p.ref.split('.').slice(0,-1).map((_,i)=>v2LaunchByRef(p.ref.split('.').slice(0,i+1).join('.'))!).filter(Boolean).filter((x,i,arr)=>i===0||x.href!==arr[i-1].href).map(x=>({label:x.title,to:x.href}));
  const steps=d.activities.map((copy,i)=>({title:['Prepare','Review','Confirm'][i]??'Follow up',copy}));
  const checklist=<ul className="mkt-check-list">{d.activities.map(item=><li key={item}>{item}</li>)}</ul>;
  const faq:[string,string][]=d.questions??[['What should I have ready?',d.prepare],['What is the intended outcome?',d.outcome],['What are the limitations?',d.boundary]];
