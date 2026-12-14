@@ -25,13 +25,13 @@ test('V2 register has unique ids and routes, and every draft has relevant struct
  assert.ok(V2_ALIASES.every(p=>p.path!==p.href));
 });
 
-import { V2_LAUNCH_PRIMARY,V2_LAUNCH_PAGES,v2LaunchChildren,isLaunchArchivedPath } from '../packages/marketing/public-sitemap-v2.ts';
+import { V2_LAUNCH_PRIMARY,V2_LAUNCH_PAGES,v2LaunchChildren,isLaunchArchivedPath,isLaunchPage } from '../packages/marketing/public-sitemap-v2.ts';
 test('residential launch retains archive and exposes only requested sections',()=>{
  assert.deepEqual(V2_LAUNCH_PRIMARY.map(p=>p.title),['Residential','Co-Spaces','Maintenance','Tenants','Leasing','Information']);
  assert.equal(V2_PAGES.length,271);
  assert.equal(V2_LAUNCH_PAGES.length,168);
  assert.ok(v2LaunchChildren('4').every(p=>p.ref!=='4.3'));
- for(const p of V2_PAGES.filter(p=>!V2_LAUNCH_PAGES.includes(p)))assert.ok(isLaunchArchivedPath(p.path),p.path);
+ for(const p of V2_PAGES.filter(p=>!isLaunchPage(p)))assert.ok(isLaunchArchivedPath(p.path),p.path);
  for(const p of V2_LAUNCH_PAGES)assert.ok(!isLaunchArchivedPath(p.path),p.path);
  for(const path of ['/residential/subscriptions','/subscription-terms','/rental-application/recover','/client','/signin'])assert.ok(!isLaunchArchivedPath(path),path);
 });
