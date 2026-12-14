@@ -2485,9 +2485,9 @@ export const v2EditorialPath = (path:string) => v2ReviewPath(path)||V2_ALIASES.s
 /** Residential market launch: retain the full editorial archive; restrict the independent marketing Worker only. */
 const DEFERRED_REFS = ['3','6','7','10','4.3','4.4.2','4.5.2','4.6.2','9.1.2','9.1.4','9.1.5','9.4.2','11.2.2','11.2.5','11.2.6','11.2.9','11.3.2','11.3.5','11.3.6'] as const;
 export const isLaunchPage = (p: V2Page): boolean => !DEFERRED_REFS.some(ref => p.ref===ref || p.ref.startsWith(ref+'.'));
-export const V2_LAUNCH_PAGES=V2_PAGES.filter(isLaunchPage);
+export const V2_LAUNCH_PAGES=V2_PAGES.filter(isLaunchPage).map(p=>['2.11.1','2.11.2'].includes(p.ref)?{...p,href:'/residential/subscriptions'}:p);
 export const V2_LAUNCH_PRIMARY=V2_PRIMARY.filter(isLaunchPage);
-export const V2_LAUNCH_ALIASES=V2_ALIASES.filter(isLaunchPage);
+export const V2_LAUNCH_ALIASES=V2_LAUNCH_PAGES.filter(p=>p.mode!=='review'&&p.path!==p.href&&p.path!=='/');
 export const v2LaunchChildren=(ref:string)=>V2_LAUNCH_PAGES.filter(p=>p.parent===ref);
 export const V2_LAUNCH_SECONDARY=Object.fromEntries(V2_LAUNCH_PRIMARY.map(p=>[p.href,v2LaunchChildren(p.ref).map(c=>({label:c.title,href:c.href}))]));
 const archivedPaths=new Set(V2_PAGES.filter(p=>!isLaunchPage(p)).map(p=>p.path));
