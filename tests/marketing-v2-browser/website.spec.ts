@@ -130,6 +130,7 @@ test('whole public website contains only launch service offerings and canonical 
  const baseURL=process.env.MARKETING_V2_HOSTED==='1'?'https://proinspect-website.delicate-dream-e4c9.workers.dev':'http://127.0.0.1:5174';
  // Do not treat general legal/privacy language or explicit regulatory exclusions as advertised services.
  const forbidden=/\b(?:co[-\s]?spaces?|co[-\s]?working|co[-\s]?workers?|shared[-\s]workspace|commercial\s+(?:property|properties|premises|inspections?|operations|landlords?|owners?|applications?|listings?|all[-\s]inclusive)|construction\s+(?:project management|project support|services|coordination)|modular\s+(?:building|homes|designs|services)|student\s+living\s+services|strata\s+(?:services|management services|subscriptions?)|common property inspection|building management attendance)\b/i;
+ const retiredServicePaths=new Set(SERVICE_SEEDS.filter(s=>!s.sectors.includes('residential')).map(s=>'/services/'+s.id));
  const evidence:Array<{path:string,status:number,copy:string[],links:string[]}>=[], failures:string[]=[];
  for(let i=0;i<paths.length;i+=6){
   const results=await Promise.all(paths.slice(i,i+6).map(async path=>{
@@ -149,7 +150,7 @@ test('whole public website contains only launch service offerings and canonical 
     let u:URL;try{u=new URL(href,baseURL);}catch{return false;}
     // Canonical metadata can name the business origin. Do not traverse a separate platform or external resources.
     if(u.origin!==baseURL&&!(href.startsWith('https://proinspect.systems')&&/\/co-spaces(?:\/|$)/.test(u.pathname)))return false;
-    return /^\/co-spaces(?:\/|$)/.test(u.pathname)||isLaunchArchivedPath(u.pathname)||retiredPublicPath(u.pathname)||['commercial','co-working','other'].includes(u.searchParams.get('type')||'');
+    return /^\/co-spaces(?:\/|$)/.test(u.pathname)||isLaunchArchivedPath(u.pathname)||retiredPublicPath(u.pathname)||retiredServicePaths.has(u.pathname)||['commercial','co-working','other'].includes(u.searchParams.get('type')||'');
    });
    evidence.push({path:result.path,status:result.status,copy:[...new Set(matches)],links:[...new Set(badLinks)]});
    if(result.status!==200||matches.length||badLinks.length)failures.push(result.path+' status='+result.status+' copy='+JSON.stringify([...new Set(matches)])+' links='+JSON.stringify([...new Set(badLinks)]));
