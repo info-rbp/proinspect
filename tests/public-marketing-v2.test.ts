@@ -35,3 +35,18 @@ test('residential launch retains archive and exposes only requested sections',()
  for(const p of V2_LAUNCH_PAGES)assert.ok(!isLaunchArchivedPath(p.path),p.path);
  for(const path of ['/residential/subscriptions','/subscription-terms','/rental-application/recover','/client','/signin'])assert.ok(!isLaunchArchivedPath(path),path);
 });
+
+import {V2_LAUNCH_ALIASES,v2LaunchByRef} from '../packages/marketing/public-sitemap-v2.ts';
+test('Co-Living is the canonical launch section and old public URLs are compatible aliases',()=>{
+ assert.equal(v2LaunchByRef('4')?.href,'/co-living');
+ assert.equal(v2LaunchByRef('4.1')?.href,'/co-living/what-is-co-living');
+ assert.equal(V2_LAUNCH_ALIASES.find(p=>p.path==='/co-spaces')?.href,'/co-living');
+ for(const p of V2_LAUNCH_PAGES){
+  assert.doesNotMatch(p.title,/co[- ]spaces?|co[- ]working/i,p.ref);
+  assert.doesNotMatch(p.href,/co-spaces?|co-working/i,p.ref);
+ }
+ assert.ok(v2LaunchChildren('4').some(p=>p.ref==='4.2.1'));
+ assert.ok(v2LaunchChildren('4').every(p=>p.ref!=='4.2'&&p.ref!=='4.3'));
+ assert.equal(new Set(V2_LAUNCH_ALIASES.map(p=>p.path)).size,V2_LAUNCH_ALIASES.length);
+ assert.equal(new Set(V2_LAUNCH_PAGES.filter(p=>p.mode==='review').map(p=>p.path)).size,V2_LAUNCH_PAGES.filter(p=>p.mode==='review').length);
+});

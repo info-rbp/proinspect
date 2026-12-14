@@ -1,6 +1,6 @@
 import { mkdirSync,writeFileSync } from 'node:fs';
 import { test,expect } from '@playwright/test';
-import { V2_PAGES,V2_LAUNCH_PAGES,V2_LAUNCH_ALIASES,V2_LAUNCH_PRIMARY,isLaunchPage } from '../../packages/marketing/public-sitemap-v2';
+import { V2_PAGES,V2_LAUNCH_PAGES,V2_LAUNCH_ALIASES,V2_LAUNCH_PRIMARY,isLaunchPage,isLaunchArchivedPath } from '../../packages/marketing/public-sitemap-v2';
 import { V2_EDITORIAL } from '../../packages/marketing/v2-editorial';
 test('independent marketing worker serves every retained review page without indexing it',async({request})=>{
  test.setTimeout(300000);
@@ -102,4 +102,60 @@ test('residential launch hides deferred pages and limits visible menus and leasi
   await page.goto('/co-living');await expect(page.locator('main')).not.toContainText(/Co-Spaces|Co-Working/i);
   await page.goto('/leasing');expect(await page.locator('select[name="type"] option').evaluateAll(es=>es.map(e=>(e as HTMLOptionElement).value))).toEqual(['','residential','co-living']);
  }
+});
+
+import { FAMILIES,SERVICE_SEEDS } from '../../packages/service-catalogue/index';
+import { GUIDES,ENGAGEMENTS } from '../../packages/marketing/content';
+import { RESIDENTIAL_CATEGORIES } from '../../packages/marketing/residential-categories';
+import { retiredPublicPath } from '../../packages/domain/residential-policy';
+
+test('whole public website contains only launch service offerings and canonical Co-Living links',async({page,request})=>{
+ test.setTimeout(300000);
+ // Enumerate the retained sitemap and older public catalogue routes, not archived drafts or operational handoffs.
+ const paths=[...new Set([
+   '/', '/services','/service-finder','/residential/services','/residential/subscriptions','/residential-property-support',
+   '/co-living','/co-living/how-it-works','/co-living/property-setup','/co-living/inclusions','/co-living/pricing','/co-living/example-property',
+   '/leasing','/leasing?type=residential','/leasing?type=co-living','/leasing?type=commercial','/leasing?type=co-working',
+   '/tenants','/maintenance','/information','/about','/contact','/help-centre','/example-reports','/resources',
+   '/how-it-works','/client-experience','/why-proinspect','/areas-we-service','/who-we-help',
+   '/privacy','/terms','/website-terms','/platform-terms','/booking-policy','/service-scopes','/subscription-terms',
+   ...V2_LAUNCH_PAGES.map(p=>p.href.split('#')[0]),
+   ...RESIDENTIAL_CATEGORIES.map(c=>'/residential/services/'+c.slug),
+   ...Object.keys(FAMILIES).map(k=>'/services/category/'+k),
+   ...Object.keys(GUIDES).map(k=>'/resources/'+k),
+   ...Object.keys(ENGAGEMENTS).map(k=>'/how-we-work/'+k),
+   ...SERVICE_SEEDS.filter(s=>s.sectors.includes('residential')).map(s=>'/services/'+s.id),
+   ...['private-landlords','property-management-agencies','co-living-operators'].map(k=>'/who-we-help/'+k),
+ ])];
+ const baseURL=process.env.MARKETING_V2_HOSTED==='1'?'https://proinspect-website.delicate-dream-e4c9.workers.dev':'http://127.0.0.1:5174';
+ // Do not treat general legal/privacy language or explicit regulatory exclusions as advertised services.
+ const forbidden=/\b(?:co[-\s]?spaces?|co[-\s]?working|co[-\s]?workers?|shared[-\s]workspace|commercial\s+(?:property|properties|premises|inspections?|operations|landlords?|owners?|applications?|listings?|all[-\s]inclusive)|construction\s+(?:project management|project support|services|coordination)|modular\s+(?:building|homes|designs|services)|student\s+living\s+services|strata\s+(?:services|management services|subscriptions?)|common property inspection|building management attendance)\b/i;
+ const evidence:Array<{path:string,status:number,copy:string[],links:string[]}>=[], failures:string[]=[];
+ for(let i=0;i<paths.length;i+=6){
+  const results=await Promise.all(paths.slice(i,i+6).map(async path=>{
+   const res=await request.get(path);return {path,status:res.status(),html:await res.text()};
+  }));
+  for(const result of results){
+   const parsed=await page.evaluate(html=>{
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const meta=Array.from(doc.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]')).map(e=>e.getAttribute('content')||'');
+    const labels=Array.from(doc.querySelectorAll('[alt],[aria-label]')).map(e=>(e.getAttribute('alt')||'')+' '+(e.getAttribute('aria-label')||''));
+    doc.querySelectorAll('script,style,template,noscript').forEach(e=>e.remove());
+    const text=[doc.title,doc.body.textContent||'',...meta,...labels].join(' ').replace(/\s+/g,' ');
+    return {text,links:Array.from(doc.querySelectorAll('a[href],link[rel="canonical"]')).map(e=>e.getAttribute('href')||'')};
+   },result.html);
+   const matches=parsed.text.match(new RegExp(forbidden.source,'ig'))??[];
+   const badLinks=parsed.links.filter(href=>{
+    let u:URL;try{u=new URL(href,baseURL);}catch{return false;}
+    // Canonical metadata can name the business origin. Do not traverse a separate platform or external resources.
+    if(u.origin!==baseURL&&!(href.startsWith('https://proinspect.systems')&&/\/co-spaces(?:\/|$)/.test(u.pathname)))return false;
+    return /^\/co-spaces(?:\/|$)/.test(u.pathname)||isLaunchArchivedPath(u.pathname)||retiredPublicPath(u.pathname)||['commercial','co-working','other'].includes(u.searchParams.get('type')||'');
+   });
+   evidence.push({path:result.path,status:result.status,copy:[...new Set(matches)],links:[...new Set(badLinks)]});
+   if(result.status!==200||matches.length||badLinks.length)failures.push(result.path+' status='+result.status+' copy='+JSON.stringify([...new Set(matches)])+' links='+JSON.stringify([...new Set(badLinks)]));
+  }
+ }
+ mkdirSync('artifacts',{recursive:true});
+ writeFileSync('artifacts/marketing-v2-residential-content-audit-'+(process.env.MARKETING_V2_HOSTED==='1'?'hosted':'local')+'.json',JSON.stringify(evidence,null,2));
+ expect(failures,failures.join('\n')).toEqual([]);
 });

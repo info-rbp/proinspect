@@ -90,7 +90,7 @@ export const SECTOR_OVERVIEWS = {
       ['Turnovers and custom operating scopes', 'Room readiness, departure records and handover coordination. Tailor inspections, administration and building services to your rooms, occupancy pattern and site standards. Inclusions, frequency and extras are quoted before commitment.'],
     ],
     difference: [
-      ['Tailored to your operation', 'Co-Living and Student Living services are available for enquiry and a tailored proposal, from a single room turnover to recurring operations.'],
+      ['Tailored to your operation', 'Co-Living services are available for enquiry and a tailored proposal, from a single room turnover to recurring operations.'],
       ['Considered access and privacy', 'Agree notice, permissions, safe access and information handling. A shared property does not make every resident’s information available to every other resident.'],
       ['Clear decisions and responsibilities', 'Operational support does not imply a statutory appointment or financial authority. The engagement identifies who can approve, instruct and receive records.'],
     ],

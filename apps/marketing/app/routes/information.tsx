@@ -4,6 +4,7 @@ import {currentLegalDocument} from '../../../platform/worker/features/legal-acce
 import {managedPrivacyDocument} from '../../../platform/worker/features/managed-rental-intake.server';
 import { ENGAGEMENTS } from '../../../../packages/marketing/content';
 import { CoverageLookup } from '../components/coverage-lookup';
+import { residentialLaunchLegalDraft } from '../../../../packages/marketing/residential-launch-legal';
 import { PUBLIC_LEGAL_DRAFTS, PUBLIC_LEGAL_APPROVAL, type PublicLegalKey } from '../../../../packages/marketing/legal-drafts';
 import {
   Link,
@@ -126,7 +127,7 @@ export async function loader({ params,context }: LoaderFunctionArgs) {
     const approved=env.DB?((key==='privacy'?await managedPrivacyDocument(env):null)??await currentLegalDocument(env,key)):null;
     if(approved)return {title:approved.title,intro:approved.body.intro,sections:approved.body.sections as Array<[string,string]>,path:'/'+key,legalApproved:true,version:approved.version_label,effectiveAt:approved.effective_at};
     return {
-      ...PUBLIC_LEGAL_DRAFTS[legalKey],
+      ...(env.DB?PUBLIC_LEGAL_DRAFTS[legalKey]:residentialLaunchLegalDraft(legalKey)),
       path: '/' + key,
       legalApproved: PUBLIC_LEGAL_APPROVAL[legalKey].approved,version:null,effectiveAt:null,
     };
@@ -150,7 +151,7 @@ export default function Information() {
   const serviceArea = p.path === '/areas-we-service';
   const about = p.path === '/about';
   const label = legal && p.legalApproved ? 'Legal documents' : legal ? 'Legal documents — review drafts' : how ? 'How we work' : client ? 'The client experience' : why ? 'Why ProInspect' : serviceArea ? 'Where we work' : about ? 'About ProInspect' : 'Property services';
-  const visual = legal ? 'none' as const : client ? 'report' as const : how ? 'process' as const : serviceArea ? 'residential' as const : about ? 'commercial' as const : 'services' as const;
+  const visual = legal ? 'none' as const : client ? 'report' as const : how ? 'process' as const : serviceArea ? 'residential' as const : about ? 'residential' as const : 'services' as const;
   return (
     <>
       <MarketingPageHero

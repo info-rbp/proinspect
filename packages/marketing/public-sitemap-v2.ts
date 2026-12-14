@@ -2491,8 +2491,8 @@ function coLivingPath(path:string):string {
 const launchTitles:Record<string,string>={'4':'Co-Living','4.1':'What Is Co-Living?','4.6.1':'Co-Living Service Inclusions','4.7':'Co-Living Set-Up','4.8':'The ProInspect Co-Living Offer','4.8.1':'How the Co-Living Offer Works','4.9':'Book a Co-Living Discovery Call','5.4':'Residential Refurbishments','9.4.3':'Co-Living Applications','11.2.3':'Co-Living Help Centre','11.3.3':'Co-Living Resources'};
 function launchPage(p:V2Page):V2Page {
  const title=launchTitles[p.ref]??p.title;
- const href=['2.11.1','2.11.2'].includes(p.ref)?'/residential/subscriptions':p.ref==='4'?'/co-living':coLivingPath(p.href);
- const path=p.mode==='review'?coLivingPath(p.path):p.ref==='4'?'/co-living':p.path;
+ const href=['2.11.1','2.11.2'].includes(p.ref)?'/residential/subscriptions':p.ref==='4'?'/co-living':p.ref==='5.4'?'/maintenance/residential-refurbishments':coLivingPath(p.href);
+ const path=p.mode==='review'?href:p.ref==='4'?'/co-living':p.path;
  return {...p,title,path,href};
 }
 export const V2_LAUNCH_PAGES=V2_PAGES.filter(isLaunchPage).map(launchPage);
