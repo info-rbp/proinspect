@@ -9,7 +9,7 @@ import { Field } from '../../../../packages/ui/components';
 import { Turnstile } from '../../../../packages/ui/Turnstile';
 import { seo } from '../lib/seo';
 import { EditorialHero } from '../components/editorial';
-import { HOSTED_MARKETING_ORIGIN } from '../lib/public-listing-gateway.server';
+import { HOSTED_MARKETING_ORIGIN } from '../../../../packages/marketing/website-environment';
 export const meta=()=>seo('Contact ProInspect — Property Inspections & Support in WA','Talk to ProInspect about Residential property inspections, maintenance attendance and portfolio support in Western Australia.','/contact');
 export function loader({request,context}:LoaderFunctionArgs) {
  const env=context.get(runtimeContext).env as Record<string,string>;

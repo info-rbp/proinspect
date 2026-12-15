@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { isLeasingDemoListing } from '../../../../packages/marketing/leasing-presentation.ts';
-export const HOSTED_MARKETING_ORIGIN='https://proinspect-website.delicate-dream-e4c9.workers.dev';
-export const SANDBOX_PLATFORM_ORIGIN='https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev';
+import { HOSTED_MARKETING_ORIGIN, SANDBOX_PLATFORM_ORIGIN } from '../../../../packages/marketing/website-environment.ts';
+export { HOSTED_MARKETING_ORIGIN, SANDBOX_PLATFORM_ORIGIN };
 /** Only the already-public residential listing fields may enter the marketing loader response. */
 const listingSchema=z.object({
  id:z.string().regex(/^[a-zA-Z0-9_-]+$/),kind:z.literal('residential'),slug:z.string().regex(/^[a-z0-9-]+$/),title:z.string(),description:z.string().nullable().optional(),
