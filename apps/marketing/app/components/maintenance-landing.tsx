@@ -48,7 +48,7 @@ export function MaintenanceLanding() {
             },
             {
               title: 'Contractor coordination',
-              image: 'construction',
+              image: 'maintenance',
               copy: 'Keep approved quotations, qualified trades, lawful site access and practical follow-up together.',
               icon: 'people',
               href: '/residential/services/maintenance-management',
@@ -87,22 +87,6 @@ export function MaintenanceLanding() {
               icon: 'people',
               href: '/co-living',
               action: 'Co-Living information',
-            },
-            {
-              title: 'Commercial',
-              image: 'commercial',
-              copy: 'Discuss premises care and operating requirements. Commercial services remain enquiry-based.',
-              icon: 'building',
-              href: '/contact?topic=commercial-maintenance',
-              action: 'Discuss commercial requirements',
-            },
-            {
-              title: 'Co-Working',
-              image: 'co-working',
-              copy: 'Discuss workplace presentation and shared facilities. Scope and availability are yet to be confirmed.',
-              icon: 'building',
-              href: '/contact?topic=co-working-maintenance',
-              action: 'Discuss Co-Working requirements',
             },
           ]}
         />

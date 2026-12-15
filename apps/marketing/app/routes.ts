@@ -1,5 +1,5 @@
 import { type RouteConfig, index, route } from '@react-router/dev/routes';
-import { V2_PAGES, V2_ALIASES } from '../../../packages/marketing/public-sitemap-v2';
+import { V2_LAUNCH_PAGES, V2_LAUNCH_ALIASES } from '../../../packages/marketing/public-sitemap-v2';
 export default [
   index('routes/home.tsx'),
   route('services', 'routes/services.tsx'),
@@ -10,10 +10,13 @@ export default [
   route('example-reports', 'routes/example-reports.tsx'),
   route('residential', 'routes/service-overview.tsx', { id: 'sector-overview-residential' }),
   route('commercial', 'routes/rebuild-landing.tsx', { id: 'marketing-landing-commercial' }),
-    route('co-spaces', 'routes/rebuild-landing.tsx', { id: 'marketing-landing-co-spaces' }),
+    route('co-spaces', 'routes/v2-alias.tsx', { id: 'legacy-co-spaces' }),
     route('co-spaces/co-working', 'routes/co-working.tsx'),
     route('modular', 'routes/rebuild-landing.tsx', { id: 'marketing-landing-modular' }),
-    route('subscriptions', 'routes/rebuild-landing.tsx', { id: 'marketing-landing-subscriptions' }),
+    route('subscriptions', 'routes/website-subscriptions.tsx', { id: 'marketing-landing-subscriptions' }),
+    route('subscriptions/:topic','routes/website-subscriptions.tsx',{id:'website-subscription-detail'}),
+    route('roomshare','routes/roomshare.tsx',{id:'website-roomshare'}),
+    route('roomshare/:topic','routes/roomshare.tsx',{id:'website-roomshare-guide'}),
     route('information', 'routes/rebuild-landing.tsx', { id: 'marketing-landing-information' }),
   route('strata', 'routes/service-overview.tsx', { id: 'sector-overview-strata' }),
   route('co-living', 'routes/service-overview.tsx', { id: 'sector-overview-co-living' }),
@@ -39,8 +42,8 @@ export default [
   route('properties-for-lease/:kind/:slug', 'routes/public-listing-detail.tsx', {id:'public-listing-detail'}),
   ...['client','signin','open-home/check-in','rental-application/recover'].map((path,i)=>route(path,'routes/platform-handoff.tsx',{id:'platform-handoff-'+i})),
   route('contact', 'routes/contact.tsx'),
-  ...V2_ALIASES.map(p=>route(p.path.slice(1),'routes/v2-alias.tsx',{id:'v2-alias-'+p.ref})),
-  ...V2_PAGES.filter(p=>p.mode==='review').map(p=>route(p.path.slice(1),'routes/v2-page.tsx',{id:'v2-'+p.ref})),
+  ...V2_LAUNCH_ALIASES.filter(p=>p.path!=='/co-spaces').map(p=>route(p.path.slice(1),'routes/v2-alias.tsx',{id:'v2-alias-'+p.ref})),
+  ...V2_LAUNCH_PAGES.filter(p=>p.mode==='review').map(p=>route(p.path.slice(1),'routes/v2-page.tsx',{id:'v2-'+p.ref})),
   route(':page', 'routes/information.tsx'),
   route('sitemap.xml', 'routes/sitemap.ts'),
   route('robots.txt', 'routes/robots.ts'),

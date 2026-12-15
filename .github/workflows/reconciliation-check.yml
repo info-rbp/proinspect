@@ -1,0 +1,46 @@
+name: Reconciliation marketing acceptance
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: reconciliation-marketing-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  local-marketing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: 'true'
+      WORKERS_CI: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck and boundary tests
+        run: |
+          pnpm typecheck
+          node --experimental-strip-types --test tests/rebuild-navigation.test.ts tests/public-marketing-v2.test.ts tests/modular-vikal.test.ts tests/prelaunch.test.ts
+      - name: Build standalone marketing
+        run: pnpm --dir apps/marketing build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Local browser acceptance (no deployment)
+        env:
+          MARKETING_V2_BUILT: '1'
+        run: pnpm test:marketing-v2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reconciliation-marketing-evidence
+          path: |
+            artifacts/marketing-v2*
+            test-results/
+          retention-days: 14

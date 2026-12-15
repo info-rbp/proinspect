@@ -50,7 +50,7 @@ export function ModularLanding() {
     <ServiceSection band="modular-catalogue" eyebrow="Find your design" title="From compact studios to family homes." intro="Compare Vikal’s published designs. Final plans, specifications, availability and project-specific prices require confirmation."><CatalogueTiles/></ServiceSection>
     <ServiceFeature band="modular-partner" image="construction" tone="deep" eyebrow="Our approach" title="Building expertise and connected property services.">
       <p>Vikal Modular is the specialist building provider. ProInspect is your proposed customer engagement and property-services contact, not the designer, manufacturer or builder. Building contracts, permits, construction warranties and project responsibilities must be agreed with the responsible parties.</p>
-      <p><a href={supplier}>Explore Vikal Modular</a></p><Link className="pi-inline-link" to="/modular/how-modular-works-with-proinspect">How Modular works with ProInspect →</Link>
+      <p><a className="pi-inline-link" href={supplier}>Explore Vikal Modular</a></p><Link className="pi-inline-link" to="/modular/how-modular-works-with-proinspect">How Modular works with ProInspect →</Link>
     </ServiceFeature>
     <ServiceSection band="modular-process" eyebrow="Your building journey" title="From your first discussion to installation." neutral>
       <ServiceProcess steps={MODULAR_PROCESS}/><Link className="button secondary" to={processPath}>Explore the construction process</Link>

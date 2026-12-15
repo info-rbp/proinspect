@@ -7,9 +7,9 @@ import {
 } from '../../../../packages/marketing/co-living-hub';
 
 const questions:[string,string][]=[
-  ['Is the ordinary Residential subscription the same as Co-Living?','No. Residential All Inclusive is a separate per-property subscription. Comprehensive Co-Living establishment and ongoing services have a property-specific scope and proposed 25% + GST management fee, subject to an agreed contract.'],
-  ['What does the Co-Living management fee cover?','The proposed service includes agreed leasing and resident administration, room condition records, quarterly routine inspections, internet, fortnightly common-area cleaning and a capped annual electricity, gas and water allowance. Owner-funded expenses and any additional fees are set out in the property agreement.'],
-  ['How is the annual utility allowance calculated?','The proposed annual allowance is 25% of ProInspect management fees actually collected, excluding GST—not 25% of rent. Eligible electricity, gas and water costs above that amount are reimbursable by the owner. Internet and standard common-area cleaning are funded separately within the management service.'],
+  ['Is the ordinary Residential subscription the same as Co-Living?','No. Residential Outsourced supports conventional rental properties. Co-Living adds individual room, resident and shared household management at $275 per property plus $55 per managed room monthly including GST ($250 + $50 excluding GST), subject to suitability and agreed terms.'],
+  ['What does the Co-Living management fee cover?','The proposed service includes agreed leasing and resident administration, property and room condition records, inspections and coordination of household and maintenance services. Actual utilities, internet, cleaning, repairs and third-party costs remain owner-funded.'],
+  ['Who pays utilities, internet and cleaning?','The owner funds operating expenses. ProInspect coordinates agreed suppliers and services; there is no utility allowance within the fixed subscription.'],
   ['Can every house be converted into Co-Living?','No. We assess suitability, existing tenancies, local planning requirements, building and fire safety, room use and expected returns. An existing theatre or study is not automatically an approved bedroom.'],
   ['When can I review and approve the furnishing budget?','A property-specific proposal is prepared after an assessment. The owner reviews the room configuration, scope and establishment costs before authorising purchases or works. Additional expenditure outside the agreed scope requires approval.'],
 ];
@@ -71,8 +71,8 @@ export function CoLivingLanding(){
     <div className="pi-residential-feature-content">
       <p className="eyebrow">The proposed management model</p>
       <h2>One management fee. Defined responsibilities.</h2>
-      <p><strong>25% + GST of gross rental income actually collected</strong>, under an agreed property-specific Co-Living arrangement.</p>
-      <p>The proposed package covers agreed property and resident support, internet, fortnightly common-area cleaning and eligible electricity, gas and water costs up to an annual allowance of 25% of ProInspect management fees collected excluding GST. The owner reimburses eligible utility costs above that allowance.</p>
+      <p><strong>$275 per property plus $55 per managed room per month including GST</strong> ($250 + $50 excluding GST), under an agreed Co-Living arrangement.</p>
+      <p>The proposed package covers agreed property and resident management, inspections, marketing, resident administration and household service coordination. Electricity, gas, water, internet and actual cleaning costs are paid by the owner.</p>
       <p>Furnishings, approved repairs, rates, insurance and other property ownership costs remain the owner's responsibility. Additional onboarding and third-party expenses are approved separately.</p>
       <Link className="button secondary" to="/co-living/inclusions">View Included Services <span aria-hidden="true">→</span></Link>
     </div>
@@ -86,7 +86,7 @@ export function CoLivingLanding(){
       <p>Co-Living returns depend on your property's approved room configuration, expected rental demand, establishment investment, occupancy and ongoing costs.</p>
     </div>
     <div>
-      <p>Instead of relying on a generic earnings example, we assess your property and prepare a tailored proposal showing indicative room rents, the management fee, agreed utility allowance and expected owner expenses.</p>
+      <p>Instead of relying on a generic earnings example, we assess your property and prepare a tailored proposal showing indicative room rents, the fixed monthly subscription and expected owner expenses.</p>
       <p>Review the fee structure and explore adjustable assumptions, then request an assessment to understand what could be suitable for your property.</p>
       <div className="actions">
         <Link className="button secondary" to="/co-living/pricing">Explore Pricing &amp; Owner Returns <span aria-hidden="true">→</span></Link>

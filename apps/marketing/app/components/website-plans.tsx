@@ -1,0 +1,35 @@
+import {useState} from 'react';
+import {Link} from 'react-router';
+import {aud,websitePrice,websiteIncome,WEBSITE_PLAN_IDS,WEBSITE_PLANS,WEBSITE_PLAN_SCOPE,WEBSITE_PLAN_EXCLUSIONS,WEBSITE_INCLUSIONS,type WebsitePlanId} from '../../../../packages/marketing/website-plans';
+export function PlanPrice({id}:{id:WebsitePlanId}){
+ const plan=WEBSITE_PLANS[id];
+ return <><p className="pi-plan-price">{plan.base?aud(Math.round(plan.base*1.1))+'/property':aud(Math.round(plan.room*1.1))+'/room'}{id==='co-living'?' + '+aud(Math.round(plan.room*1.1))+'/room':''} <span> / month incl. GST</span></p><p>{plan.base?aud(plan.base)+'/property':aud(plan.room)+'/room'}{id==='co-living'?' + '+aud(plan.room)+'/room':''} excluding GST.</p></>;
+}
+export function WebsitePlanCards(){return <div className="pi-website-plan-grid">{WEBSITE_PLAN_IDS.map(id=><article key={id} className="pi-plan-card"><p className="eyebrow">{WEBSITE_PLANS[id].audience}</p><h3>{WEBSITE_PLANS[id].name}</h3><PlanPrice id={id}/><p>{WEBSITE_PLANS[id].summary}</p><Link className="button secondary" to={'/subscriptions/'+id}>View {WEBSITE_PLANS[id].name} plan</Link></article>)}</div>;}
+export function WebsiteInclusions({id}:{id?:WebsitePlanId}){
+ const idx=id?WEBSITE_PLAN_IDS.indexOf(id)+1:0;
+ const columns=id?[id]:WEBSITE_PLAN_IDS;
+ return <div className="pi-plan-comparison">
+  <p className="pi-comparison-hint">{id?'Included activities are subject to the agreed scope.':'On small screens, scroll the comparison sideways. The first column identifies each service.'}</p>
+  <div className="pi-website-table-wrap" tabIndex={0} role="region" aria-label={id?WEBSITE_PLANS[id].name+' service inclusions':'Service inclusions comparison'}>
+   <table className={'pi-co-living-table pi-website-table'+(id?' pi-single-plan-table':' pi-all-plans-table')}>
+    <caption>{id?WEBSITE_PLANS[id].name+' service inclusions':'Compare service inclusions across all three plans'}</caption>
+    <thead><tr><th scope="col">Service</th>{columns.map(k=><th key={k} scope="col">{WEBSITE_PLANS[k].name}</th>)}</tr></thead>
+    {WEBSITE_INCLUSIONS.map(g=><tbody key={g.group}><tr className="pi-website-group"><th colSpan={id?2:4} scope="rowgroup">{g.group}</th></tr>{g.rows.map(r=><tr key={r[0]}><th scope="row">{r[0]}</th>{(idx?[r[idx]]:r.slice(1)).map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody>)}
+   </table>
+  </div>
+ </div>;
+}
+const integer=(s:string,min:number,max:number)=>Math.min(max,Math.max(min,Math.floor(Number(s)||0)));
+export function WebsitePriceCalculator({initial='co-living'}:{initial?:WebsitePlanId}){
+ const [id,setId]=useState<WebsitePlanId>(initial),[rooms,setRooms]=useState(initial==='co-living'?4:1);
+ const p=websitePrice(id,id==='residential-outsourced'?0:rooms);
+ return <div className="pi-co-living-calculator"><div className="pi-co-living-inputs"><label>Subscription<select name="subscription" aria-label="Subscription" value={id} onChange={e=>{const next=e.target.value as WebsitePlanId;setId(next);setRooms(next==='co-living'?4:1);}}>{WEBSITE_PLAN_IDS.map(k=><option key={k} value={k}>{WEBSITE_PLANS[k].name}</option>)}</select></label>{id!=='residential-outsourced'&&<label>Managed bedrooms<input type="number" min={1} max={100} value={rooms} onChange={e=>setRooms(integer(e.target.value,1,100))}/></label>}<p>Weekly prices are equivalents; monthly billing is proposed. Amounts include GST unless shown otherwise.</p></div><div className="pi-co-living-results pi-price-results" aria-live="polite"><div className="pi-monthly-total"><span>Monthly subscription including GST</span><strong>{aud(p.monthlyInc)}</strong><small>Excluding GST: {aud(p.monthlyEx)}</small></div><div><span>Weekly equivalent incl. GST</span><strong>{aud(p.weeklyInc)}</strong><small>Excluding GST: {aud(p.weeklyEx)}</small></div><div><span>Annual incl. GST</span><strong>{aud(p.annualInc)}</strong><small>Excluding GST: {aud(p.annualEx)}</small></div></div></div>;
+}
+export function WebsiteIncomeCalculator({plan}:{plan:'co-living'|'roomshare'}){
+ const [rooms,setRooms]=useState(plan==='co-living'?6:1),[rent,setRent]=useState(plan==='co-living'?350:300),[occ,setOcc]=useState(95),[parking,setParking]=useState(0),[costs,setCosts]=useState(0),[utilities,setUtilities]=useState(0),[internet,setInternet]=useState(0),[cleaning,setCleaning]=useState(0),[setup,setSetup]=useState(0);
+ const n=(s:string)=>Math.min(1000000,Math.max(0,Number(s)||0));
+ const p=websiteIncome({plan,rooms,weeklyRoomRentCents:Math.round(rent*100),occupancyPercent:occ,parkingWeeklyCents:Math.round(parking*100),weeklyOperatingCents:Math.round(costs*100),annualUtilitiesCents:Math.round(utilities*100),annualInternetCents:Math.round(internet*100),annualCleaningCents:Math.round(cleaning*100),establishmentCents:Math.round(setup*100)});
+ return <><div className="pi-co-living-calculator"><div className="pi-co-living-inputs"><label>Managed bedrooms<input type="number" min={1} max={100} value={rooms} onChange={e=>setRooms(integer(e.target.value,1,100))}/></label><label>Weekly accommodation fee per room ($)<input type="number" min={0} max={1000000} value={rent} onChange={e=>setRent(n(e.target.value))}/></label><label>Room occupancy assumption (%)<input type="range" min={0} max={100} step={5} value={occ} onChange={e=>setOcc(Number(e.target.value))}/><strong>{occ}%</strong></label>{plan==='co-living'&&<label>Parking income per week ($, assumed fully occupied)<input type="number" min={0} value={parking} onChange={e=>setParking(n(e.target.value))}/></label>}<label>Other weekly operating expenses ($)<input type="number" min={0} value={costs} onChange={e=>setCosts(n(e.target.value))}/></label><label>Annual utilities ($)<input type="number" min={0} value={utilities} onChange={e=>setUtilities(n(e.target.value))}/></label><label>Annual internet ($)<input type="number" min={0} value={internet} onChange={e=>setInternet(n(e.target.value))}/></label><label>Annual cleaning ($)<input type="number" min={0} value={cleaning} onChange={e=>setCleaning(n(e.target.value))}/></label><label>Initial establishment expenditure ($)<input type="number" min={0} value={setup} onChange={e=>setSetup(n(e.target.value))}/></label></div><div className="pi-co-living-results" aria-live="polite"><div><span>Annual accommodation income</span><strong>{aud(p.grossAnnual)}</strong></div><div><span>Annual subscription incl. GST</span><strong>{aud(p.fee.annualInc)}</strong></div><div><span>Annual entered operating expenses</span><strong>{aud(p.operating)}</strong></div><div><span>Income after selected expenses</span><strong>{aud(p.afterOperating)}</strong></div><div><span>First year after establishment</span><strong>{aud(p.firstYear)}</strong></div></div></div><p className="pi-co-living-note">Illustrative only. Assumes 12 billed months, including vacancies, and entered costs are complete for the scenario. Does not automatically include rates, insurance, finance, tax or other expenses. No guarantee of income.</p></>;
+}
+export function WebsitePlanDisclosure(){return <><p>{WEBSITE_PLAN_SCOPE}</p><p>{WEBSITE_PLAN_EXCLUSIONS}</p><Link to="/subscription-terms">Review subscription terms</Link></>;}

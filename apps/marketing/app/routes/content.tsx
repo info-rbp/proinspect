@@ -95,7 +95,7 @@ export default function Content() {
               services={d.services}
               emptyTitle={d.slug === 'documents' ? 'Documentation requests need a reviewed scope.' : 'Plan ongoing support around a defined workload.'}
               emptyText={d.slug === 'documents'
-                ? 'Residential, commercial and strata documentation needs vary. Describe the document, property and intended use so ProInspect can confirm suitability and the required review.'
+                ? 'Residential tenancy and Co-Living documentation needs vary. Describe the document, property and intended use so ProInspect can confirm suitability and the required review.'
                 : 'Inspection planning and ongoing property operations are scoped to the properties, workload and agreed responsibilities. They are not unlimited service subscriptions.'}
             />
           </div>
@@ -109,12 +109,11 @@ export default function Content() {
           <div className="mkt-editorial-grid">{(d.slug === 'documents' ? [
             ['Tenancy and condition records', 'Incoming and outgoing records, inventory information, handover checklists and photographic documentation for authorised recipients.'],
             ['Administrative records', 'Approved property correspondence, meeting action notes, work summaries, contractor and inspection registers.'],
-            ['Commercial and building documentation', 'Make-good observation summaries, completion evidence, issue registers, defect lists and common-property records.'],
+            ['Residential maintenance records', 'Completion evidence, issue registers and approved maintenance records for rentals and shared homes.'],
           ] : [
             ['Residential support', 'Inspection planning, maintenance requests and tenancy administration through an agreed residential subscription or tailored arrangement.'],
-            ['Commercial operations', 'Occupant enquiries, lease diary support, contractor coordination, inspections and owner reporting.'],
-            ['Buildings and shared accommodation', 'Cleaning, waste, grounds, minor works, room turnover and resident arrivals under a scheduled programme.'],
-            ['Construction and handover', 'Progress observations, milestones, defect follow-up and project coordination.'],
+            ['Co-Living support', 'Agreed cleaning, waste, grounds, minor works, room turnover and resident arrivals within a shared residential property.'],
+            ['Leasing and tenancy support', 'Advertised inspections, approved application pathways, access and tenancy records.'],
           ]).map(([title, copy]) => <article key={title} className="mkt-editorial-panel"><h3>{title}</h3><p>{copy}</p></article>)}</div>
           <p className="mkt-section-footnote">Discuss an individual <Link to="/contact">custom scope</Link> or explore <Link to="/residential-property-support">residential plans</Link> and <Link to="/co-living">Co-Living operations</Link>.</p>
         </div>

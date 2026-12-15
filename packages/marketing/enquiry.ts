@@ -12,6 +12,11 @@ export const enquirySchema = z.object({
   serviceId: z.string().regex(/^[a-z0-9-]+$/).max(100).optional(),
   message: z.string().trim().min(15).max(4000),
   consent: z.literal(true),
+  launchRegistration: z.object({
+    role: z.enum(['Landlord', 'Property Investor', 'Property Management Firm']),
+    properties: z.enum(['1', '2 - 4', '5 - 10', '10+']),
+    launchConsent: z.literal(true),
+  }).optional(),
 });
 export type EnquiryInput = z.infer<typeof enquirySchema>;
 export const ENQUIRY_STATES = ['new','reviewing','awaiting_customer','qualified','closed','spam'] as const;

@@ -2481,3 +2481,37 @@ export const V2_SECONDARY = Object.fromEntries(V2_PRIMARY.map(p=>[p.href,v2Child
 /** Alias paths preserve sitemap navigation without duplicating canonical pages. */
 export const V2_ALIASES = V2_PAGES.filter(p=>p.mode!=='review'&&p.path!==p.href&&p.path!=='/');
 export const v2EditorialPath = (path:string) => v2ReviewPath(path)||V2_ALIASES.some(p=>p.path===path);
+
+/** Residential market launch projection. Keep the original register for archival and historical links. */
+const DEFERRED_REFS = ['3','6','7','10','4.3','4.4.2','4.5.2','4.6.2','9.1.2','9.1.4','9.1.5','9.4.2','11.2.2','11.2.5','11.2.6','11.2.9','11.3.2','11.3.5','11.3.6'] as const;
+export const isLaunchPage = (p: V2Page): boolean => !DEFERRED_REFS.some(ref => p.ref===ref || p.ref.startsWith(ref+'.'));
+function coLivingPath(path:string):string {
+ return path.replace(/^\/co-spaces\/co-living\//,'/co-living/').replace(/co-spaces?/g,'co-living').replace('what-are-co-living','what-is-co-living');
+}
+const launchTitles:Record<string,string>={'4':'Co-Living','4.1':'What Is Co-Living?','4.6.1':'Co-Living Service Inclusions','4.7':'Co-Living Set-Up','4.8':'The ProInspect Co-Living Offer','4.8.1':'How the Co-Living Offer Works','4.9':'Book a Co-Living Discovery Call','5.4':'Residential Refurbishments','9.4.3':'Co-Living Applications','11.2.3':'Co-Living Help Centre','11.3.3':'Co-Living Resources'};
+function launchPage(p:V2Page):V2Page {
+ const title=launchTitles[p.ref]??p.title;
+ const href=['2.11.1','2.11.2'].includes(p.ref)?'/residential/subscriptions':p.ref==='4'?'/co-living':p.ref==='5.4'?'/maintenance/residential-refurbishments':coLivingPath(p.href);
+ const path=p.mode==='review'?href:p.ref==='4'?'/co-living':p.path;
+ return {...p,title,path,href};
+}
+export const V2_LAUNCH_PAGES=V2_PAGES.filter(isLaunchPage).map(launchPage);
+export const V2_LAUNCH_PRIMARY=V2_LAUNCH_PAGES.filter(p=>p.parent===null&&p.ref!=='1'&&p.ref!=='12');
+export const v2LaunchByRef=(ref:string)=>V2_LAUNCH_PAGES.find(p=>p.ref===ref);
+export const v2LaunchByPath=(path:string)=>V2_LAUNCH_PAGES.find(p=>p.path===path&&p.mode==='review');
+export const v2LaunchReviewPath=(path:string)=>Boolean(v2LaunchByPath(path));
+/** The previous section URLs redirect to the corresponding Co-Living page, not to archived offerings. */
+export const V2_LAUNCH_ALIASES=V2_PAGES.filter(isLaunchPage).flatMap(original=>{
+ const p=launchPage(original);
+ const target=p.mode==='review'?p.path:p.href;
+ return original.path!==target&&original.path!=='/'?[{...p,path:original.path,href:target,mode:'alias' as const}]:[];
+});
+export const v2LaunchChildren=(ref:string)=>V2_LAUNCH_PAGES.filter(p=>ref==='4'?(p.parent==='4'&&p.ref!=='4.2'||p.parent==='4.2'):p.parent===ref);
+export const V2_LAUNCH_SECONDARY=Object.fromEntries(V2_LAUNCH_PRIMARY.map(p=>[p.href,v2LaunchChildren(p.ref).map(c=>({label:c.title,href:c.href}))]));
+const archivedPaths=new Set(V2_PAGES.filter(p=>!isLaunchPage(p)).flatMap(p=>[p.path,coLivingPath(p.path)]));
+export function isLaunchArchivedPath(pathname:string):boolean {
+ let path:string;
+ try{path=decodeURIComponent(pathname).replace(/\.data$/,'').replace(/\/+$/,'')||'/';}catch{return true;}
+ const prefixes=['/commercial','/construction','/modular','/subscriptions','/co-spaces/co-working','/co-living/co-working','/who-we-help/student-accommodation-operators','/who-we-help/building-operators'];
+ return archivedPaths.has(path)||prefixes.some(prefix=>path===prefix||path.startsWith(prefix+'/'))||path==='/sectors/commercial';
+}

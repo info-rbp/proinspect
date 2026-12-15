@@ -4,6 +4,7 @@ import {currentLegalDocument} from '../../../platform/worker/features/legal-acce
 import {managedPrivacyDocument} from '../../../platform/worker/features/managed-rental-intake.server';
 import { ENGAGEMENTS } from '../../../../packages/marketing/content';
 import { CoverageLookup } from '../components/coverage-lookup';
+import { residentialLaunchLegalDraft } from '../../../../packages/marketing/residential-launch-legal';
 import { PUBLIC_LEGAL_DRAFTS, PUBLIC_LEGAL_APPROVAL, type PublicLegalKey } from '../../../../packages/marketing/legal-drafts';
 import {
   Link,
@@ -50,7 +51,7 @@ const pages: Record<string, { title: string; intro: string; sections: Array<[str
       ['Reports that support decisions', 'See what happened, what remains outstanding and who needs to decide through useful reports and action records.'],
       ['Clear responsibilities', 'Agree who instructs, who approves costs and who follows up, so the next step has an owner.'],
       ['A practical partner for different teams', 'Self-managing landlords, residential agencies and shared-accommodation operators can obtain the type of service appropriate to their role.'],
-      ['Defined fees rather than assumptions', 'Review our weekly Residential subscription, sign in for individual service prices or request a tailored quote. Scope and extras are agreed before you commit.'],
+      ['Defined fees rather than assumptions', 'Review our fixed monthly Residential, Co-Living and RoomShare subscriptions, contact us for individual service prices or a tailored quote. Scope and extras are agreed before you commit.'],
     ],
   },
   'areas-we-service': {
@@ -122,10 +123,11 @@ export async function loader({ params,context }: LoaderFunctionArgs) {
   if (Object.prototype.hasOwnProperty.call(PUBLIC_LEGAL_DRAFTS,key)) {
     const legalKey = key as PublicLegalKey;
     const env=context.get(runtimeContext).env as Env;
-    const approved=(key==='privacy'?await managedPrivacyDocument(env):null)??await currentLegalDocument(env,key);
+    // Standalone marketing has no operational DB. Until a reviewed publication API exists, show the labelled draft, never assume legal approval.
+    const approved=env.DB?((key==='privacy'?await managedPrivacyDocument(env):null)??await currentLegalDocument(env,key)):null;
     if(approved)return {title:approved.title,intro:approved.body.intro,sections:approved.body.sections as Array<[string,string]>,path:'/'+key,legalApproved:true,version:approved.version_label,effectiveAt:approved.effective_at};
     return {
-      ...PUBLIC_LEGAL_DRAFTS[legalKey],
+      ...(env.DB?PUBLIC_LEGAL_DRAFTS[legalKey]:residentialLaunchLegalDraft(legalKey)),
       path: '/' + key,
       legalApproved: PUBLIC_LEGAL_APPROVAL[legalKey].approved,version:null,effectiveAt:null,
     };
@@ -149,7 +151,7 @@ export default function Information() {
   const serviceArea = p.path === '/areas-we-service';
   const about = p.path === '/about';
   const label = legal && p.legalApproved ? 'Legal documents' : legal ? 'Legal documents — review drafts' : how ? 'How we work' : client ? 'The client experience' : why ? 'Why ProInspect' : serviceArea ? 'Where we work' : about ? 'About ProInspect' : 'Property services';
-  const visual = legal ? 'none' as const : client ? 'report' as const : how ? 'process' as const : serviceArea ? 'residential' as const : about ? 'commercial' as const : 'services' as const;
+  const visual = legal ? 'none' as const : client ? 'report' as const : how ? 'process' as const : serviceArea ? 'residential' as const : about ? 'residential' as const : 'services' as const;
   return (
     <>
       <MarketingPageHero

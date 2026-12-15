@@ -6,8 +6,8 @@ import { PlanComparison } from '../components/plan-comparison';
 
 import { RESIDENTIAL_SUPPORT_COMMERCIAL_APPROVED } from '../../../../packages/marketing/pricing-publication';
 export const meta=()=>seo(
-  'Residential Property Support — All Inclusive Subscription',
-  'Residential All Inclusive Subscription: AUD $50 + GST per week per property, with a 24-month initial term and 60 days’ written cancellation notice.',
+  'Residential Property Support — Outsourced Subscription',
+  'Residential Outsourced Subscription: AUD $250 + GST per month per property. Scope and terms are agreed before engagement.',
   '/residential-property-support',
   {breadcrumbs:[{name:'Who we help',path:'/who-we-help'},{name:'Residential property support',path:'/residential-property-support'}],
    noindex:!RESIDENTIAL_SUPPORT_COMMERCIAL_APPROVED},
@@ -22,12 +22,12 @@ export default function ResidentialSupport(){
     <section className="section mkt-section"><div className="site-container mkt-service-intro-grid">
       <div><p className="eyebrow">Flexible ways to work with us</p><h2>One property. Clear choices.</h2>
         <p>Create an account using your verified email, set up a property you are authorised to manage and view the services available to you. You can also request an individual inspection without committing to ongoing support.</p>
-        <p>Choose an individual service or the Residential All Inclusive Subscription at AUD $50 + GST ($55 including GST) per week per property. The initial term is 24 months, with 60 days’ written cancellation notice. There is no per-room subscription. A tailored scope can address agency workloads or a specific property requirement.</p>
+        <p>Choose an individual service or the Residential Outsourced Subscription at AUD $275 including GST ($250 excluding GST) per property per month. Residential Outsourced is property-based; the Co-Living and RoomShare plans have separate room-based pricing. Exact terms and allowances must be agreed before engagement. A tailored scope can address agency workloads or a specific property requirement.</p>
         <a href="/contact" className="button secondary">Contact Us <span aria-hidden="true">→</span></a>
       </div>
-      <aside className="mkt-at-glance"><p className="eyebrow">Residential All Inclusive Subscription</p>
-        <h3>AUD $50 + GST per week</h3>
-        <p>Per property ($55 including GST), with a 24-month initial term and 60 days’ written cancellation notice. Review the All Inclusive service schedule before joining.</p>
+      <aside className="mkt-at-glance"><p className="eyebrow">Residential Outsourced Subscription</p>
+        <h3>AUD $275 per month incl. GST</h3>
+        <p>Per property ($250 excluding GST). Review the agreed service schedule and terms before joining.</p>
         <Link to="/contact">Ask about availability <span aria-hidden="true">→</span></Link>
       </aside>
     </div></section>
@@ -47,9 +47,9 @@ export default function ResidentialSupport(){
       <div><p className="eyebrow">Common questions</p><h2>Know what happens before you register.</h2></div>
       <div className="mkt-faq-list">
         <details><summary>Does creating a ProInspect account start a paid subscription?<span aria-hidden="true">+</span></summary><p>Creating a free account does not enrol you in a paid plan or authorise a recurring charge. A subscription requires a separate affirmative agreement.</p></details>
-        <details><summary>What are the subscription price and term?<span aria-hidden="true">+</span></summary><p>Residential All Inclusive is AUD $50 + GST ($55 including GST) per week per property. The initial term is 24 months, with 60 days’ written cancellation notice. Rooms do not create additional subscriptions. Inclusions, extras and any early-exit obligations must be disclosed and agreed before you subscribe. There is no paid checkout on this page.</p></details>
+        <details><summary>What are the subscription price and term?<span aria-hidden="true">+</span></summary><p>Residential Outsourced is AUD $275 including GST ($250 excluding GST) per property per month. Residential Outsourced is property-based. Minimum commitment, notice and early-exit terms require agreement. Inclusions, extras and any early-exit obligations must be disclosed and agreed before you subscribe. There is no paid checkout on this page.</p></details>
         <details><summary>Can I request one inspection without joining a plan?<span aria-hidden="true">+</span></summary><p>Yes. Browse the individual services and follow the available one-off booking or enquiry path. Some work needs a reviewed quotation or confirmed appointment.</p></details>
-        <details><summary>Will the plan include every service?<span aria-hidden="true">+</span></summary><p>All Inclusive follows your accepted service schedule and allowances. Third-party work and extras need separate approval.</p></details>
+        <details><summary>Will the plan include every service?<span aria-hidden="true">+</span></summary><p>Outsourced follows your accepted service schedule and allowances. Third-party work and extras need separate approval.</p></details>
       </div>
     </div></section>
     <MarketingCta title="Have a residential property to look after?" description="Compare inspections or contact ProInspect for a tailored proposal and individual service pricing. A subscription requires a separate agreement with clear terms." appOrigin={appOrigin}/>

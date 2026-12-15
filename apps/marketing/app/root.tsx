@@ -1,4 +1,5 @@
-import { v2EditorialPath } from '../../../packages/marketing/public-sitemap-v2';
+import { isWebsiteArchivedPath } from '../../../packages/marketing/website-navigation';
+import { v2EditorialPath, v2LaunchReviewPath } from '../../../packages/marketing/public-sitemap-v2';
 import { residentialPublicResponse } from '../../../packages/domain/residential-policy';
 import {
   Links,
@@ -22,18 +23,23 @@ import '../../../packages/ui/marketing-editorial-20261121.css';
 import '../../../packages/ui/marketing-rebuild-nav.css';
 import '../../../packages/ui/marketing-rebuild-home.css';
 import '../../../packages/ui/marketing-service-pages.css';
+import '../../../packages/ui/marketing-website-plans.css';
 import '../../../packages/ui/leasing.css';
 import '../../../packages/ui/rental-application.css';
 import '../../../packages/ui/rental-print.css';
 import '../../../packages/ui/open-home.css';
 import { V2LandingLinks } from './components/v2-landing-links';
 import { MarketingHeader, MarketingFooter } from './components/site-chrome';
+import { platformOrigin } from './lib/public-listing-gateway.server';
 export function loader({ request, context }: LoaderFunctionArgs) {
   const env = context.get(runtimeContext).env as Record<string, string>;
   const path = new URL(request.url).pathname.replace(/\.data$/, '').replace(/\/$/, '');
-  const editorialPreview = env.APP_ENV !== 'production' && ['GET','HEAD'].includes(request.method) && v2EditorialPath(path);
+  if (['GET','HEAD'].includes(request.method) && isWebsiteArchivedPath(path)) throw new Response('Not found',{status:404});
+  const editorialPreview = env.APP_ENV !== 'production' && ['GET','HEAD'].includes(request.method) && (v2EditorialPath(path)||v2LaunchReviewPath(path));
   const retired = editorialPreview ? null : residentialPublicResponse(request); if (retired) throw retired;
-  return { appOrigin: env.PLATFORM_ORIGIN || 'https://app.proinspect.systems', preview: env.APP_ENV !== 'production' };
+  const target=platformOrigin(env.PLATFORM_ORIGIN,request.url);
+  if(!target)throw new Response('Sandbox platform configuration required',{status:503});
+  return { appOrigin: target.origin, preview: env.APP_ENV !== 'production' };
 }
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -77,10 +83,8 @@ export function ErrorBoundary() {
           ? 'Page not found'
           : 'This page is unavailable'}
       </h1>
-      <p>Return to the service catalogue to find the right property service.</p>
-      <Link className="button" to="/services">
-        Explore services
-      </Link>
+      <p>Find the service or information you were looking for from our current property and accommodation offerings.</p>
+      <div className="actions"><Link className="button" to="/">Return to homepage</Link><Link className="button secondary" to="/contact">Contact ProInspect</Link></div>
     </main>
   );
 }

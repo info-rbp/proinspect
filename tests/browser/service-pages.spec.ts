@@ -161,11 +161,16 @@ test('public service pages preserve terms, enquiry-only offers and private tenan
     page.getByRole('link', { name: 'Explore Tailored Property Solutions' }),
   ).toHaveAttribute('href', '/residential/services/other-property-support');
   await expect(page.locator('#subscription-support')).toContainText(
-    'AUD $50 + GST per week per property',
+    '$275.00/property',
   );
   await expect(page.locator('#subscription-support')).toContainText(
-    '24-month term and 60 days’ written cancellation notice',
+    'must be agreed before engagement',
   );
+  await expect(page.locator('#subscription-support')).toContainText('Existing agreements retain their own terms.');
+  await expect(page.locator('#subscription-support')).not.toContainText('AUD $50 + GST per week per property');
+  await page.goto('/subscription-terms');
+  await expect(page.locator('main')).toContainText('24-month initial term');
+  await expect(page.locator('main')).toContainText('Existing signed agreements are not amended');
   await page.goto('/commercial');
   await expect(page.locator('main')).toContainText('not currently available booking products');
   await expect(page.locator('main a[href*="book"], main a[href*="checkout"]')).toHaveCount(0);
@@ -263,9 +268,10 @@ test('primary design keeps public page boundaries, genuine listings and proposed
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content',/noindex/);
   }
   await page.goto('/subscriptions');
-  await expect(page.locator('.pi-rebuild-subscription-card')).toHaveCount(5);
-  await expect(page.locator('main')).toContainText('AUD $50 + GST per week per property');
-  await expect(page.locator('main')).toContainText('24-month term');
+  await expect(page.locator('.pi-website-plan-grid .pi-plan-card')).toHaveCount(3);
+  await expect(page.locator('main')).toContainText('$275.00/property');
+  await expect(page.locator('main')).toContainText('$110.00/room');
+  await expect(page.locator('main')).toContainText('must be agreed before engagement');
   await expect(page.locator('main a[href^="/book"], main a[href*="/checkout"], main form')).toHaveCount(0);
   await page.goto('/leasing');
   await expect(page.getByRole('form',{name:'Search properties for lease'})).toBeVisible();

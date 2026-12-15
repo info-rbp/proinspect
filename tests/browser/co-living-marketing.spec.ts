@@ -32,16 +32,20 @@ test('Co-Living landing uses six linked image banners, correct destination pages
  expect(javascriptErrors).toEqual([]);
 });
 
-test('Co-Living pricing calculator applies management fee and 25% of collected management fees to utility allowance',async({page})=>{
+test('Co-Living pricing calculator keeps the fixed monthly subscription independent of occupancy and deducts entered utilities',async({page})=>{
  await page.goto('/co-living/pricing');
  await expect(page.getByRole('heading',{name:'Illustrative Co-Living owner income calculator.'})).toBeVisible();
  await page.getByLabel('Room occupancy assumption (%)').focus();
  await page.getByLabel('Room occupancy assumption (%)').press('End');
- await expect(page.getByText('$109,200',{exact:false}).first()).toBeVisible();
- await expect(page.getByText('$6,825',{exact:false}).first()).toBeVisible();
+ const results=page.locator('.pi-co-living-results');
+ await expect(results.getByText('$109,200.00',{exact:true})).toBeVisible();
+ await expect(results.getByText('$7,260.00',{exact:true})).toBeVisible();
  await page.getByLabel('Room occupancy assumption (%)').press('ArrowLeft');
- await expect(page.getByText('$6,491.88',{exact:false}).first()).toBeVisible();
- await expect(page.getByText('$342.20',{exact:false}).first()).toBeVisible();
+ await expect(results.getByText('$103,740.00',{exact:true})).toBeVisible();
+ await expect(results.getByText('$7,260.00',{exact:true})).toBeVisible();
+ await page.getByLabel('Annual utilities ($)',{exact:true}).fill('1200');
+ await expect(results.getByText('$1,200.00',{exact:true})).toBeVisible();
+ await expect(results.getByText('$95,280.00',{exact:true}).first()).toBeVisible();
 });
 
 test('Co-Living pages fit mobile screen and make contextual owner contact entry available',async({page})=>{

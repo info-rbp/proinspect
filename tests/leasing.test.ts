@@ -13,8 +13,9 @@ test('leasing is marketing-only, with separated residential/commercial public ro
  assert.ok(chrome.includes('PUBLIC_NAVIGATION'));
  assert.ok(PUBLIC_NAVIGATION.some(item => item.href === '/leasing'));
  const home=text('apps/marketing/app/routes/home.tsx');
- assert.ok(home.includes('to="/leasing"'));
- assert.ok(home.includes('Properties Available'));
+ assert.match(home,/id:'home-leasing'[^\n]+href:'\/leasing'/);
+ assert.match(home,/to=\{item\.href\}/);
+ assert.match(home,/See What's Available/);
 
  const site=text('apps/platform/app/lib/public-routes.ts');
  assert.ok(site.includes('properties-for-lease'));

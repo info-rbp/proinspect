@@ -5,12 +5,13 @@ import {IllustrativeReport} from '../components/marketing-ui';
 import {seo} from '../lib/seo';
 
 export const meta=()=>seo('About ProInspect — Residential Property Services in WA',
- 'Learn how ProInspect supports private landlords, property management agencies and Co-Living owners with inspections, maintenance and connected property records.','/about',
+ 'Learn how ProInspect supports private landlords, property management agencies, Co-Living owners and RoomShare homeowners with inspections, maintenance and connected property records.','/about',
  {breadcrumbs:[{name:'About Us',path:'/about'}]});
 const audiences=[
  {name:'Private landlords',description:'Support for landlords who manage their own rentals: condition reports, routine inspections, maintenance attendance and practical help across the tenancy.',href:'/who-we-help/private-landlords',action:'Support for private landlords'},
  {name:'Residential property management agencies',description:'Extra property-inspection and on-site capacity for authorised agency teams, with reports and follow-up linked to the relevant instruction.',href:'/who-we-help/property-management-agencies',action:'Support for agencies'},
  {name:'Co-Living owners and operators',description:'Room and shared-space inspections, resident turnovers and agreed property care for accommodation managed room by room.',href:'/co-living',action:'Co-Living solutions'},
+ {name:'RoomShare homeowners',description:'Find suitable residents and manage accommodation administration while retaining everyday control of your home.',href:'/roomshare',action:'Explore RoomShare'},
  {name:'Tenants and prospective renters',description:'Find advertised rentals, register for an open home and use authorised tenant channels to follow inspections and requests.',href:'/tenants',action:'Tenant information'},
 ];
 export default function About(){return <>
@@ -28,7 +29,7 @@ export default function About(){return <>
  </div></section>
  <section id="who-we-help" className="mkt-section pi-editorial-section pi-neutral"><div className="site-container">
   <div className="pi-section-heading"><p className="eyebrow">Who We Help</p><h2>Support for the people behind the property.</h2>
-  <p>We work with private landlords, professional residential agencies and shared-accommodation operators. We also provide the right information pathways for tenants and prospective renters.</p></div>
+  <p>We work with private landlords, professional residential agencies, shared-accommodation operators and homeowners offering spare rooms. We also provide the right information pathways for tenants and prospective renters.</p></div>
   <div className="mkt-editorial-grid">{audiences.map(person=><article className="mkt-editorial-panel" key={person.name}>
    <h3>{person.name}</h3><p>{person.description}</p>
    <Link to={person.href} className="pi-inline-link">{person.action} <span aria-hidden="true">↗</span></Link></article>)}</div>

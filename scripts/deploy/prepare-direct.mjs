@@ -1,4 +1,4 @@
-/** Cloudflare Workers Builds deploys `main` directly. This modifies only the CI checkout. */
+/** Cloudflare Workers Builds uploads approved main or landing-page versions directly. This modifies only the CI checkout. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -50,8 +50,8 @@ export function directConfiguration(config, input = {}) {
 
 export function prepareDirectBuild(env = process.env) {
   if (env.WORKERS_CI !== '1') return false;
-  if (env.WORKERS_CI_BRANCH && env.WORKERS_CI_BRANCH !== 'main')
-    throw new Error('This Worker deploys from main only.');
+  if (env.WORKERS_CI_BRANCH && !['main', 'landing-page'].includes(env.WORKERS_CI_BRANCH))
+    throw new Error('This Worker uploads from main or landing-page only.');
   const config = directConfiguration(JSON.parse(readFileSync(path, 'utf8')), {
     appOrigin: env.PROINSPECT_APP_ORIGIN,
     sha: env.WORKERS_CI_COMMIT_SHA,

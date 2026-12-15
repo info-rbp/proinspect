@@ -26,6 +26,7 @@ export async function receiveEnquiry(env:Env,request:Request) {
  const expected=env.MARKETING_ORIGIN??'http://localhost:5174';
  assert(payload.origin===expected,403,'ENQUIRY_ORIGIN_INVALID','Use the ProInspect contact form.');
  const d=payload.input,fingerprint=await digest(JSON.stringify(d));
+ if(d.launchRegistration) assert(env.APP_ENV==='local'||(env.EMAIL_PROVIDER==='resend'&&env.RESEND_API_KEY&&env.EMAIL_FROM&&env.EVENTS),503,'LAUNCH_MAIL_NOT_CONFIGURED','Registration is temporarily unavailable. Please contact info@proinspect.systems.');
  const existing=await statement(env.DB,'SELECT id,reference,fingerprint FROM marketing_enquiries WHERE request_key=?',d.requestKey).first<{id:string;reference:string;fingerprint:string}>();
  if(existing){assert(existing.fingerprint===fingerprint,409,'ENQUIRY_RETRY_CHANGED','The retry differs from the original enquiry. Start a new enquiry.');return {reference:existing.reference,replayed:true};}
  await limit(env,`source:${payload.clientKey}`,10);
@@ -45,7 +46,16 @@ export async function receiveEnquiry(env:Env,request:Request) {
   statement(env.DB,`INSERT INTO notifications(id,user_id,title,message,href,created_at) SELECT 'ntf_'||?||'_'||u.id,u.id,'New marketing enquiry',?, ?,? FROM users u JOIN staff_profiles sp ON sp.user_id=u.id WHERE u.active=1 AND sp.active=1 AND sp.role IN('administrator','operations_manager')`,id,ref,`/w/staff/operations/enquiries/${id}`,time),
   statement(env.DB,"INSERT INTO audit_events(id,action,entity_type,entity_id,metadata_json,created_at) VALUES(?,'enquiry.received','enquiry',?,'{}',?)",uid('aud'),id,time),
  ];
- if(env.OPERATIONS_EMAIL)batch.push(await mailEvent(env,'enquiry.received',{to:env.OPERATIONS_EMAIL,subject:`New ProInspect enquiry ${ref}`,heading:'A new enquiry needs review',body:'Open the Staff enquiry queue to review the request and decide the next action.',href:`${env.APP_ORIGIN}/w/staff/operations/enquiries/${id}`}));
+ if(d.launchRegistration) {
+  const launch=d.launchRegistration,mail=uid('evt'),mailEventId=uid('eqe');
+  batch.push(await mailEvent(env,'enquiry.launch_registration',{
+    to:'info@proinspect.systems',subject:`New ProInspect early-bird registration — ${ref}`,heading:'January 2027 early-bird registration',
+    body:'A prospective customer has registered for ProInspect launch communications and eligible early-bird offers.',
+    facts:{'Reference':ref,'Full name':d.name,'Who you are':launch.role,'Email address':d.email,'Phone number':d.phone||'Not supplied','Number of properties':launch.properties,'Additional information':d.message,'Launch communications consent':'Provided'},
+    href:`${env.APP_ORIGIN}/w/staff/operations/enquiries/${id}`,
+  },mail));
+  batch.push(statement(env.DB,"INSERT INTO enquiry_events(id,enquiry_id,kind,envelope,outbox_id,created_at) VALUES(?,?,'received',?,?,?)",mailEventId,id,await seal(env.DATA_ENCRYPTION_KEY,`enquiry-event:${mailEventId}`,{message:'Early-bird registration and consent recorded; email notification queued.'}),mail,time));
+ } else if(env.OPERATIONS_EMAIL)batch.push(await mailEvent(env,'enquiry.received',{to:env.OPERATIONS_EMAIL,subject:`New ProInspect enquiry ${ref}`,heading:'A new enquiry needs review',body:'Open the Staff enquiry queue to review the request and decide the next action.',href:`${env.APP_ORIGIN}/w/staff/operations/enquiries/${id}`}));
  try {await env.DB.batch(batch);} catch(error) {
   // Concurrent retries resolve to the one committed enquiry; no duplicate mail is queued.
   const found=await statement(env.DB,'SELECT reference,fingerprint FROM marketing_enquiries WHERE request_key=?',d.requestKey).first<{reference:string;fingerprint:string}>();

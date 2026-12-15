@@ -6,7 +6,7 @@ import { MODULAR_PUBLIC_PAGES, MODULAR_ENQUIRY_ALIAS } from '../../../packages/m
 // the source of truth; do not maintain a second copy of the service catalogue.
 export default [
   layout('routes/public-layout.tsx', [
-    index('../../marketing/app/routes/home.tsx'),
+    index('routes/prelaunch.tsx'),
     route('services', '../../marketing/app/routes/services.tsx'),
     route('residential/services', '../../marketing/app/routes/residential-services.tsx'),
     route('residential/services/:category', '../../marketing/app/routes/residential-service-category.tsx'),
@@ -20,7 +20,11 @@ export default [
     route('modular', '../../marketing/app/routes/rebuild-landing.tsx', { id: 'marketing-landing-modular' }),
     ...MODULAR_PUBLIC_PAGES.map(p=>route(p.path.slice(1),'../../marketing/app/routes/v2-page.tsx',{id:'modular-v2-'+p.ref})),
     route(MODULAR_ENQUIRY_ALIAS.slice(1),'../../marketing/app/routes/v2-alias.tsx',{id:'modular-enquiry-alias'}),
-    route('subscriptions', '../../marketing/app/routes/rebuild-landing.tsx', { id: 'marketing-landing-subscriptions' }),
+    // Shared informational pages for local/staging review only; production prelaunch redirects these paths.
+    route('subscriptions', '../../marketing/app/routes/website-subscriptions.tsx', { id: 'marketing-landing-subscriptions' }),
+    route('subscriptions/:topic','../../marketing/app/routes/website-subscriptions.tsx',{id:'platform-website-subscription-detail'}),
+    route('roomshare','../../marketing/app/routes/roomshare.tsx',{id:'platform-website-roomshare'}),
+    route('roomshare/:topic','../../marketing/app/routes/roomshare.tsx',{id:'platform-website-roomshare-guide'}),
     route('information', '../../marketing/app/routes/rebuild-landing.tsx', { id: 'marketing-landing-information' }),
     route('strata', '../../marketing/app/routes/service-overview.tsx', { id: 'sector-overview-strata' }),
     route('co-living', '../../marketing/app/routes/service-overview.tsx', { id: 'sector-overview-co-living' }),

@@ -6,6 +6,10 @@ The repository now contains the original booking-to-report workflow plus connect
 
 **Cloudflare Workers Builds deploys `apps/platform` directly from `main` to the existing `proinspect-platform` Worker.** GitHub Actions remains verification-only. The first live deployment provisions new resources but does not migrate historical data or attach DNS.
 
+## Current deployment baselines (15 December 2026)
+
+The independent marketing preview and production platform are separate Workers. Reconciliation preserves the deployed marketing source `b9aecc88e5b2995af0f9e5fa14840017fc93bc9c` and the deployed platform prelaunch source `ca6c31b0e1c661698e5fe1b29cbd2c0ea4f2eafe`. See [current deployment boundaries](docs/CURRENT_CLOUDFLARE_BASELINE.md) before releasing. The older unified deployment instructions below are historical; do not switch build branches or production routes as part of source reconciliation.
+
 ## Applications
 
 - apps/marketing: canonical public service content and route modules, reused by the deployed platform SSR router (not a separate deployed website).

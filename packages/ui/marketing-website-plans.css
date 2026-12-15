@@ -1,0 +1,75 @@
+/* Public presentation for the independent marketing website and local unified preview. Scope to website components. */
+.pi-website-banner .pi-residential-feature{align-items:center}
+.pi-website-banner .pi-residential-feature-image img{width:100%;height:100%;min-height:220px;object-fit:cover}
+.pi-website-plan-grid,.pi-website-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-block:1.5rem}
+.pi-website-guide-grid .pi-property-card{min-width:0}
+.pi-website-guide-grid .pi-home-card-media{aspect-ratio:16/10;overflow:hidden}
+.pi-website-guide-grid .pi-home-card-media img{width:100%;height:100%;object-fit:cover}
+.pi-website-table-wrap{overflow:auto;max-width:100%;margin-block:2rem;outline-offset:3px}
+.pi-website-table{width:100%;min-width:580px}
+.pi-website-table th,.pi-website-table td{white-space:normal;overflow-wrap:anywhere}
+.pi-website-group th{background:#e8efec;font-weight:700}
+.pi-website-disclosure,.pi-website-guide{margin-block:1.5rem;padding:1.25rem;border:1px solid #d7dfdb;border-radius:.5rem}
+.pi-website-guide h3,.pi-website-disclosure h2{margin-top:0}
+.site .mkt-site-header.pi-website-header .mkt-site-links .pi-nav-top>a{white-space:nowrap}
+@media(min-width:1024px){.site .mkt-site-header.pi-website-header .mkt-site-links{gap:clamp(.95rem,1.35vw,1.4rem)}.site .mkt-site-header.pi-website-header .mkt-site-links .pi-nav-top>a{font-size:clamp(.74rem,.95vw,.88rem)}}
+@media(max-width:860px){.pi-website-plan-grid,.pi-website-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pi-website-plan-grid,.pi-website-guide-grid{grid-template-columns:1fr}.pi-website-banner .pi-residential-feature-image img{min-height:0;aspect-ratio:16/10}.pi-website-banner .pi-residential-feature{display:flex;flex-direction:column}.pi-website-banner .pi-residential-feature-image,.pi-website-banner .pi-residential-feature-content{width:100%}}
+
+.site .pi-website-banner .pi-residential-feature-image img{height:auto;aspect-ratio:1.45;min-height:0}
+.pi-website-plan-grid .pi-plan-card{min-width:0;overflow-wrap:anywhere}
+.pi-website-plan-grid .pi-plan-price{font-size:clamp(1.1rem,1.8vw,1.65rem);white-space:normal}
+.pi-website-table-wrap:focus-visible{outline:2px solid #147b79}
+
+/* Preserve the compact two-row header and existing gold account CTA. */
+.site .mkt-site-header.pi-website-header .mkt-header-identity .pi-website-account{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;padding:.65rem 1.1rem;font-size:.83rem;text-decoration:none}
+@media(max-width:600px){.site .mkt-site-header.pi-website-header .mkt-header-identity .pi-website-account{padding-inline:.75rem;font-size:.75rem}}
+@media(max-width:380px){.site .mkt-site-header.pi-website-header .mkt-header-identity .pi-website-account{padding-inline:.55rem;font-size:.69rem}}
+
+/* ProInspect: deep teal, restrained gold, white, clear property-led typography.
+   Purposeful wayfinding, not a second header menu. */
+.pi-property-pathways{margin-top:clamp(1.75rem,4vw,3.5rem);padding-top:1.5rem;border-top:1px solid #d7dfdb}
+.pi-property-pathways h3{margin:0 0 1rem;font-size:clamp(1.15rem,1.6vw,1.4rem)}
+.pi-property-pathway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.pi-property-pathway{display:flex;flex-direction:column;gap:.55rem;min-width:0;padding:1.25rem;background:#e5f2ef;border-top:3px solid #086e71;border-radius:0 0 .35rem .35rem;color:#192f40;text-decoration:none;line-height:1.5}
+.pi-property-pathway strong{font-size:1.12rem;line-height:1.35}
+.pi-property-pathway span:not(.pi-pathway-label){font-size:.94rem;max-width:48ch}
+.pi-property-pathway .pi-pathway-label{margin-top:auto;padding-top:.6rem;font-weight:700;color:#086e71;text-decoration:underline;text-underline-offset:.2em}
+.pi-property-pathway:hover{background:#dbece8}
+.pi-roomshare-quick-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem;margin-block:1.25rem 2rem}
+.pi-guide-directory{margin-block:2rem}
+.pi-guide-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
+.pi-guide-directory-group{min-width:0;border-top:3px solid #086e71;padding-top:1rem}
+.pi-guide-directory-group h3{font-size:1.15rem;line-height:1.35;margin:0 0 .75rem}
+.pi-guide-directory-group ul{list-style:none;margin:0;padding:0}
+.pi-guide-directory-group li{border-bottom:1px solid #d7dfdb}
+.pi-guide-directory-group a{display:flex;flex-direction:column;gap:.3rem;padding:.9rem .25rem;color:#192f40;text-decoration:none;line-height:1.5;min-height:44px}
+.pi-guide-directory-group a strong{color:#086e71;text-decoration:underline;text-underline-offset:.2em}
+.pi-guide-directory-group a span{font-size:.92rem}
+.pi-guide-directory-group a:hover,.pi-guide-directory-group a[aria-current="page"]{background:#e5f2ef}
+.pi-plan-page-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2rem;padding-bottom:.75rem;border-bottom:1px solid #d7dfdb}
+.pi-plan-page-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .85rem;text-decoration:none;border-radius:.3rem;font-weight:650;color:#086e71}
+.pi-plan-page-nav a[aria-current="page"]{background:#102e35;color:#fff}
+.pi-plan-page-nav a:not([aria-current]):hover{background:#e5f2ef}
+.pi-subscription-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-block:2rem}
+.pi-subscription-next>div{border-top:2px solid #086e71;padding-top:1rem;min-width:0}
+.pi-subscription-next h3{margin:0 0 .5rem;font-size:1.2rem}
+.pi-subscription-next p,.pi-guide-directory-group a span,.pi-property-pathway span{max-width:64ch}
+.pi-website-plan-grid .pi-plan-card{display:flex;flex-direction:column;align-items:flex-start}
+.pi-website-plan-grid .pi-plan-card>.button{margin-top:auto;white-space:normal;text-align:left}
+.pi-plan-comparison .pi-website-table-wrap{margin-block:.75rem 2rem}
+.pi-website-table caption{text-align:left;font-weight:700;padding:.8rem 0}
+.pi-website-table{border-collapse:separate;border-spacing:0;min-width:0}
+.pi-all-plans-table{min-width:720px}
+.pi-all-plans-table tbody th[scope="row"]{position:sticky;left:0;z-index:1;background:#fff;min-width:155px;box-shadow:1px 0 #d7dfdb}
+.pi-all-plans-table thead th:first-child{position:sticky;left:0;z-index:2;background:#102e35;color:white}
+.pi-comparison-hint{font-size:.92rem;color:#3f555a;max-width:70ch}
+.pi-price-results .pi-monthly-total{background:#102e35;color:white;border-radius:.35rem;padding:1.1rem}
+.pi-price-results .pi-monthly-total strong{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15;color:white}
+.pi-price-results .pi-monthly-total span,.pi-price-results .pi-monthly-total small{color:white}
+.pi-price-results small{display:block;margin-top:.35rem;font-size:.86rem;line-height:1.4}
+.pi-property-pathways :focus-visible,.pi-guide-directory :focus-visible,.pi-plan-page-nav :focus-visible,.pi-subscription-next :focus-visible,.pi-roomshare-quick-actions :focus-visible,.pi-plan-comparison :focus-visible{outline:3px solid #086e71;outline-offset:3px}
+.site .pi-website-header .pi-nav-top>a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:860px){.pi-property-pathway-grid,.pi-guide-directory-grid{grid-template-columns:1fr}.pi-subscription-next{grid-template-columns:1fr}}
+@media(max-width:600px){.pi-plan-page-nav a{font-size:.9rem;padding-inline:.6rem}.pi-single-plan-table th,.pi-single-plan-table td{padding:.65rem .5rem}.pi-all-plans-table tbody th[scope="row"]{max-width:165px}.pi-property-pathway{padding:1rem}}
+@media(prefers-reduced-motion:reduce){.pi-property-pathways *, .pi-guide-directory *, .pi-plan-page-nav *{scroll-behavior:auto!important;transition:none!important}}
