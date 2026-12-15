@@ -247,3 +247,30 @@ test('standalone header has eight direct landing-page links, logo-only Home navi
  expect(destination.pathname).toBe('/client');
  expect(destination.origin).toBe(process.env.MARKETING_V2_HOSTED==='1'?'https://proinspect.systems':'http://localhost:5173');
 });
+
+test('owner pathways, guide directory and plan-specific calculator links support clear navigation',async({page})=>{
+ test.setTimeout(90000);
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/');
+  const pathways=page.getByRole('navigation',{name:'Choose property support'});
+  await expect(pathways.getByRole('link')).toHaveCount(3);
+  await pathways.getByRole('link',{name:/I live in the home I want to share/}).click();
+  await expect(page).toHaveURL(/\/roomshare$/);
+  const directory=page.getByRole('navigation',{name:'RoomShare guides'});
+  await expect(directory.getByRole('link')).toHaveCount(10);
+  await directory.getByRole('link',{name:/Pricing and Potential Income/}).click();
+  await expect(page).toHaveURL(/\/roomshare\/pricing$/);
+  await expect(page.getByRole('navigation',{name:'Breadcrumb'}).getByRole('link',{name:'RoomShare',exact:true})).toHaveAttribute('href','/roomshare');
+  await page.goto('/subscriptions/roomshare');
+  await page.getByRole('link',{name:'Calculate this plan',exact:true}).click();
+  await expect(page).toHaveURL(/\/subscriptions\/calculator\?plan=roomshare$/);
+  await expect(page.getByRole('combobox',{name:'Subscription',exact:true})).toHaveValue('roomshare');
+  await expect(page.getByText('$110.00',{exact:true})).toBeVisible();
+  await page.goto('/subscriptions/compare');
+  const comparison=page.getByRole('region',{name:'Service inclusions comparison'});
+  await expect(comparison.getByRole('table')).toBeVisible();
+  await expect(comparison.getByRole('columnheader',{name:'RoomShare',exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ }
+});

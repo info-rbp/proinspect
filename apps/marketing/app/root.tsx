@@ -80,10 +80,8 @@ export function ErrorBoundary() {
           ? 'Page not found'
           : 'This page is unavailable'}
       </h1>
-      <p>Return to the service catalogue to find the right property service.</p>
-      <Link className="button" to="/services">
-        Explore services
-      </Link>
+      <p>Find the service or information you were looking for from our current property and accommodation offerings.</p>
+      <div className="actions"><Link className="button" to="/">Return to homepage</Link><Link className="button secondary" to="/contact">Contact ProInspect</Link></div>
     </main>
   );
 }

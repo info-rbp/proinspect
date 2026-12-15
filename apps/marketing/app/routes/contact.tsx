@@ -78,7 +78,7 @@ export default function Contact() {
    <article className="panel mkt-contact-form-panel">
     {result?.reference?<div role="status" className="stack"><h2>Your enquiry has been received.</h2><p>Reference <strong>{result.reference}</strong></p><p>ProInspect will review your requirements and contact you using the details supplied. This is not a confirmed booking or an account registration.</p><Link className="button" to="/services">Explore services</Link></div>:<>
     <p className="eyebrow">Start a conversation</p><h2>How can we help?</h2><p>Share a little about the property and the support you need.</p><p className="small">Use general property information only. Do not include keys, access codes, confidential evidence or sensitive tenant information.</p>
-    {!settings.ready&&<p role="status">The enquiry service is not configured in this environment. Use synthetic information for repository testing.</p>}
+    {!settings.ready&&<p role="status">Online enquiries are not available on this preview. Please do not enter personal information here. For an enquiry about your property, email <a href="mailto:info@proinspect.systems">info@proinspect.systems</a>.</p>}
     <Form method="post" reloadDocument className="form" aria-label="Property enquiry">
       <input type="hidden" name="requestKey" value={requestKey}/>
       <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
