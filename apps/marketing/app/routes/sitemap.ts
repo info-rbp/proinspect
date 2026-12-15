@@ -1,4 +1,4 @@
-import { isLaunchArchivedPath } from '../../../../packages/marketing/public-sitemap-v2';
+import { isWebsiteArchivedPath, WEBSITE_NEW_ROUTES } from '../../../../packages/marketing/website-navigation';
 import { RESIDENTIAL_CATEGORIES } from '../../../../packages/marketing/residential-categories';
 import { ENGAGEMENTS, GUIDES } from '../../../../packages/marketing/content';
 import { SERVICE_SEEDS, FAMILIES } from '../../../../packages/service-catalogue/index';
@@ -16,6 +16,7 @@ export function loader() {
     '/residential',
     '/residential/services',
     '/residential/subscriptions',
+    ...WEBSITE_NEW_ROUTES,
     '/help-centre',
     '/example-reports',
     ...RESIDENTIAL_CATEGORIES.map(category => '/residential/services/' + category.slug),
@@ -44,7 +45,7 @@ export function loader() {
     ...SERVICE_SEEDS.filter(s => s.sectors.includes('residential')).map(s => '/services/' + s.id),
   ];
   const indexable = [...new Set(paths)].filter(path =>
-    !isLaunchArchivedPath(path) && shouldIndexPublicPage(path, 'https://proinspect.systems', 'production'));
+    !isWebsiteArchivedPath(path) && shouldIndexPublicPage(path, 'https://proinspect.systems', 'production'));
   const items = indexable.map(path =>
     '<url><loc>https://proinspect.systems' + path + '</loc></url>').join('');
   return new Response(

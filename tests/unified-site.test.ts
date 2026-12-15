@@ -9,11 +9,13 @@ import { directConfiguration } from '../scripts/deploy/prepare-direct.mjs';
 
 const source = (file: string) => readFileSync(file, 'utf8');
 
-test('the public home, every service and all content routes are part of the one platform application', () => {
+test('the platform keeps shared public routes and the prelaunch homepage while the independent marketing home remains available', () => {
   const routes = source('apps/platform/app/routes.ts');
   assert.match(routes, /layout\('routes\/public-layout\.tsx'/);
-  assert.match(routes, /index\('\.\.\/\.\.\/marketing\/app\/routes\/home\.tsx'\)/);
-  for (const file of ['home', 'services', 'service', 'sector-redirect', 'content', 'resources', 'information'])
+  assert.match(routes, /index\('routes\/prelaunch\.tsx'\)/);
+  assert.match(source('apps/platform/app/routes/prelaunch.tsx'),/import LegacyHome from '\.\.\/\.\.\/\.\.\/marketing\/app\/routes\/home'/);
+  assert.match(source('apps/marketing/app/routes.ts'),/index\('routes\/home\.tsx'\)/);
+  for (const file of ['services', 'service', 'sector-redirect', 'content', 'resources', 'information','roomshare','website-subscriptions'])
     assert.ok(routes.includes(`../../marketing/app/routes/${file}.tsx`), file);
   assert.match(routes, /route\('contact', 'routes\/public-contact\.tsx'\)/);
   assert.match(routes, /route\('signin', 'routes\/signin\.tsx'\)/);
@@ -67,7 +69,9 @@ test('the existing unified Worker remains compatible with Contact Us and the ind
   assert.match(chrome, /PUBLIC_NAVIGATION\.filter\(\(?item\)?\s*=>\s*item\.href\s*!==\s*'\/contact'\)/);
   assert.match(chrome, /navItems\.map/);
   assert.match(chrome, /to="\/contact">\s*Contact Us/);
-  assert.match(chrome, /V2_PRIMARY/);
+  assert.match(chrome, /WEBSITE_PRIMARY/);
+  assert.match(chrome, /const children = standalone \? undefined : SECONDARY_NAVIGATION/);
+  assert.match(chrome, /href="\/client">\s*Sign In \/ Sign Up/);
   const preview=JSON.parse(source('apps/marketing/wrangler.jsonc')).env['website-preview'];
   assert.equal(preview.name,'proinspect-website');
   assert.notEqual(preview.vars.APP_ORIGIN,connected.vars.APP_ORIGIN);

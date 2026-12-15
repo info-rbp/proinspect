@@ -1,3 +1,5 @@
+import { WEBSITE_NEW_ROUTES, isWebsiteArchivedPath } from '../packages/marketing/website-navigation.ts';
+import { websitePrice, WEBSITE_PLAN_SCOPE, WEBSITE_PLANS } from '../packages/marketing/website-plans.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -28,11 +30,17 @@ test('dedicated Student Living service is published alongside all seven programm
   assert.match(routes,/route\('sectors\/:sector', '\.\.\/\.\.\/marketing\/app\/routes\/sector-redirect\.tsx'/);
 });
 
-test('three approved marketing prices remain unchanged, without invented entitlements', () => {
+test('monthly public estimates are independent of the preserved legacy price and do not grant entitlements', () => {
   assert.deepEqual(PUBLIC_PLANS.map(x=>x.weeklyExGst),[50]);
+  assert.equal(websitePrice('residential-outsourced',0).monthlyEx,25000);
+  assert.equal(WEBSITE_PLANS['co-living'].base,25000);
+  assert.equal(WEBSITE_PLANS['co-living'].room,5000);
+  assert.equal(websitePrice('roomshare',1).monthlyEx,10000);
+  assert.match(WEBSITE_PLAN_SCOPE,/must be agreed before engagement/);
+  assert.match(WEBSITE_PLAN_SCOPE,/Enquiries do not start a paid plan/);
   const comparison = readFileSync('apps/marketing/app/components/plan-comparison.tsx','utf8');
   assert.match(comparison,/agreed service schedule/);
-  assert.match(comparison,/PLAN_SCOPE/);
+  assert.match(comparison,/<WebsitePlanDisclosure\/>/);
   assert.doesNotMatch(comparison,/unlimited visits included/i);
 });
 
@@ -78,7 +86,14 @@ test('legal publication lock and no-index boundaries are preserved', () => {
   assert.equal(shouldIndexPublicPage('/privacy','https://proinspect.systems','production'),false);
   assert.equal(shouldIndexPublicPage('/terms','https://proinspect.systems','production'),false);
   const sitemap = readFileSync('apps/marketing/app/routes/sitemap.ts','utf8');
-  assert.match(sitemap,/student-living/);
+  assert.doesNotMatch(sitemap,/['"]\/student-living['"]/);
+  assert.match(sitemap,/isWebsiteArchivedPath/);
+  assert.match(sitemap,/WEBSITE_NEW_ROUTES/);
+  assert.equal(shouldIndexPublicPage('/student-living','https://proinspect.systems','production'),false);
+  for(const path of WEBSITE_NEW_ROUTES){
+    assert.equal(isWebsiteArchivedPath(path),false,path);
+    assert.equal(shouldIndexPublicPage(path,'https://proinspect.systems','production'),false,path);
+  }
   assert.doesNotMatch(sitemap,/['"]\/sectors\/residential['"]/);
   const redirect = readFileSync('apps/marketing/app/routes/sector-redirect.tsx','utf8');
   assert.match(redirect,/301/);

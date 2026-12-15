@@ -1,3 +1,4 @@
+import {RESIDENTIAL_PLAN} from '../packages/domain/residential-policy.ts';
 import {SECONDARY_NAVIGATION} from '../packages/marketing/public-navigation.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,6 +43,11 @@ test('negotiated residential prices and limits are not applied to the service ca
  assert.match(s,/price_ex_gst_cents: null/);
  const p=PUBLIC_LEGAL_DRAFTS['subscription-terms'].sections.map(x=>x[1]).join(' ');
  assert.match(p,/No historic inspection counts/);
- assert.match(p,/24-month term/);
+ assert.match(p,/24-month initial term/);
  assert.match(p,/60 days written/);
+ assert.match(p,/new monthly plans require approval before acceptance/);
+ assert.match(p,/Existing signed agreements are not amended/);
+ assert.equal(RESIDENTIAL_PLAN.weeklyExGstCents,5000);
+ assert.equal(RESIDENTIAL_PLAN.initialTermMonths,24);
+ assert.equal(RESIDENTIAL_PLAN.cancellationNoticeDays,60);
 });

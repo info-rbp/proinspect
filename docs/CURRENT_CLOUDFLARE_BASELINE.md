@@ -17,3 +17,9 @@ Public marketing pricing remains informational: Residential Outsourced $250/prop
 ## UX direction
 
 Preserve the established deep teal, gold and white brand, existing typography, direct header links and banner-led homepage. Improve decision-making with three audience pathways after the homepage introduction; keep each service banner intact. Organise RoomShare guidance by decision stage instead of repeating generic images. Provide breadcrumbs, consistent plan navigation, explicit per-plan links and a preselected calculator. Make monthly GST-inclusive pricing dominant, retain weekly and annual equivalents and GST-exclusive values, improve comparison table structure and horizontal scrolling, and show useful contact guidance when the preview gateway is unavailable. No new service promises or imagery are invented. Browser acceptance covers these navigation journeys at 390 and 1280 pixels; visual owner acceptance is a separate review.
+
+## Verified deployment connection
+
+Cloudflare API read on 15 December: the production Worker has a Workers Builds trigger including only the `landing-page` branch, with a version-upload command. The independent marketing Worker has no Workers Builds trigger; its GitHub Actions deployment is separate. The existing controlled production activation workflow remains main-only and must not be broadened to include this reconciliation. Both health endpoints still serve the two preserved commits. No Cloudflare configuration was changed.
+
+Initial reconciliation checks: TypeScript, navigation/pricing/prelaunch/Modular boundary tests, the standalone build and the local marketing browser suite passed. Full local regression surfaced seven legacy assertions. The follow-up commit updates those assertions to verify the actual revised public behaviour, preserved operational price and prelaunch routing instead of relaxing acceptance. Full suites must be rerun on the new exact head.
