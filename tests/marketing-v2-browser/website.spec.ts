@@ -200,7 +200,7 @@ test('new public routes, fixed prices and homepage banners work at desktop and m
 });
 
 
-test('standalone header has eight direct landing-page links and logo-only Home navigation',async({page})=>{
+test('standalone header has eight direct landing-page links, logo-only Home navigation and account access',async({page,request})=>{
  test.setTimeout(90000);
  const labels=['Residential','Co-Living','RoomShare','Maintenance','Leasing','Subscriptions','Information','Contact Us'];
  const paths=['/residential','/co-living','/roomshare','/maintenance','/leasing','/subscriptions','/information','/contact'];
@@ -218,6 +218,17 @@ test('standalone header has eight direct landing-page links and logo-only Home n
   }
   const home=page.getByRole('link',{name:'ProInspect home',exact:true});
   await expect(home).toHaveAttribute('href','/');
+  const account=page.getByRole('link',{name:'Sign In / Sign Up',exact:true});
+  await expect(account).toBeVisible();
+  await expect(account).toHaveAttribute('href','/client');
+  await expect(page.locator('.mkt-header-identity').getByRole('link',{name:'Sign In / Sign Up',exact:true})).toHaveCount(1);
+  const [logoBox,accountBox]=await Promise.all([home.boundingBox(),account.boundingBox()]);
+  expect(logoBox).not.toBeNull();
+  expect(accountBox).not.toBeNull();
+  expect(accountBox!.x).toBeGreaterThan(logoBox!.x+logoBox!.width);
+  expect(accountBox!.height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+  if(width>=1024)expect(await desktop.evaluate(el=>parseFloat(getComputedStyle(el).columnGap))).toBeGreaterThanOrEqual(15);
   if(width<1024)await page.locator('.marketing-menu summary').click();
   const visibleNav=width<1024?mobile:desktop;
   await visibleNav.getByRole('link',{name:'RoomShare',exact:true}).click();
@@ -229,4 +240,10 @@ test('standalone header has eight direct landing-page links and logo-only Home n
   await expect(page).toHaveURL(url=>url.pathname==='/');
   await expect(page.locator('#home-introduction')).toBeVisible();
  }
+ // Confirm the existing read-only account handoff, without attempting authentication.
+ const response=await request.get('/client',{maxRedirects:0});
+ expect(response.status()).toBe(302);
+ const destination=new URL(response.headers().location);
+ expect(destination.pathname).toBe('/client');
+ expect(destination.origin).toBe(process.env.MARKETING_V2_HOSTED==='1'?'https://proinspect.systems':'http://localhost:5173');
 });

@@ -121,7 +121,7 @@ export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string; previe
   return (
     <div className="mkt-header-wrap" ref={header}>
       <div className="site-container">
-        <header className="site-header mkt-site-header">
+        <header className={standalone ? "site-header mkt-site-header pi-website-header" : "site-header mkt-site-header"}>
           <div className="mkt-header-identity">
             <Link
               className="brand mkt-brand"
@@ -131,11 +131,17 @@ export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string; previe
             >
               ProInspect<span>PROPERTY SERVICES</span>
             </Link>
-            {!standalone && <div className="mkt-header-actions">
-              <Link className="button mkt-header-book" to="/contact">
-                Contact Us
-              </Link>
-            </div>}
+            <div className="mkt-header-actions">
+              {standalone ? (
+                <a className="button mkt-header-book pi-website-account" href="/client">
+                  Sign In / Sign Up
+                </a>
+              ) : (
+                <Link className="button mkt-header-book" to="/contact">
+                  Contact Us
+                </Link>
+              )}
+            </div>
           </div>
           <div className="mkt-header-navigation">
             <nav className="site-links mkt-site-links" aria-label="Primary navigation">
