@@ -225,6 +225,8 @@ test('standalone header has eight direct landing-page links and logo-only Home n
   await expect(page.locator('main h1')).toHaveCount(1);
   if(width<1024)await expect(page.locator('.marketing-menu')).not.toHaveAttribute('open','');
   await home.click();
-  expect(new URL(page.url()).pathname).toBe('/');
+  // React Router navigation completes asynchronously after the click.
+  await expect(page).toHaveURL(url=>url.pathname==='/');
+  await expect(page.locator('#home-introduction')).toBeVisible();
  }
 });
