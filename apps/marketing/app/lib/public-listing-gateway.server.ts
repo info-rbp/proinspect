@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isLeasingDemoListing } from '../../../../packages/marketing/leasing-presentation';
+import { isLeasingDemoListing } from '../../../../packages/marketing/leasing-presentation.ts';
 export const HOSTED_MARKETING_ORIGIN='https://proinspect-website.delicate-dream-e4c9.workers.dev';
 export const SANDBOX_PLATFORM_ORIGIN='https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev';
 /** Only the already-public residential listing fields may enter the marketing loader response. */
