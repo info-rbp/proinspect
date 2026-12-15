@@ -198,3 +198,33 @@ test('new public routes, fixed prices and homepage banners work at desktop and m
  await page.goto('/contact?topic=roomshare');
  await expect(page.getByRole('combobox',{name:'What would you like to discuss?',exact:true})).toHaveValue('roomshare');
 });
+
+
+test('standalone header has eight direct landing-page links and logo-only Home navigation',async({page})=>{
+ test.setTimeout(90000);
+ const labels=['Residential','Co-Living','RoomShare','Maintenance','Leasing','Subscriptions','Information','Contact Us'];
+ const paths=['/residential','/co-living','/roomshare','/maintenance','/leasing','/subscriptions','/information','/contact'];
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/');
+  const desktop=page.getByRole('navigation',{name:'Primary navigation',includeHidden:true});
+  const mobile=page.getByRole('navigation',{name:'Mobile site navigation',includeHidden:true});
+  for(const nav of [desktop,mobile]){
+   const links=nav.locator('.pi-nav-top > a');
+   expect(await links.allTextContents()).toEqual(labels);
+   expect(await links.evaluateAll(es=>es.map(e=>e.getAttribute('href')))).toEqual(paths);
+   await expect(nav.locator('.pi-nav-toggle,.pi-nav-submenu')).toHaveCount(0);
+   await expect(nav.locator('a[href="/"]')).toHaveCount(0);
+  }
+  const home=page.getByRole('link',{name:'ProInspect home',exact:true});
+  await expect(home).toHaveAttribute('href','/');
+  if(width<1024)await page.locator('.marketing-menu summary').click();
+  const visibleNav=width<1024?mobile:desktop;
+  await visibleNav.getByRole('link',{name:'RoomShare',exact:true}).click();
+  await expect(page).toHaveURL(/\/roomshare$/);
+  await expect(page.locator('main h1')).toHaveCount(1);
+  if(width<1024)await expect(page.locator('.marketing-menu')).not.toHaveAttribute('open','');
+  await home.click();
+  expect(new URL(page.url()).pathname).toBe('/');
+ }
+});

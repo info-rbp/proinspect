@@ -1,5 +1,4 @@
-import { v2LaunchReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
-import { WEBSITE_PRIMARY, WEBSITE_SECONDARY, activeWebsiteCategory } from '../../../../packages/marketing/website-navigation';
+import { WEBSITE_PRIMARY, activeWebsiteCategory } from '../../../../packages/marketing/website-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import {
@@ -7,7 +6,7 @@ import {
   SECONDARY_NAVIGATION,
   activePublicCategory,
 } from '../../../../packages/marketing/public-navigation';
-export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin?: string; preview?: boolean }) {
+export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string; preview?: boolean }) {
   const location = useLocation();
   const { pathname } = location;
   const mobileMenu = useRef<HTMLDetailsElement>(null);
@@ -56,7 +55,9 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   }, [open]);
   const items = (mode: string) =>
     navItems.map((item) => {
-      const children = (standalone ? WEBSITE_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||!v2LaunchReviewPath(p.href));
+      // The standalone public website uses landing-page links only. Keep the
+      // shared operational header and its existing secondary navigation intact.
+      const children = standalone ? undefined : SECONDARY_NAVIGATION[item.href];
       const id = mode + '-' + item.href.slice(1) + '-pages';
       return (
         <div
@@ -68,7 +69,10 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
           }}
         >
           <div className="pi-nav-top">
-            <Link to={item.href} aria-current={current(item.href)} onClick={() => setOpen(null)}>
+            <Link to={item.href} aria-current={current(item.href)} onClick={() => {
+              setOpen(null);
+              if (standalone && mobileMenu.current) mobileMenu.current.open = false;
+            }}>
               {item.label}
             </Link>
             {Boolean(children?.length) && (

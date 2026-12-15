@@ -54,7 +54,7 @@ test('Co-Living is the canonical launch section and old public URLs are compatib
 import { WEBSITE_PRIMARY, WEBSITE_NEW_ROUTES, WEBSITE_SECONDARY, activeWebsiteCategory, isWebsiteArchivedPath } from '../packages/marketing/website-navigation.ts';
 import { WEBSITE_PLANS, WEBSITE_INCLUSIONS, websitePrice, websiteIncome } from '../packages/marketing/website-plans.ts';
 test('standalone marketing navigation and routes match the new scope without reopening archives',()=>{
- assert.deepEqual(WEBSITE_PRIMARY.map(p=>p.label),['Home','Residential','Co-Living','RoomShare','Maintenance','Leasing','Subscriptions','Information','Contact Us']);
+ assert.deepEqual(WEBSITE_PRIMARY.map(p=>p.label),['Residential','Co-Living','RoomShare','Maintenance','Leasing','Subscriptions','Information','Contact Us']);
  assert.equal(new Set(WEBSITE_NEW_ROUTES).size,17);
  for(const path of WEBSITE_NEW_ROUTES){
   assert.equal(isWebsiteArchivedPath(path),false,path);
@@ -66,6 +66,7 @@ test('standalone marketing navigation and routes match the new scope without reo
  assert.equal(activeWebsiteCategory('/subscriptions/compare'),'/subscriptions');
  assert.equal(activeWebsiteCategory('/tenants'),'/leasing');
  assert.equal(activeWebsiteCategory('/'),'/');
+ assert.ok(WEBSITE_PRIMARY.every(p=>p.href.split('/').filter(Boolean).length===1),'primary items link only to top-level landing pages');
  for(const section of Object.values(WEBSITE_SECONDARY))for(const item of section)assert.equal(isWebsiteArchivedPath(item.href.split(/[?#]/)[0]),false,item.href);
 });
 test('fixed monthly prices, GST, annual totals and weekly equivalents are exact',()=>{

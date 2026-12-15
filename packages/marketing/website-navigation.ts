@@ -1,7 +1,7 @@
 /** Standalone marketing release only. Retain archived source register and operational policy. */
 import { isLaunchArchivedPath, V2_LAUNCH_SECONDARY } from './public-sitemap-v2.ts';
 export const WEBSITE_PRIMARY = [
- {label:'Home',href:'/'},{label:'Residential',href:'/residential'},
+ {label:'Residential',href:'/residential'},
  {label:'Co-Living',href:'/co-living'},{label:'RoomShare',href:'/roomshare'},
  {label:'Maintenance',href:'/maintenance'},{label:'Leasing',href:'/leasing'},
  {label:'Subscriptions',href:'/subscriptions'},{label:'Information',href:'/information'},
@@ -34,5 +34,5 @@ export function activeWebsiteCategory(pathname:string):string|undefined {
  if(/^\/(?:tenants|properties-for-lease|rental-application|rental-package|open-home)(?:\/|$)/.test(p))return '/leasing';
  if(/^\/(?:about|help-centre|resources|privacy|website-terms|platform-terms|booking-policy|service-scopes|terms|example-reports)(?:\/|$)/.test(p))return '/information';
  if(/^\/(?:services|residential-property-support|service-finder|who-we-help)(?:\/|$)/.test(p))return '/residential';
- return WEBSITE_PRIMARY.find(n=>n.href!=='/'&&(p===n.href||p.startsWith(n.href+'/')))?.href;
+ return WEBSITE_PRIMARY.find(n=>p===n.href||p.startsWith(n.href+'/'))?.href;
 }
