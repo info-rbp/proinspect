@@ -1,6 +1,7 @@
 import { mkdirSync,writeFileSync } from 'node:fs';
 import { test,expect } from '@playwright/test';
-import { V2_PAGES,V2_LAUNCH_PAGES,V2_LAUNCH_ALIASES,V2_LAUNCH_PRIMARY,isLaunchPage,isLaunchArchivedPath } from '../../packages/marketing/public-sitemap-v2';
+import { V2_PAGES,V2_LAUNCH_PAGES,V2_LAUNCH_ALIASES,isLaunchPage } from '../../packages/marketing/public-sitemap-v2';
+import { WEBSITE_PRIMARY,WEBSITE_NEW_ROUTES,isWebsiteArchivedPath } from '../../packages/marketing/website-navigation';
 import { V2_EDITORIAL } from '../../packages/marketing/v2-editorial';
 test('independent marketing worker serves every retained review page without indexing it',async({request})=>{
  test.setTimeout(300000);
@@ -41,8 +42,9 @@ test('mobile and desktop layouts show contact navigation and page-specific conte
    const p=V2_LAUNCH_PAGES.find(p=>p.ref===ref)!;
    await page.goto(p.path);
    await expect(page.locator('main h1')).toHaveText(p.title);
-   await expect(page.locator('.mkt-header-book')).toHaveAttribute('href','/contact');
-   await expect(page.locator('.mkt-header-book')).toHaveText('Contact Us');
+   const contact=page.locator('nav[aria-label="Primary navigation"] .pi-nav-top > a[href="/contact"]');
+   await expect(contact).toHaveAttribute('href','/contact');
+   await expect(contact).toHaveText('Contact Us');
    await expect(page.locator('main')).toContainText(V2_EDITORIAL[ref].outcome);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),p.path+' '+width).toBe(true);
    if(process.env.MARKETING_V2_HOSTED==='1')await page.screenshot({path:'artifacts/marketing-v2-screenshots/'+ref+'-'+width+'.png',fullPage:true,animations:'disabled'});
@@ -86,7 +88,7 @@ test('hosted preview identity, read-only status and production separation',async
 
 test('residential launch hides deferred pages and limits visible menus and leasing filters',async({page,request})=>{
  test.setTimeout(180000);
- const archived=V2_PAGES.filter(p=>!isLaunchPage(p));
+ const archived=V2_PAGES.filter(p=>!isLaunchPage(p)&&isWebsiteArchivedPath(p.path));
  for(let i=0;i<archived.length;i+=6)await Promise.all(archived.slice(i,i+6).map(async p=>{
   const response=await request.get(p.path,{maxRedirects:0});
   expect.soft(response.status(),p.path).toBe(404);
@@ -96,9 +98,9 @@ test('residential launch hides deferred pages and limits visible menus and leasi
   await page.setViewportSize({width,height:900});
   await page.goto('/');
   const nav=page.locator('nav[aria-label="Primary navigation"] .pi-nav-top > a');
-  expect(await nav.allTextContents()).toEqual(V2_LAUNCH_PRIMARY.map(p=>p.title));
+  expect(await nav.allTextContents()).toEqual(WEBSITE_PRIMARY.map(p=>p.label));
   const home=page.locator('main');
-  for(const path of ['/commercial','/construction','/modular','/subscriptions','/co-spaces/co-working'])await expect(home.locator('a[href="'+path+'"]')).toHaveCount(0);
+  for(const path of ['/commercial','/construction','/modular','/co-spaces/co-working'])await expect(home.locator('a[href="'+path+'"]')).toHaveCount(0);
   await page.goto('/co-living');await expect(page.locator('main')).not.toContainText(/Co-Spaces|Co-Working/i);
   await page.goto('/leasing');expect(await page.locator('select[name="type"] option').evaluateAll(es=>es.map(e=>(e as HTMLOptionElement).value))).toEqual(['','residential','co-living']);
  }
@@ -120,6 +122,7 @@ test('whole public website contains only launch service offerings and canonical 
    '/how-it-works','/client-experience','/why-proinspect','/areas-we-service','/who-we-help',
    '/privacy','/terms','/website-terms','/platform-terms','/booking-policy','/service-scopes','/subscription-terms',
    ...V2_LAUNCH_PAGES.map(p=>p.href.split('#')[0]),
+   ...WEBSITE_NEW_ROUTES,
    ...RESIDENTIAL_CATEGORIES.map(c=>'/residential/services/'+c.slug),
    ...Object.keys(FAMILIES).map(k=>'/services/category/'+k),
    ...Object.keys(GUIDES).map(k=>'/resources/'+k),
@@ -150,7 +153,7 @@ test('whole public website contains only launch service offerings and canonical 
     let u:URL;try{u=new URL(href,baseURL);}catch{return false;}
     // Canonical metadata can name the business origin. Do not traverse a separate platform or external resources.
     if(u.origin!==baseURL&&!(href.startsWith('https://proinspect.systems')&&/\/co-spaces(?:\/|$)/.test(u.pathname)))return false;
-    return /^\/co-spaces(?:\/|$)/.test(u.pathname)||isLaunchArchivedPath(u.pathname)||retiredPublicPath(u.pathname)||retiredServicePaths.has(u.pathname)||['commercial','co-working','other'].includes(u.searchParams.get('type')||'');
+    return /^\/co-spaces(?:\/|$)/.test(u.pathname)||isWebsiteArchivedPath(u.pathname)||retiredPublicPath(u.pathname)||retiredServicePaths.has(u.pathname)||['commercial','co-working','other'].includes(u.searchParams.get('type')||'');
    });
    evidence.push({path:result.path,status:result.status,copy:[...new Set(matches)],links:[...new Set(badLinks)]});
    if(result.status!==200||matches.length||badLinks.length)failures.push(result.path+' status='+result.status+' copy='+JSON.stringify([...new Set(matches)])+' links='+JSON.stringify([...new Set(badLinks)]));
@@ -159,4 +162,36 @@ test('whole public website contains only launch service offerings and canonical 
  mkdirSync('artifacts',{recursive:true});
  writeFileSync('artifacts/marketing-v2-residential-content-audit-'+(process.env.MARKETING_V2_HOSTED==='1'?'hosted':'local')+'.json',JSON.stringify(evidence,null,2));
  expect(failures,failures.join('\n')).toEqual([]);
+});
+
+test('new public routes, fixed prices and homepage banners work at desktop and mobile widths',async({page,request})=>{
+ test.setTimeout(180000);
+ for(const path of WEBSITE_NEW_ROUTES){
+  const res=await request.get(path);
+  expect.soft(res.status(),path).toBe(200);
+  expect.soft(res.headers()['x-robots-tag'],path).toContain('noindex');
+  expect.soft(await res.text(),path).toMatch(/<h1(?:\\s|>)/);
+ }
+ for(const path of ['/subscriptions/unknown','/roomshare/unknown','/roomshare/overview'])expect((await request.get(path)).status()).toBe(404);
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/');
+  const ids=await page.locator('main section[id]').evaluateAll(nodes=>nodes.map(n=>n.id));
+  const expected=['home-introduction','home-residential','home-co-living','home-roomshare','home-maintenance','home-leasing','home-subscriptions'];
+  expect(ids.filter(id=>expected.includes(id))).toEqual(expected);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+  for(const path of ['/roomshare','/roomshare/pricing','/subscriptions','/subscriptions/compare','/subscriptions/calculator','/co-living/pricing']){
+   await page.goto(path);
+   await expect(page.locator('main h1')).toHaveCount(1);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),path+' '+width).toBe(true);
+  }
+ }
+ await page.goto('/subscriptions/calculator');
+ await page.getByLabel('Managed bedrooms').fill('6');
+ await expect(page.getByText('$605.00',{exact:true})).toBeVisible();
+ await expect(page.getByText('$7,260.00',{exact:true})).toBeVisible();
+ await page.getByLabel('Subscription',{exact:true}).selectOption('roomshare');
+ await expect(page.getByText('$110.00',{exact:true})).toBeVisible();
+ await page.goto('/contact?topic=roomshare');
+ await expect(page.getByLabel('What would you like to discuss?')).toHaveValue('roomshare');
 });

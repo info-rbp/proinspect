@@ -5,7 +5,7 @@ import {WEBSITE_PLANS,WEBSITE_PLAN_IDS,type WebsitePlanId} from '../../../../pac
 import {seo} from '../lib/seo';
 export function loader({params}:LoaderFunctionArgs){
  const topic=params.topic??'overview';
- if(!['overview','compare','calculator',...WEBSITE_PLAN_IDS].includes(topic))throw new Response('Not found',{status:404});
+ if(params.topic!==undefined&&!['compare','calculator',...WEBSITE_PLAN_IDS].includes(topic))throw new Response('Not found',{status:404});
  return {topic};
 }
 export const meta:MetaFunction<typeof loader>=({loaderData:d})=>d?seo(d.topic==='overview'?'Subscriptions':d.topic==='compare'?'Compare Subscription Plans':d.topic==='calculator'?'Subscription Pricing Calculator':WEBSITE_PLANS[d.topic as WebsitePlanId].name+' Subscription','Explore fixed monthly property and accommodation subscriptions.','/subscriptions'+(d.topic==='overview'?'':'/'+d.topic),{noindex:true}):[];

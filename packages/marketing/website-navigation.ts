@@ -17,6 +17,7 @@ export function isWebsiteArchivedPath(pathname:string):boolean {
  let path:string;
  try{path=decodeURIComponent(pathname).replace(/\.data$/,'').replace(/\/+$/,'')||'/';}catch{return true;}
  if(WEBSITE_NEW_ROUTES.some(p=>p===path))return false;
+ if(path==='/roomshare'||path.startsWith('/roomshare/'))return true;
  return isLaunchArchivedPath(pathname);
 }
 export const WEBSITE_SECONDARY:Record<string,readonly {label:string;href:string}[]> = {

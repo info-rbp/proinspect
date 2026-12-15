@@ -15,3 +15,8 @@
 @media(min-width:1024px){.site .mkt-site-header .mkt-site-links{gap:clamp(.3rem,.75vw,.85rem)}.site .mkt-site-header .mkt-site-links .pi-nav-top>a{font-size:clamp(.74rem,.95vw,.88rem)}}
 @media(max-width:860px){.pi-website-plan-grid,.pi-website-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pi-website-plan-grid,.pi-website-guide-grid{grid-template-columns:1fr}.pi-website-banner .pi-residential-feature-image img{min-height:0;aspect-ratio:16/10}.pi-website-banner .pi-residential-feature{display:flex;flex-direction:column}.pi-website-banner .pi-residential-feature-image,.pi-website-banner .pi-residential-feature-content{width:100%}}
+
+.site .pi-website-banner .pi-residential-feature-image img{height:auto;aspect-ratio:1.45;min-height:0}
+.pi-website-plan-grid .pi-plan-card{min-width:0;overflow-wrap:anywhere}
+.pi-website-plan-grid .pi-plan-price{font-size:clamp(1.1rem,1.8vw,1.65rem);white-space:normal}
+.pi-website-table-wrap:focus-visible{outline:2px solid #147b79}

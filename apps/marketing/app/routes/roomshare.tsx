@@ -6,7 +6,7 @@ import {ROOMSHARE_GUIDES,ROOMSHARE_LINKS} from '../../../../packages/marketing/r
 import {seo} from '../lib/seo';
 export function loader({params}:LoaderFunctionArgs){
  const topic=params.topic??'overview';
- if(topic!=='overview'&&!Object.hasOwn(ROOMSHARE_GUIDES,topic))throw new Response('Not found',{status:404});
+ if(params.topic!==undefined&&!Object.hasOwn(ROOMSHARE_GUIDES,topic))throw new Response('Not found',{status:404});
  return {topic};
 }
 export const meta:MetaFunction<typeof loader>=({loaderData:d})=>d?seo(d.topic==='overview'?'RoomShare — Share Your Home':ROOMSHARE_LINKS.find(x=>x.slug===d.topic)?.title??'RoomShare','Resident placement and accommodation administration for owner-occupied homes.','/roomshare'+(d.topic==='overview'?'':'/'+d.topic),{noindex:true,type:'Service'}):[];
