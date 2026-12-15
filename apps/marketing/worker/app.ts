@@ -1,4 +1,4 @@
-import { isLaunchArchivedPath } from '../../../packages/marketing/public-sitemap-v2';
+import { isWebsiteArchivedPath } from '../../../packages/marketing/website-navigation';
 import { createRequestHandler, RouterContextProvider } from 'react-router';
 import { platformOrigin } from '../app/lib/public-listing-gateway.server';
 import { shouldIndexPublicPage } from '../../platform/app/lib/public-routes';
@@ -21,7 +21,7 @@ export default {
     const context = new RouterContextProvider();
     context.set(runtimeContext, { env, ctx, nonce: btoa(crypto.randomUUID()) });
     const url = new URL(request.url);
-    if (['GET','HEAD'].includes(request.method) && isLaunchArchivedPath(url.pathname)) return new Response('Not found',{status:404,headers:{'X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'}});
+    if (['GET','HEAD'].includes(request.method) && isWebsiteArchivedPath(url.pathname)) return new Response('Not found',{status:404,headers:{'X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'}});
     // Only allow explicitly known operational GET/HEAD handoffs; do not forward POSTs, tokens, cookies or arbitrary URLs.
     if (['GET','HEAD'].includes(request.method) && ['/client','/signin','/open-home/check-in','/rental-application/recover'].includes(url.pathname)) {
       const origin=platformOrigin(env.PLATFORM_ORIGIN,request.url);

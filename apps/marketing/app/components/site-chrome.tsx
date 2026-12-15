@@ -1,4 +1,5 @@
-import { V2_LAUNCH_PRIMARY, V2_LAUNCH_SECONDARY, v2LaunchReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
+import { v2LaunchReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
+import { WEBSITE_PRIMARY, WEBSITE_SECONDARY, activeWebsiteCategory } from '../../../../packages/marketing/website-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import {
@@ -14,11 +15,11 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   const [open, setOpen] = useState<string | null>(null);
 
   const standalone = Boolean(appOrigin);
-  const navItems = standalone ? V2_LAUNCH_PRIMARY.map(p=>({label:p.title,href:p.href})) : PUBLIC_NAVIGATION.filter(item=>item.href!=='/contact');
+  const navItems = standalone ? WEBSITE_PRIMARY : PUBLIC_NAVIGATION.filter(item=>item.href!=='/contact');
   const category=activePublicCategory(pathname);
-  const active = standalone && pathname.startsWith('/residential/subscriptions') ? '/residential' : standalone && (category==='/co-spaces'||pathname==='/co-living'||pathname.startsWith('/co-living/')) ? '/co-living' : category;
+  const active = standalone ? activeWebsiteCategory(pathname) : category;
   const current = (href: string) =>
-    pathname.replace(/\/+$/, '') === href ? 'page' : active === href ? 'location' : undefined;
+    (pathname.replace(/\/+$/, '')||'/') === href ? 'page' : active === href ? 'location' : undefined;
   useEffect(() => {
     setOpen(null);
     if (mobileMenu.current) mobileMenu.current.open = false;
@@ -55,7 +56,7 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   }, [open]);
   const items = (mode: string) =>
     navItems.map((item) => {
-      const children = (standalone ? V2_LAUNCH_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||!v2LaunchReviewPath(p.href));
+      const children = (standalone ? WEBSITE_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||!v2LaunchReviewPath(p.href));
       const id = mode + '-' + item.href.slice(1) + '-pages';
       return (
         <div
@@ -126,11 +127,11 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
             >
               ProInspect<span>PROPERTY SERVICES</span>
             </Link>
-            <div className="mkt-header-actions">
+            {!standalone && <div className="mkt-header-actions">
               <Link className="button mkt-header-book" to="/contact">
                 Contact Us
               </Link>
-            </div>
+            </div>}
           </div>
           <div className="mkt-header-navigation">
             <nav className="site-links mkt-site-links" aria-label="Primary navigation">
@@ -165,10 +166,11 @@ export function MarketingFooter(_props: { appOrigin?: string } = {}) {
               ProInspect<span>PROPERTY SERVICES</span>
             </Link>
             <p>
-              Providing practical residential property services, Co-Living support, maintenance and leasing assistance in Western Australia.
+              Providing residential property services, Co-Living, RoomShare, maintenance and leasing support in Western Australia.
             </p>
           </div>
           <nav className="pi-footer-actions" aria-label="Footer navigation">
+            {_props.appOrigin && <><Link to="/residential">Residential</Link><Link to="/co-living">Co-Living</Link><Link to="/roomshare">RoomShare</Link><Link to="/maintenance">Maintenance</Link><Link to="/leasing">Leasing</Link><Link to="/subscriptions">Subscriptions</Link><Link to="/privacy">Privacy</Link><Link to="/subscription-terms">Subscription terms</Link></>}
             <Link to="/help-centre">Help Centre</Link>
             <Link to="/about">About Us</Link>
             <Link to="/contact">Contact Us</Link>
