@@ -190,8 +190,11 @@ test('new public routes, fixed prices and homepage banners work at desktop and m
  await page.getByLabel('Managed bedrooms').fill('6');
  await expect(page.getByText('$605.00',{exact:true})).toBeVisible();
  await expect(page.getByText('$7,260.00',{exact:true})).toBeVisible();
- await page.getByLabel('Subscription',{exact:true}).selectOption('roomshare');
+ const planSelect=page.getByRole('combobox',{name:'Subscription',exact:true});
+ await expect(planSelect).toBeVisible();
+ await planSelect.selectOption('roomshare',{timeout:15000});
+ await expect(planSelect).toHaveValue('roomshare');
  await expect(page.getByText('$110.00',{exact:true})).toBeVisible();
  await page.goto('/contact?topic=roomshare');
- await expect(page.getByLabel('What would you like to discuss?')).toHaveValue('roomshare');
+ await expect(page.getByRole('combobox',{name:'What would you like to discuss?',exact:true})).toHaveValue('roomshare');
 });
