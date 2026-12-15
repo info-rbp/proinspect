@@ -10,7 +10,7 @@ The reconciliation commit uses the production commit and independent marketing c
 
 ## Releases
 
-The existing preview workflow still deploys only from fix/marketing-v2-acceptance, using the isolated marketing configuration, exact-source checks and no operational resource bindings. The production build guard still accepts main or landing-page; production release automation may be triggered by main verification. Before merging any integration PR, verify the actual Cloudflare build connection and the production activation policy; do not treat a PR as authorisation to release production. The new reconciliation workflow performs local checks only and does not use deployment credentials.
+Owner decision: main deploys only to the existing independent marketing Worker proinspect-website. The previous fix/marketing-v2-acceptance branch is historical. The main-only marketing push/manual workflow builds, tests, dry-runs, deploys and verifies the exact source. Automatic production activation is suspended in this repository baseline. Production remains on landing-page / proinspect-platform / proinspect.systems, unchanged. The reconciliation workflow performs local checks only.
 
 Public marketing pricing remains informational: Residential Outsourced $250/property/month, Co-Living $250/property + $50/room/month, RoomShare $100/room/month, excluding GST. Existing operational policy and accepted agreements remain unchanged. Terms, service allowances, RoomShare listings and checkout remain unapproved.
 
@@ -20,6 +20,12 @@ Preserve the established deep teal, gold and white brand, existing typography, d
 
 ## Verified deployment connection
 
-Cloudflare API read on 15 December: the production Worker has a Workers Builds trigger including only the `landing-page` branch, with a version-upload command. The independent marketing Worker has no Workers Builds trigger; its GitHub Actions deployment is separate. The existing controlled production activation workflow remains main-only and must not be broadened to include this reconciliation. Both health endpoints still serve the two preserved commits. No Cloudflare configuration was changed.
+Cloudflare API read on 15 December: the production Worker has a Workers Builds trigger including only the `landing-page` branch, with a version-upload command. The independent marketing Worker has no Workers Builds trigger; its GitHub Actions deployment is separate. The historical main-only production activation workflow is superseded by the suspended, credential-free workflow. No change to the existing landing-page build trigger or production bindings is part of the cutover.
 
 Initial reconciliation checks: TypeScript, navigation/pricing/prelaunch/Modular boundary tests, the standalone build and the local marketing browser suite passed. Full local regression surfaced seven legacy assertions. The follow-up commit updates those assertions to verify the actual revised public behaviour, preserved operational price and prelaunch routing instead of relaxing acceptance. Full suites must be rerun on the new exact head.
+
+## Sandbox operational connection and review items
+
+The hosted marketing Worker now targets https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev for account access, public leasing feed/photos and explicitly supported operational handoffs. Hosted marketing rejects any other platform origin. Local test connections stay local. The existing sandbox platform has isolated data/storage/queues and authentication; it is not being redeployed or migrated by the marketing workflow. Use synthetic records only. The standalone marketing form stays disabled until a sandbox-only signed enquiry receiver and Turnstile configuration are approved and verified. Do not copy production secrets into sandbox. Payment, guest checkout, invoicing and Connect remain disabled until the existing sandbox-only credentials and exact account are verified; no live charge or customer communication is authorised.
+
+Historical percentage-based Co-Living utility/fee calculations and weekly Residential prices remain source records for review, not the current public offer. New browser tests verify fixed monthly fees, entered household costs, audience pathways and revised agreement disclosures. Historical Modular supplier content remains archived from the public website; the supplier link receives the existing high-contrast dark-band link style. Review legacy operational entitlements, agreements, remaining historic routes and payment activation separately.

@@ -76,7 +76,12 @@ test('the existing unified Worker remains compatible with Contact Us and the ind
   assert.equal(preview.name,'proinspect-website');
   assert.notEqual(preview.vars.APP_ORIGIN,connected.vars.APP_ORIGIN);
   assert.equal(preview.vars.APP_ENV,'staging');
-  assert.equal(preview.vars.PLATFORM_ORIGIN,connected.vars.APP_ORIGIN);
+  const staging=wrangler.env.staging;
+  assert.equal(preview.vars.PLATFORM_ORIGIN,staging.vars.APP_ORIGIN);
+  assert.notEqual(preview.vars.PLATFORM_ORIGIN,connected.vars.APP_ORIGIN);
+  assert.equal(staging.vars.APP_ENV,'staging');
+  assert.equal(staging.vars.STRIPE_PAYMENTS_ENABLED,'false');
+  assert.notEqual(staging.d1_databases[0].database_name,connected.d1_databases[0].database_name);
   assert.ok(!preview.d1_databases&&!preview.r2_buckets&&!preview.queues&&!preview.durable_objects);
   assert.ok(!preview.route&&!preview.routes);
   assert.equal(preview.vars.PCR_LAUNCH_ENABLED,'false');

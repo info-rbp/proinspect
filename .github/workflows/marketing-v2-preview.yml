@@ -1,7 +1,8 @@
 name: Independent marketing V2 preview acceptance
 on:
   push:
-    branches: [fix/marketing-v2-acceptance]
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -9,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
-    if: github.repository == 'info-rbp/proinspect' && github.ref == 'refs/heads/fix/marketing-v2-acceptance'
+    if: github.repository == 'info-rbp/proinspect' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:

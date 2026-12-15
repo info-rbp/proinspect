@@ -1,6 +1,6 @@
 import { isWebsiteArchivedPath } from '../../../packages/marketing/website-navigation';
 import { createRequestHandler, RouterContextProvider } from 'react-router';
-import { platformOrigin } from '../app/lib/public-listing-gateway.server';
+import { platformOrigin, HOSTED_MARKETING_ORIGIN, SANDBOX_PLATFORM_ORIGIN } from '../app/lib/public-listing-gateway.server';
 import { shouldIndexPublicPage } from '../../platform/app/lib/public-routes';
 import { runtimeContext } from '../../../packages/database/context';
 
@@ -10,17 +10,23 @@ const handle = createRequestHandler(
 );
 export default {
   async fetch(request: Request, env: Record<string, string>, ctx: ExecutionContext) {
-    if (new URL(request.url).pathname === '/api/health') {
+    const url = new URL(request.url);
+    const hosted=url.origin===HOSTED_MARKETING_ORIGIN;
+    // Fail closed rather than exposing the production backend through an accidental configuration.
+    if(hosted&&(env.APP_ENV!=='staging'||env.PLATFORM_ORIGIN!==SANDBOX_PLATFORM_ORIGIN)){
+      return new Response('Sandbox platform configuration required',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
+    }
+    if (url.pathname === '/api/health') {
       return Response.json({
         ok: true,
         application: 'marketing',
         environment: env.APP_ENV,
         source: env.BUILD_SHA,
+        platformOrigin: env.PLATFORM_ORIGIN,
       });
     }
     const context = new RouterContextProvider();
     context.set(runtimeContext, { env, ctx, nonce: btoa(crypto.randomUUID()) });
-    const url = new URL(request.url);
     if (['GET','HEAD'].includes(request.method) && isWebsiteArchivedPath(url.pathname)) return new Response('Not found',{status:404,headers:{'X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'}});
     // Only allow explicitly known operational GET/HEAD handoffs; do not forward POSTs, tokens, cookies or arbitrary URLs.
     if (['GET','HEAD'].includes(request.method) && ['/client','/signin','/open-home/check-in','/rental-application/recover'].includes(url.pathname)) {

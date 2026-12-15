@@ -78,12 +78,25 @@ test('hosted preview identity, read-only status and production separation',async
  expect(body.application).toBe('marketing');
  expect(body.environment).toBe('staging');
  expect(body.source).toBe(process.env.GITHUB_SHA);
+ expect(body.platformOrigin).toBe('https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev');
+ const isolated=await request.get('https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev/api/health');
+ const sandboxBody=await isolated.json();
+ expect(sandboxBody.application).toBe('platform');
+ expect(sandboxBody.environment).toBe('staging');
+ expect(sandboxBody.bindings.database).toBe(true);
+ for(const path of ['/client','/signin','/open-home/check-in','/rental-application/recover']){
+  const response=await request.get(path,{maxRedirects:0});
+  expect(response.status(),path).toBe(302);
+  expect(new URL(response.headers().location).origin,path).toBe('https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev');
+ }
  expect((await request.get('/robots.txt')).headers()['x-robots-tag']).toContain('noindex');
  expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');
  const contact=await request.get('/contact');
- expect(await contact.text()).toContain('The enquiry service is not configured in this environment');
+ expect(await contact.text()).toContain('Online enquiries are not available on this preview');
  const live=await request.get('https://proinspect.systems/api/health');
- expect((await live.json()).application).toBe('platform');
+ const liveBody=await live.json();
+ expect(liveBody.application).toBe('platform');
+ expect(liveBody.environment).toBe('production');
 });
 
 test('residential launch hides deferred pages and limits visible menus and leasing filters',async({page,request})=>{
@@ -245,7 +258,7 @@ test('standalone header has eight direct landing-page links, logo-only Home navi
  expect(response.status()).toBe(302);
  const destination=new URL(response.headers().location);
  expect(destination.pathname).toBe('/client');
- expect(destination.origin).toBe(process.env.MARKETING_V2_HOSTED==='1'?'https://proinspect.systems':'http://localhost:5173');
+ expect(destination.origin).toBe(process.env.MARKETING_V2_HOSTED==='1'?'https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev':'http://localhost:5173');
 });
 
 test('owner pathways, guide directory and plan-specific calculator links support clear navigation',async({page})=>{

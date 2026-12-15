@@ -4,17 +4,19 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const root=new URL('../../',import.meta.url);
 const worker='proinspect-website';
 const origin='https://proinspect-website.delicate-dream-e4c9.workers.dev';
-const branch='refs/heads/fix/marketing-v2-acceptance';
+const branch='refs/heads/main';
+const sandboxOrigin='https://proinspect-v3-staging.delicate-dream-e4c9.workers.dev';
+const productionOrigin='https://proinspect.systems';
 const action=process.argv[2];
 assert.ok(['build','deploy'].includes(action));
 assert.equal(process.env.GITHUB_REPOSITORY,'info-rbp/proinspect');
 assert.equal(process.env.GITHUB_REF,branch);
-assert.equal(process.env.GITHUB_EVENT_NAME,'push');
+assert.ok(['push','workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME),'Only trusted main pushes or manual releases');
 assert.ok(!process.env.WRANGLER_CI_OVERRIDE_NAME&&!process.env.WRANGLER_CI_MATCH_TAG,'No inherited Worker build override');
 const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 assert.equal(sha,process.env.GITHUB_SHA);
 assert.match(sha,/^[a-f0-9]{40}$/);
-const vars={APP_ENV:'staging',APP_ORIGIN:origin,MARKETING_ORIGIN:origin,PLATFORM_ORIGIN:'https://proinspect.systems',BUILD_SHA:'development',PCR_LAUNCH_ENABLED:'false',PCR_DISCOUNT_REDEMPTION_ENABLED:'false',PCR_SAMPLE_PUBLICATION_ENABLED:'false'};
+const vars={APP_ENV:'staging',APP_ORIGIN:origin,MARKETING_ORIGIN:origin,PLATFORM_ORIGIN:sandboxOrigin,BUILD_SHA:'development',PCR_LAUNCH_ENABLED:'false',PCR_DISCOUNT_REDEMPTION_ENABLED:'false',PCR_SAMPLE_PUBLICATION_ENABLED:'false'};
 function assertPreview(c){
  assert.equal(c.name,worker);
  assert.equal(c.workers_dev,true);
@@ -47,6 +49,16 @@ if(action==='build'){
  run(['--dir','apps/marketing','exec','wrangler','deploy','--config',path.pathname,'--dry-run','--var','BUILD_SHA:'+sha],{CLOUDFLARE_ENV:''});
 }else{
  const path=compiled();
+ // Read-only identity checks before deployment; never send customer data or provider requests.
+ const healthOf=async origin=>{const response=await fetch(origin+'/api/health',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});assert.ok(response.ok);return response.json();};
+ const prodBefore=await healthOf(productionOrigin);
+ const sandboxBefore=await healthOf(sandboxOrigin);
+ assert.equal(prodBefore.application,'platform');
+ assert.equal(prodBefore.environment,'production');
+ assert.match(prodBefore.source,/^[a-f0-9]{40}$/);
+ assert.equal(sandboxBefore.application,'platform');
+ assert.equal(sandboxBefore.environment,'staging');
+ assert.equal(sandboxBefore.bindings?.database,true);
  // The only remote mutation is deployment of the specifically named independent marketing Worker.
  // It has no operational data bindings, no secrets in its configuration, no DNS or custom route.
  assert.ok(process.env.CLOUDFLARE_API_TOKEN,'Preview deployment credential not configured');
@@ -59,7 +71,11 @@ if(action==='build'){
  assert.equal(health?.application,'marketing');
  assert.equal(health?.environment,'staging');
  assert.equal(health?.source,sha);
+ assert.equal(health?.platformOrigin,sandboxOrigin);
+ const prodAfter=await healthOf(productionOrigin);
+ assert.equal(prodAfter.source,prodBefore.source,'Production must remain on its prior source');
+ assert.equal(prodAfter.environment,'production');
  mkdirSync(new URL('artifacts/',root),{recursive:true});
- writeFileSync(new URL('artifacts/marketing-v2-preview-deployment.json',root),JSON.stringify({worker,origin,source:sha,health,productionDomainUnchanged:true},null,2));
+ writeFileSync(new URL('artifacts/marketing-v2-preview-deployment.json',root),JSON.stringify({worker,origin,source:sha,health,sandboxOrigin,productionSource:prodAfter.source,productionDomainUnchanged:true},null,2));
  console.log('Exact-source preview deployed and responding: '+origin);
 }

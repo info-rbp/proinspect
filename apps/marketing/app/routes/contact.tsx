@@ -9,6 +9,7 @@ import { Field } from '../../../../packages/ui/components';
 import { Turnstile } from '../../../../packages/ui/Turnstile';
 import { seo } from '../lib/seo';
 import { EditorialHero } from '../components/editorial';
+import { HOSTED_MARKETING_ORIGIN } from '../lib/public-listing-gateway.server';
 export const meta=()=>seo('Contact ProInspect — Property Inspections & Support in WA','Talk to ProInspect about Residential property inspections, maintenance attendance and portfolio support in Western Australia.','/contact');
 export function loader({request,context}:LoaderFunctionArgs) {
  const env=context.get(runtimeContext).env as Record<string,string>;
@@ -31,7 +32,7 @@ export function loader({request,context}:LoaderFunctionArgs) {
  };
  const initialMessage=topics[requestedTopic]??(requestedTopic?'I would like to discuss '+requestedTopic.slice(0,150)+'.':'');
  return data({requestKey:crypto.randomUUID(),serviceId:SERVICES.some(s=>s.id===requested&&s.sectors.includes('residential'))?requested:'',initialMessage,
- requestedTopic,siteKey:env.MARKETING_TURNSTILE_SITE_KEY,ready:Boolean(env.ENQUIRY_GATEWAY_SECRET&&(env.APP_ENV==='local'||env.MARKETING_TURNSTILE_SITE_KEY)),local:env.APP_ENV==='local'},
+ requestedTopic,siteKey:env.MARKETING_TURNSTILE_SITE_KEY,ready:url.origin!==HOSTED_MARKETING_ORIGIN&&Boolean(env.ENQUIRY_GATEWAY_SECRET&&(env.APP_ENV==='local'||env.MARKETING_TURNSTILE_SITE_KEY)),local:env.APP_ENV==='local'},
  {headers:{'Cache-Control':'no-store'}});
 }
 /** Shared submission path for both the original marketing build and the unified Worker. */
@@ -40,6 +41,7 @@ export async function submitContact({request,context}:ActionFunctionArgs,
  const env=context.get(runtimeContext).env as Record<string,string>;
  const fail=(message:string,status=422,fields:Record<string,string[]|undefined>={})=>data({error:message,fields,attempt:crypto.randomUUID()},{status,headers:{'Cache-Control':'no-store'}});
  const url=new URL(request.url),local=env.APP_ENV==='local'&&['localhost','127.0.0.1','[::1]'].includes(url.hostname);
+ if(url.origin===HOSTED_MARKETING_ORIGIN)return fail('Sandbox enquiry submission is not yet enabled.',503);
  if(request.headers.get('Origin')!==(local?url.origin:env.APP_ORIGIN))return fail('Reload the contact page before submitting.',403);
  if(!env.ENQUIRY_GATEWAY_SECRET||env.ENQUIRY_GATEWAY_SECRET.length<32)return fail('The enquiry service is not configured yet.',503);
  if(Number(request.headers.get('Content-Length')??0)>20000)return fail('Your enquiry is too large.',413);
@@ -78,7 +80,7 @@ export default function Contact() {
    <article className="panel mkt-contact-form-panel">
     {result?.reference?<div role="status" className="stack"><h2>Your enquiry has been received.</h2><p>Reference <strong>{result.reference}</strong></p><p>ProInspect will review your requirements and contact you using the details supplied. This is not a confirmed booking or an account registration.</p><Link className="button" to="/services">Explore services</Link></div>:<>
     <p className="eyebrow">Start a conversation</p><h2>How can we help?</h2><p>Share a little about the property and the support you need.</p><p className="small">Use general property information only. Do not include keys, access codes, confidential evidence or sensitive tenant information.</p>
-    {!settings.ready&&<p role="status">Online enquiries are not available on this preview. Please do not enter personal information here. For an enquiry about your property, email <a href="mailto:info@proinspect.systems">info@proinspect.systems</a>.</p>}
+    {!settings.ready&&<p role="status">Online enquiries are not available on this preview. Use synthetic information for testing; do not enter real customer or property information.</p>}
     <Form method="post" reloadDocument className="form" aria-label="Property enquiry">
       <input type="hidden" name="requestKey" value={requestKey}/>
       <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>

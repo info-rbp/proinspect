@@ -30,13 +30,16 @@ import '../../../packages/ui/rental-print.css';
 import '../../../packages/ui/open-home.css';
 import { V2LandingLinks } from './components/v2-landing-links';
 import { MarketingHeader, MarketingFooter } from './components/site-chrome';
+import { platformOrigin } from './lib/public-listing-gateway.server';
 export function loader({ request, context }: LoaderFunctionArgs) {
   const env = context.get(runtimeContext).env as Record<string, string>;
   const path = new URL(request.url).pathname.replace(/\.data$/, '').replace(/\/$/, '');
   if (['GET','HEAD'].includes(request.method) && isWebsiteArchivedPath(path)) throw new Response('Not found',{status:404});
   const editorialPreview = env.APP_ENV !== 'production' && ['GET','HEAD'].includes(request.method) && (v2EditorialPath(path)||v2LaunchReviewPath(path));
   const retired = editorialPreview ? null : residentialPublicResponse(request); if (retired) throw retired;
-  return { appOrigin: env.PLATFORM_ORIGIN || 'https://app.proinspect.systems', preview: env.APP_ENV !== 'production' };
+  const target=platformOrigin(env.PLATFORM_ORIGIN,request.url);
+  if(!target)throw new Response('Sandbox platform configuration required',{status:503});
+  return { appOrigin: target.origin, preview: env.APP_ENV !== 'production' };
 }
 export function Layout({ children }: { children: React.ReactNode }) {
   return (

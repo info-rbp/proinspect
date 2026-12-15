@@ -1,3 +1,5 @@
+> **Superseded deployment policy — retained for historical review.** Owner decision on 15 December 2026: main is reserved for the standalone marketing sandbox deployment, not production activation. The automated production activation workflow is suspended, with no production credentials. The existing production landing-page Worker and trigger remain unchanged. A separate approved production release process is required before any new activation. See [current Cloudflare baseline](CURRENT_CLOUDFLARE_BASELINE.md).
+
 # Controlled production releases
 
 Owner-approved release architecture for the existing `proinspect-platform` Worker and `https://proinspect.systems`. Cloudflare Workers Builds retains its existing main-only version upload. GitHub's Controlled production release workflow activates an uploaded version only after independently checking the current main commit, current production version, entire diff from the live source, and completed exact-main-source acceptance runs.

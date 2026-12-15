@@ -94,3 +94,21 @@ test('accommodation projections use fixed fees independent of occupancy and dedu
  assert.equal(websiteIncome({...example,occupancyPercent:0,parkingWeeklyCents:0}).fee.annualInc,726000);
  assert.throws(()=>websiteIncome({...example,occupancyPercent:101}),RangeError);
 });
+
+import { readFileSync } from 'node:fs';
+import { platformOrigin, HOSTED_MARKETING_ORIGIN, SANDBOX_PLATFORM_ORIGIN } from '../apps/marketing/app/lib/public-listing-gateway.server.ts';
+test('main deploys only the isolated website and hosted operational links reject production and foreign targets',()=>{
+ const config=JSON.parse(readFileSync('apps/marketing/wrangler.jsonc','utf8')).env['website-preview'];
+ assert.equal(config.name,'proinspect-website');
+ assert.equal(config.vars.APP_ORIGIN,HOSTED_MARKETING_ORIGIN);
+ assert.equal(config.vars.PLATFORM_ORIGIN,SANDBOX_PLATFORM_ORIGIN);
+ assert.equal(platformOrigin(SANDBOX_PLATFORM_ORIGIN,HOSTED_MARKETING_ORIGIN+'/client')?.origin,SANDBOX_PLATFORM_ORIGIN);
+ for(const unsafe of ['https://proinspect.systems','https://app.proinspect.systems','https://example.com',HOSTED_MARKETING_ORIGIN,SANDBOX_PLATFORM_ORIGIN+'/private'])assert.equal(platformOrigin(unsafe,HOSTED_MARKETING_ORIGIN+'/client'),null,unsafe);
+ assert.equal(platformOrigin('http://localhost:5173','http://localhost:5174/')?.origin,'http://localhost:5173');
+ const workflow=readFileSync('.github/workflows/marketing-v2-preview.yml','utf8');
+ assert.match(workflow,/branches: \[main\]/);
+ assert.match(workflow,/refs\/heads\/main/);
+ assert.doesNotMatch(workflow,/fix\/marketing-v2-acceptance/);
+ const production=readFileSync('.github/workflows/production-release.yml','utf8');
+ assert.doesNotMatch(production,/workflow_run:|secrets\.|production-release\.mjs/);
+});

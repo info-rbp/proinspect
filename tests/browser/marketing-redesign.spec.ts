@@ -2,11 +2,14 @@ import { expect, test } from '@playwright/test';
 test('homepage presents a high-level overview and Contact Us entry',async({page})=>{
  await page.goto('/');
  await expect(page.getByRole('heading',{level:1})).toContainText('Built Around You.');
- await expect(page.locator('.pi-home-service-card')).toHaveCount(7);
- await expect(page.locator('.pi-home-service-card img')).toHaveCount(7);
+ await expect(page.locator('.pi-website-banner')).toHaveCount(5);
+ await expect(page.locator('.pi-website-banner img')).toHaveCount(5);
+ const pathways=page.getByRole('navigation',{name:'Choose property support'});
+ await expect(pathways.getByRole('link')).toHaveCount(3);
+ await expect(pathways.getByRole('link',{name:/I live in the home I want to share/})).toHaveAttribute('href','/roomshare');
+ await expect(page.locator('#home-subscriptions .pi-plan-card')).toHaveCount(3);
  await expect(page.locator('.pi-editorial-copy').getByRole('link',{name:'Contact Us'})).toHaveAttribute('href','/contact');
- const firstService=page.locator('.pi-property-card').first().getByRole('link',{name:'Explore Our Residential Solutions',exact:true});
- await expect(firstService).toHaveAttribute('href','/residential');
+ await expect(page.locator('#home-residential').getByRole('link',{name:'Explore Residential',exact:false})).toHaveAttribute('href','/residential');
 });
 test('public header and simplified footer expose the rebuild navigation at desktop width',async({page})=>{
  await page.setViewportSize({width:1600,height:900});
