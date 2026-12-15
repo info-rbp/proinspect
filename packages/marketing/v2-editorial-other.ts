@@ -142,7 +142,7 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     ],
     "outcome": "An understandable utility-cost and responsibility record.",
     "prepare": "Provide recent utility records, connection details and the proposed occupancy arrangement.",
-    "boundary": "The existing proposal describes an annual allowance of 25% of management fees collected excluding GST for eligible utility expenditure; actual agreement and reconciliation govern."
+    "boundary": "The new fixed subscription covers coordination; the owner funds utilities. Exact responsibilities are agreed before engagement."
   },
   "4.6.1.3": {
     "lead": "Maintain the presentation of communal living areas through an agreed ordinary cleaning schedule.",
@@ -406,7 +406,7 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     ],
     "outcome": "A property-specific proposal for review before engagement.",
     "prepare": "Bring property details, desired use and investment objectives.",
-    "boundary": "Existing Co-Living proposals remain subject to property-specific assessment; no new entitlement is activated."
+    "boundary": "Co-Living subscriptions remain subject to property suitability and agreed terms; no entitlement is activated."
   },
   "4.8.1": {
     "lead": "The proposed Co-Living offer begins with a residential property discussion and assessment, then progresses through a reviewed establishment scope and operating arrangement.",
@@ -439,7 +439,7 @@ export const OTHER_V2_EDITORIAL: Record<string,V2Editorial> = {
     ],
     "outcome": "A transparent cost and fee proposal for the assessed property.",
     "prepare": "Bring utility and maintenance costs, property plans and intended use.",
-    "boundary": "The existing Co-Living pricing guidance describes a proposed 25% plus GST management fee; it is not a confirmed universal rate."
+    "boundary": "The new Co-Living subscription is $275 including GST per property plus $55 including GST per managed room per month ($250 + $50 excluding GST). Operating expenses are separate."
   },
   "4.8.4": {
     "lead": "Assess whether a property is suitable for the intended shared-space arrangement before committing to establishment or marketing.",

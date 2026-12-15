@@ -1,4 +1,4 @@
-/** Public Co-Living marketing copy and illustrative financial arithmetic.
+/** Public Co-Living marketing copy. The legacy projection below is retained only for compatibility with historical illustration tests; the current independent website uses website-plans.ts.
  * Site-specific offerings are proposed until authority and agreements are confirmed.
  * Never use these public projections to bill, collect rent or approve a tenancy.
  */
@@ -6,8 +6,8 @@ export const CO_LIVING_BANNERS=[
   {slug:'overview',title:'Co-Living Overview',description:'Discover how a suitable residential property can be prepared for furnished, room-by-room living with a coordinated operating programme.',href:'/co-living#overview',action:'Discover Co-Living',image:'co-living'},
   {slug:'how-it-works',title:'How Co-Living Works',description:'Follow the six clear steps from your first enquiry and site visit to proposal, property establishment, advertising and resident move-in.',href:'/co-living/how-it-works',action:'Explore the Process',image:'residential'},
   {slug:'property-setup',title:'Property Setup & Furnishing',description:'Understand private-room furniture, shared facilities, inspections, approved works and the owner-funded establishment budget.',href:'/co-living/property-setup',action:'Explore Property Setup',image:'leasing'},
-  {slug:'inclusions',title:'What Is Included',description:'See which inspections, resident services, internet, utilities and fortnightly common-area cleaning ProInspect proposes to coordinate and fund.',href:'/co-living/inclusions',action:'View Service Inclusions',image:'maintenance'},
-  {slug:'pricing',title:'Pricing & Owner Returns',description:'Understand the proposed 25% + GST management fee, annual utility allowance, owner expenses and financial outcome at different occupancy levels.',href:'/co-living/pricing',action:'Explore Pricing & Returns',image:'residential'},
+  {slug:'inclusions',title:'What Is Included',description:'See which inspections, resident services and household coordination activities are included and which expenses remain owner-funded.',href:'/co-living/inclusions',action:'View Service Inclusions',image:'maintenance'},
+  {slug:'pricing',title:'Pricing & Owner Returns',description:'Understand the fixed monthly property and room subscription, owner expenses and financial outcomes at different occupancy levels.',href:'/co-living/pricing',action:'Explore Pricing & Returns',image:'residential'},
   {slug:'example-property',title:'Example Co-Living Property',description:'Review an illustrative six-bedroom rental mix, furnishing budget and income comparison. All conversions and rental outcomes are subject to assessment.',href:'/co-living/example-property',action:'View Property Example',image:'co-living'},
 ] as const;
 export type CoLivingGuideSlug=Exclude<(typeof CO_LIVING_BANNERS)[number]['slug'],'overview'>;
@@ -25,9 +25,9 @@ export const CO_LIVING_INCLUSIONS=[
  {service:'Rent administration',proinspect:'Proposed collection, reconciliation and disbursement coordination under an approved compliant arrangement.',owner:'Maintain agreed payment authority; no live direct-debit service is claimed.'},
  {service:'Resident management',proinspect:'Ordinary resident communication, shared-house issues, move-in and move-out coordination.',owner:'Retain decisions reserved by law or agreement.'},
  {service:'Condition records and inspections',proinspect:'Incoming PCR and inventory for each tenanted room; quarterly routine inspections and agreed exit records, with lawful access.',owner:'Provide lawful instructions and property access as required.'},
- {service:'Electricity, gas and water consumption',proinspect:'Fund eligible utility expenditure up to 25% of management fees collected excluding GST, calculated annually.',owner:'Reimburse the verified eligible utility costs above the annual allowance.'},
- {service:'Internet',proinspect:'Arrange and fund the agreed internet plan appropriate for the premises.',owner:'Any agreed infrastructure improvements or capital upgrades.'},
- {service:'Fortnightly common-area cleaning',proinspect:'Arrange and fund agreed fortnightly common-area cleaning and standard communal cleaning consumables.',owner:'Extra or specialist cleans outside the agreed scope, where authorised.'},
+ {service:'Electricity, gas and water consumption',proinspect:'Coordinate agreed utility arrangements and maintain operational records.',owner:'Fund electricity, gas and water consumption.'},
+ {service:'Internet',proinspect:'Coordinate the agreed internet plan appropriate for the premises.',owner:'Fund internet charges and approved infrastructure or capital upgrades.'},
+ {service:'Common-area cleaning',proinspect:'Coordinate agreed common-area cleaning and communal cleaning consumables.',owner:'Fund cleaning services, consumables and any approved extra or specialist cleans.'},
  {service:'Maintenance coordination',proinspect:'Record requests, obtain quotes and coordinate approved contractors and follow-up.',owner:'Approve quotes and pay property maintenance and repair costs.'},
  {service:'Furniture and appliances',proinspect:'Coordinate approved procurement, inventory, warranty records and claims.',owner:'Fund initial furnishings and owner-responsible replacements.'},
  {service:'Property ownership costs',proinspect:'Provide service invoices, receipts and transaction-level operational records.',owner:'Insurance, council rates, statutory charges, finance, tax accounting and other ownership expenditure.'},

@@ -2,11 +2,7 @@ import { Link } from 'react-router';
 import { useId, type ReactNode } from 'react';
 import { BrandImage, type BrandImageKey } from './brand-image';
 import { MarketingFaq } from './page-patterns';
-import {
-  PLAN_TERM,
-  PLAN_SCOPE,
-  RESIDENTIAL_BILLING_UNIT,
-} from '../../../../packages/marketing/public-facts';
+import { PlanPrice, WebsitePlanDisclosure } from './website-plans';
 
 const paths = {
   home: 'M3 11 12 3l9 8M5 10v11h14V10M9 21v-7h6v7',
@@ -166,29 +162,26 @@ export function SubscriptionFeature({
         {kind === 'commercial'
           ? 'The Commercial Property Support Subscription is a concept under development. Pricing, inclusions and availability are not finalised; contact us to discuss your requirements.'
           : kind === 'co-spaces'
-            ? 'Co-Living support is agreed for the individual property. Review the existing Co-Living information; no new subscription pricing or inclusions are established.'
-            : 'Review the existing Residential subscription information. Scope and availability remain subject to the applicable approved terms.'}
+            ? 'Explore fixed monthly Co-Living support, subject to suitability and an agreed service schedule.'
+            : 'Explore Residential Outsourced, with predictable monthly pricing and clearly agreed service inclusions.'}
       </p>
       {(kind === 'residential' || kind === 'maintenance') && (
         <div className="pi-subscription-terms">
-          <h3>Existing Residential All Inclusive Subscription</h3>
-          <p>{RESIDENTIAL_BILLING_UNIT}</p>
-          <p>
-            {PLAN_TERM} {PLAN_SCOPE}
-          </p>
+          <h3>Residential Outsourced Subscription</h3>
+          <PlanPrice id="residential-outsourced"/><WebsitePlanDisclosure/>
         </div>
       )}
       <p>
         Making an enquiry does not activate a paid subscription. Scope, availability and terms
         must be agreed before any paid arrangement begins.
       </p>
-      <Link className="button secondary" to={kind === 'co-spaces' ? '/co-living/inclusions' : '/residential/subscriptions'}>
-        {kind === 'co-spaces' ? 'Explore Co-Living inclusions' : 'Explore Residential subscription information'} <span aria-hidden="true">→</span>
+      <Link className="button secondary" to={kind === 'co-spaces' ? '/co-living/inclusions' : '/subscriptions/residential-outsourced'}>
+        {kind === 'co-spaces' ? 'Explore Co-Living inclusions' : 'Explore Residential Outsourced'} <span aria-hidden="true">→</span>
       </Link>
       {(kind === 'residential' || kind === 'maintenance') && (
         <p>
-          <Link className="pi-inline-link" to="/residential/subscriptions">
-            Existing Residential pricing and terms <span aria-hidden="true">↗</span>
+          <Link className="pi-inline-link" to="/subscriptions/residential-outsourced">
+            Residential Outsourced pricing and terms <span aria-hidden="true">↗</span>
           </Link>
         </p>
       )}
