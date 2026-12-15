@@ -30,13 +30,13 @@ const landings: Record<string, Landing> = {
   },
   'co-spaces': {
     label: 'Co-Spaces',
-    title: 'Support for shared living and working.',
-    intro: 'Explore Co-Living and Co-Working within Co-Spaces, with information for property owners, operators and residents.',
+    title: 'Support for shared residential living.',
+    intro: 'Explore Co-Living within Co-Spaces, with information for property owners, operators and residents.',
     image: 'co-living',
     heading: 'Explore Co-Spaces.',
     resources: [
       { title: 'Co-Living', description: 'Discover the existing Co-Living programme and shared accommodation information.', href: '/co-living', action: 'Explore Co-Living' },
-      { title: 'Co-Working', description: 'Explore the dedicated Co-Working section.', href: '/co-spaces/co-working', action: 'Explore Co-Working' },
+
       { title: 'Property setup', description: 'Review the existing guidance on preparing a property, furnishings and shared facilities.', href: '/co-living/property-setup', action: 'Explore property setup' },
       { title: 'Tenants and residents', description: 'Find information for renters and residents, including the appropriate account access pathway.', href: '/tenants', action: 'Tenant information' },
     ],

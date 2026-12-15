@@ -13,7 +13,8 @@ export const meta=()=>seo('Contact ProInspect — Property Inspections & Support
 export function loader({request,context}:LoaderFunctionArgs) {
  const env=context.get(runtimeContext).env as Record<string,string>;
  const url=new URL(request.url),requested=url.searchParams.get('service')??'';
- const requestedTopic=url.searchParams.get('topic')??'';
+ const rawTopic=url.searchParams.get('topic')??'';
+ const requestedTopic=rawTopic==='co-space-discovery-call'?'co-living-discovery-call':rawTopic;
  const topics:Record<string,string>={
   'open-homes':'I would like to discuss scheduled Open Home support for my Residential property.',
   'private-viewings':'I would like to discuss a private property viewing and availability.',
@@ -23,10 +24,13 @@ export function loader({request,context}:LoaderFunctionArgs) {
   'vacate':'I would like to discuss vacate support and outgoing property inspection arrangements.',
   'bond':'I would like to discuss bond-related records and administrative support.',
   'bond-disputes':'I would like to discuss the factual records needed for a bond-related enquiry.',
+  'co-living-discovery-call':'I would like to request a Co-Living discovery call about my residential property.',
+  'roomshare':'I live in my home and would like to discuss offering spare bedrooms through RoomShare, household suitability and the accommodation support subscription.',
+  'subscription':'I would like to discuss the fixed monthly ProInspect subscription plans and agreed inclusions.',
   'co-living':'I own or represent a residential property and would like to discuss a Co-Living suitability assessment, potential furnishing and the proposed operating arrangement.'
  };
  const initialMessage=topics[requestedTopic]??(requestedTopic?'I would like to discuss '+requestedTopic.slice(0,150)+'.':'');
- return data({requestKey:crypto.randomUUID(),serviceId:SERVICES.some(s=>s.id===requested)?requested:'',initialMessage,
+ return data({requestKey:crypto.randomUUID(),serviceId:SERVICES.some(s=>s.id===requested&&s.sectors.includes('residential'))?requested:'',initialMessage,
  requestedTopic,siteKey:env.MARKETING_TURNSTILE_SITE_KEY,ready:Boolean(env.ENQUIRY_GATEWAY_SECRET&&(env.APP_ENV==='local'||env.MARKETING_TURNSTILE_SITE_KEY)),local:env.APP_ENV==='local'},
  {headers:{'Cache-Control':'no-store'}});
 }
@@ -42,9 +46,10 @@ export async function submitContact({request,context}:ActionFunctionArgs,
  const raw=await request.text();if(new TextEncoder().encode(raw).byteLength>20000)return fail('Your enquiry is too large.',413);
  const form=new URLSearchParams(raw);
  if(form.get('website'))return fail('Please submit the form directly.',422);
- const category=form.get('category')||undefined;
+ const roomshare=form.get('category')==='roomshare';
+ const category=roomshare?'other':form.get('category')||undefined;
  const kind=category?(['service','strata','other'].includes(String(category))?category:'portfolio'):form.get('kind');
- const parsed=enquirySchema.safeParse({...Object.fromEntries(form),kind,category,serviceId:form.get('serviceId')||undefined,consent:form.get('consent')==='yes'});
+ const parsed=enquirySchema.safeParse({...Object.fromEntries(form),kind,category,...(roomshare?{message:('RoomShare enquiry: '+String(form.get('message')??'')).slice(0,4000)}:{}),serviceId:form.get('serviceId')||undefined,consent:form.get('consent')==='yes'});
  if(!parsed.success)return fail('Check the highlighted fields.',422,parsed.error.flatten().fieldErrors);
  const target=env.PLATFORM_ORIGIN||env.APP_ORIGIN||'http://localhost:5173',host=new URL(target);
  if(!local&&host.protocol!=='https:')return fail('The enquiry service is not configured yet.',503);
@@ -68,7 +73,7 @@ export default function Contact() {
  const field=(name:string)=>({'aria-invalid':!!result?.fields?.[name],'aria-describedby':result?.fields?.[name]?`${name}-error`:undefined});
  const error=(name:string)=>result?.fields?.[name]?.length?<p className="error-text" id={`${name}-error`}>{result.fields[name].join(' ')}</p>:null;
  return <>
-  <EditorialHero eyebrow="Contact" title="Let’s talk about your property." intro="Need an inspection, maintenance support or help with a Residential property? Tell us what you need and we will confirm the appropriate next step." image="maintenance" />
+  <EditorialHero eyebrow="Contact" title="Let’s talk about your property." intro="Tell us about your residential rental, Co-Living property, RoomShare, leasing, maintenance or subscription enquiry. We will confirm the appropriate next step." image="maintenance" />
   <section className="section mkt-section mkt-contact-section"><div className="site-container contact-grid mkt-contact-grid">
    <article className="panel mkt-contact-form-panel">
     {result?.reference?<div role="status" className="stack"><h2>Your enquiry has been received.</h2><p>Reference <strong>{result.reference}</strong></p><p>ProInspect will review your requirements and contact you using the details supplied. This is not a confirmed booking or an account registration.</p><Link className="button" to="/services">Explore services</Link></div>:<>
@@ -80,7 +85,7 @@ export default function Contact() {
       <Field label="Your name" name="name"><input name="name" required minLength={2} maxLength={100} autoComplete="name" {...field('name')}/></Field>{error('name')}
       <Field label="Email address" name="email"><input name="email" required type="email" maxLength={254} autoComplete="email" {...field('email')}/></Field>{error('email')}
       <div className="grid-2"><Field label="Phone (optional)" name="phone"><input name="phone" maxLength={40} type="tel" autoComplete="tel"/></Field><Field label="Organisation (optional)" name="organisation"><input name="organisation" maxLength={180} autoComplete="organization"/></Field></div>
-      <Field label="What would you like to discuss?" name="category"><select name="category" defaultValue={settings.serviceId?'service':settings.requestedTopic==='co-living'?'co-living':'portfolio'}><option value="service">An individual property service</option><option value="portfolio">Portfolio or outsourced operations</option><option value="residential">Residential support</option><option value="co-living">Co-Living support</option><option value="maintenance">Maintenance or property care</option><option value="subscription">Subscription enquiry</option><option value="other">Another requirement</option></select></Field>
+      <Field label="What would you like to discuss?" name="category"><select name="category" aria-label="What would you like to discuss?" defaultValue={settings.serviceId?'service':settings.requestedTopic.startsWith('co-living')?'co-living':settings.requestedTopic==='roomshare'?'roomshare':settings.requestedTopic==='subscription'?'subscription':'portfolio'}><option value="service">An individual property service</option><option value="portfolio">Portfolio or outsourced operations</option><option value="residential">Residential support</option><option value="co-living">Co-Living support</option><option value="roomshare">RoomShare support</option><option value="maintenance">Maintenance or property care</option><option value="subscription">Subscription enquiry</option><option value="other">Another requirement</option></select></Field>
       <Field label="Service (optional)" name="serviceId"><select name="serviceId" defaultValue={settings.serviceId}><option value="">Help me choose</option>{SERVICES.filter(s=>s.sectors.includes('residential')).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>{error('serviceId')}
       <div className="grid-2"><Field label="Suburb or locality (optional)" name="suburb"><input name="suburb" maxLength={100} autoComplete="address-level2"/></Field><Field label="Postcode (optional)" name="postcode"><input name="postcode" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} autoComplete="postal-code" {...field('postcode')}/></Field></div>{error('postcode')}
       <Field label="How can ProInspect help?" name="message"><textarea name="message" required minLength={15} maxLength={4000} rows={6} defaultValue={settings.initialMessage} {...field('message')}/></Field>{error('message')}

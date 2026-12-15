@@ -1,5 +1,4 @@
-import { isModularPublicPath } from '../../../../packages/marketing/modular-release';
-import { V2_PRIMARY, V2_SECONDARY, v2ReviewPath } from '../../../../packages/marketing/public-sitemap-v2';
+import { WEBSITE_PRIMARY, activeWebsiteCategory } from '../../../../packages/marketing/website-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import {
@@ -7,7 +6,7 @@ import {
   SECONDARY_NAVIGATION,
   activePublicCategory,
 } from '../../../../packages/marketing/public-navigation';
-export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin?: string; preview?: boolean }) {
+export function MarketingHeader({ appOrigin = '' }: { appOrigin?: string; preview?: boolean }) {
   const location = useLocation();
   const { pathname } = location;
   const mobileMenu = useRef<HTMLDetailsElement>(null);
@@ -15,10 +14,11 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   const [open, setOpen] = useState<string | null>(null);
 
   const standalone = Boolean(appOrigin);
-  const navItems = standalone ? V2_PRIMARY.map(p=>({label:p.title,href:p.href})) : PUBLIC_NAVIGATION.filter(item=>item.href!=='/contact');
-  const active = activePublicCategory(pathname);
+  const navItems = standalone ? WEBSITE_PRIMARY : PUBLIC_NAVIGATION.filter(item=>item.href!=='/contact');
+  const category=activePublicCategory(pathname);
+  const active = standalone ? activeWebsiteCategory(pathname) : category;
   const current = (href: string) =>
-    pathname.replace(/\/+$/, '') === href ? 'page' : active === href ? 'location' : undefined;
+    (pathname.replace(/\/+$/, '')||'/') === href ? 'page' : active === href ? 'location' : undefined;
   useEffect(() => {
     setOpen(null);
     if (mobileMenu.current) mobileMenu.current.open = false;
@@ -55,7 +55,9 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   }, [open]);
   const items = (mode: string) =>
     navItems.map((item) => {
-      const children = (standalone ? V2_SECONDARY : SECONDARY_NAVIGATION)[item.href]?.filter(p=>!standalone||preview||isModularPublicPath(p.href)||!v2ReviewPath(p.href));
+      // The standalone public website uses landing-page links only. Keep the
+      // shared operational header and its existing secondary navigation intact.
+      const children = standalone ? undefined : SECONDARY_NAVIGATION[item.href];
       const id = mode + '-' + item.href.slice(1) + '-pages';
       return (
         <div
@@ -67,7 +69,10 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
           }}
         >
           <div className="pi-nav-top">
-            <Link to={item.href} aria-current={current(item.href)} onClick={() => setOpen(null)}>
+            <Link to={item.href} aria-current={current(item.href)} onClick={() => {
+              setOpen(null);
+              if (standalone && mobileMenu.current) mobileMenu.current.open = false;
+            }}>
               {item.label}
             </Link>
             {Boolean(children?.length) && (
@@ -116,7 +121,7 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
   return (
     <div className="mkt-header-wrap" ref={header}>
       <div className="site-container">
-        <header className="site-header mkt-site-header">
+        <header className={standalone ? "site-header mkt-site-header pi-website-header" : "site-header mkt-site-header"}>
           <div className="mkt-header-identity">
             <Link
               className="brand mkt-brand"
@@ -127,9 +132,15 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
               ProInspect<span>PROPERTY SERVICES</span>
             </Link>
             <div className="mkt-header-actions">
-              <Link className="button mkt-header-book" to="/contact">
-                Contact Us
-              </Link>
+              {standalone ? (
+                <a className="button mkt-header-book pi-website-account" href="/client">
+                  Sign In / Sign Up
+                </a>
+              ) : (
+                <Link className="button mkt-header-book" to="/contact">
+                  Contact Us
+                </Link>
+              )}
             </div>
           </div>
           <div className="mkt-header-navigation">
@@ -165,11 +176,11 @@ export function MarketingFooter(_props: { appOrigin?: string } = {}) {
               ProInspect<span>PROPERTY SERVICES</span>
             </Link>
             <p>
-              Providing innovative property solutions and practical support across residential and
-              commercial properties, shared spaces and building projects in Western Australia.
+              Providing residential property services, Co-Living, RoomShare, maintenance and leasing support in Western Australia.
             </p>
           </div>
           <nav className="pi-footer-actions" aria-label="Footer navigation">
+            {_props.appOrigin && <><Link to="/residential">Residential</Link><Link to="/co-living">Co-Living</Link><Link to="/roomshare">RoomShare</Link><Link to="/maintenance">Maintenance</Link><Link to="/leasing">Leasing</Link><Link to="/subscriptions">Subscriptions</Link><Link to="/privacy">Privacy</Link><Link to="/subscription-terms">Subscription terms</Link></>}
             <Link to="/help-centre">Help Centre</Link>
             <Link to="/about">About Us</Link>
             <Link to="/contact">Contact Us</Link>

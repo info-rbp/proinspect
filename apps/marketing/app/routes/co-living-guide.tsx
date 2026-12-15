@@ -1,4 +1,6 @@
-import {useState,type ReactNode,type ChangeEvent} from 'react';
+import { WebsiteIncomeCalculator, WebsiteInclusions, WebsitePlanDisclosure, PlanPrice } from '../components/website-plans';
+import { websiteIncome } from '../../../../packages/marketing/website-plans';
+import {type ReactNode} from 'react';
 import {Link,useLoaderData,type LoaderFunctionArgs,type MetaFunction} from 'react-router';
 import {EditorialHero} from '../components/editorial';
 import {BrandImage} from '../components/brand-image';
@@ -6,9 +8,9 @@ import {seo} from '../lib/seo';
 import {
  CO_LIVING_BANNERS,CO_LIVING_GUIDE_SLUGS,CO_LIVING_STAGE_STEPS,
  CO_LIVING_INCLUSIONS,CO_LIVING_EXAMPLE_ROOMS,EXAMPLE_CO_LIVING_ROOM_WEEKLY_CENTS,
- EXAMPLE_CO_LIVING_PARKING_WEEKLY_CENTS,EXAMPLE_TRADITIONAL_WEEKLY_CENTS,
+ EXAMPLE_CO_LIVING_PARKING_WEEKLY_CENTS,
  EXAMPLE_FURNISHING_BUDGET_CENTS,EXAMPLE_POTENTIAL_RESALE_CENTS,
- sampleCoLivingProjection,coLivingProjection,money,type CoLivingGuideSlug,
+ money,type CoLivingGuideSlug,
 } from '../../../../packages/marketing/co-living-hub';
 
 export function loader({params}:LoaderFunctionArgs){
@@ -80,91 +82,15 @@ function PropertySetup(){return <>
    <Link className="button secondary" to="/co-living/example-property">Review the Example Property <span aria-hidden="true">→</span></Link>
   </div>
  </div></section></>;}
-function Inclusions(){return <>
- <section className="mkt-section pi-editorial-section" id="guide-content"><div className="site-container">
-  <div className="pi-section-heading"><p className="eyebrow">Service responsibilities</p><h2>What ProInspect coordinates and what the owner funds.</h2>
-   <p>The proposed Co-Living fee covers a defined ongoing programme. Property ownership and capital costs remain separate and are made clear before engagement.</p></div>
-  <div className="pi-co-living-table-wrap">
-   <table className="pi-co-living-table"><thead><tr><th scope="col">Service</th><th scope="col">ProInspect's proposed role</th><th scope="col">Owner's responsibility</th></tr></thead>
-    <tbody>{CO_LIVING_INCLUSIONS.map(item=><tr key={item.service}><th scope="row">{item.service}</th><td>{item.proinspect}</td><td>{item.owner}</td></tr>)}</tbody>
-   </table>
-  </div>
-  <Note>Regulated leasing, rent, bond and agency functions are only provided through an appropriately authorised arrangement. The website does not activate a collection or management appointment. The final property-specific agreement controls the services and exclusions.</Note>
- </div></section>
- <section className="mkt-section pi-editorial-section pi-neutral"><div className="site-container">
-  <div className="pi-section-heading"><p className="eyebrow">Utility allowance</p><h2>Annual funding linked to the management fees collected.</h2></div>
-  <div className="pi-introduction">
-   <div><p><strong>Allowance = 25% × management fees actually collected, excluding GST.</strong></p>
-    <p>The utility allowance applies to eligible electricity, gas and water consumption over the agreed 12-month period. If supplier costs exceed the annual allowance, the owner reimburses the supported excess.</p></div>
-   <div><p>Internet and standard fortnightly common-area cleaning are funded by ProInspect separately and are not deducted from the utility allowance.</p>
-    <p>Optional resident bedroom cleaning is arranged and charged separately to the resident by agreement. Owner-approved maintenance and replacements remain owner-funded.</p>
-    <Link className="button secondary" to="/co-living/pricing">View the Worked Fee Example <span aria-hidden="true">→</span></Link></div>
-  </div>
-  <div className="pi-co-living-after-feature">
-   <h3>Separately chargeable administration</h3>
-   <p>Proposed bond administration: <strong>$100 + GST per bond</strong>. Permitted tenancy database checks: <strong>$50 + GST per check</strong>. These are proposed owner charges, not automatic resident fees. Conditions and applicable authority must be agreed before services are billed.</p>
-  </div>
- </div></section></>;}
-function Pricing(){
- const [rooms,setRooms]=useState(2050);
- const [parking,setParking]=useState(50);
- const [occupancy,setOccupancy]=useState(95);
- const [ownerCosts,setOwnerCosts]=useState(100);
- const [utilities,setUtilities]=useState(6834.08);
- const calc=coLivingProjection({
-  roomWeeklyCents:Math.round(rooms*100),parkingWeeklyCents:Math.round(parking*100),
-  occupancyPercent:occupancy,ownerCostsWeeklyCents:Math.round(ownerCosts*100),
-  actualAnnualUtilityCents:Math.round(utilities*100),
- });
- const traditionalAnnual=EXAMPLE_TRADITIONAL_WEEKLY_CENTS*52;
- const num=(value:number,set:(value:number)=>void,max:number)=>(e:ChangeEvent<HTMLInputElement>)=>{
-  const value=Number(e.target.value);set(Number.isFinite(value)?Math.min(max,Math.max(0,value)):0);
- };
- return <>
- <section className="mkt-section pi-editorial-section" id="guide-content"><div className="site-container pi-introduction">
-   <div><p className="eyebrow">Proposed ongoing management fee</p><h2>25% + GST of gross rent collected.</h2>
-     <p>The fee is calculated on actually collected eligible room and car-bay rental income, not the maximum potential rent of vacant bedrooms.</p></div>
-   <div><p>ProInspect's annual electricity, gas and water allowance equals <strong>25% of the management fees it collects excluding GST</strong>. It is not 25% of the owner's rental income. Eligible utility expenses above the annual allowance are reimbursable by the owner.</p>
-   <p>Furnishing, approved maintenance, rates, insurance, statutory costs, tax and other property expenses are not funded by the management fee unless specifically agreed.</p></div>
-  </div></section>
- <section className="mkt-section pi-editorial-section pi-neutral"><div className="site-container">
-  <div className="pi-section-heading"><p className="eyebrow">Explore the numbers</p><h2>Illustrative Co-Living owner income calculator.</h2>
-   <p>Adjust the assumptions. The figures are planning illustrations and cannot replace a site assessment, rental appraisal, approved budget or financial advice.</p></div>
-  <div className="pi-co-living-calculator">
-   <div className="pi-co-living-inputs">
-    <label>Combined room rent at full occupancy ($/week)<input inputMode="decimal" type="number" min="0" max="50000" step="10" value={rooms} onChange={num(rooms,setRooms,50000)}/></label>
-    <label>Parking rent ($/week)<input inputMode="decimal" type="number" min="0" max="1000" step="5" value={parking} onChange={num(parking,setParking,1000)}/></label>
-    <label>Room occupancy assumption (%)<input type="range" min="0" max="100" step="5" value={occupancy} onChange={e=>setOccupancy(Number(e.target.value))}/>
-      <strong>{occupancy}%</strong></label>
-    <label>Estimated additional owner operating costs ($/week)<input inputMode="decimal" type="number" min="0" max="10000" step="10" value={ownerCosts} onChange={num(ownerCosts,setOwnerCosts,10000)}/></label>
-    <label>Eligible annual utility expenses ($)<input inputMode="decimal" type="number" min="0" max="100000" step="50" value={utilities} onChange={num(utilities,setUtilities,100000)}/></label>
-   </div>
-   <div className="pi-co-living-results" aria-live="polite">
-    <div><span>Gross rent collected (annualised)</span><strong>{money(calc.grossAnnualCents)}</strong></div>
-    <div><span>Management fee (ex GST)</span><strong>{money(calc.managementAnnualExGstCents)}</strong></div>
-    <div><span>GST on management fee</span><strong>{money(calc.managementGstAnnualCents)}</strong></div>
-    <div><span>Owner after management charges</span><strong>{money(calc.ownerAnnualAfterFeesCents)}</strong></div>
-    <div><span>ProInspect annual utility allowance</span><strong>{money(calc.annualUtilityAllowanceCents)}</strong></div>
-    <div><span>Owner reimburses eligible utility excess</span><strong>{money(calc.utilityOverageCents)}</strong></div>
-    <div className="pi-co-living-result-main"><span>Owner after selected modelled expenses</span><strong>{money(calc.ownerAnnualAfterModelledCostsCents)}</strong></div>
-   </div>
-  </div>
-  <Note>The selected operating-cost input covers only the additional owner expenses you enter, such as maintenance reserves; it does not automatically include rates, insurance, finance, tax, approvals or the establishment investment. The utility overage is calculated separately. Monthly payouts and actual cashflow timing are not modelled.</Note>
-  <p>For context, the earlier illustrative traditional whole-property rent was {money(EXAMPLE_TRADITIONAL_WEEKLY_CENTS)} per week ({money(traditionalAnnual)} annually) <strong>before</strong> conventional management and ownership expenses. Compare net income on a like-for-like basis before making an investment decision.</p>
- </div></section>
- <section className="mkt-section pi-editorial-section"><div className="site-container pi-introduction">
-  <div><p className="eyebrow">A transparent arrangement</p><h2>Know the exclusions before you approve.</h2></div>
-  <div><p>Initial furnishings and any conversion works are paid by the owner through an approved establishment budget. There is no universal fixed setup cost shown here.</p>
-   <p>Proposed separate owner charges are $100 + GST for bond administration per bond and $50 + GST for an authorised tenancy database check per check. Private bedroom cleaning is optional and separately priced for residents.</p>
-   <p>Rent collection, landlord disbursements and regulated leasing functions require approved authority and compliant arrangements before they can operate. No payment is collected through this public calculator.</p>
-   <Link className="button secondary" to="/co-living/example-property">See the Six-Bedroom Illustration <span aria-hidden="true">→</span></Link>
-  </div>
- </div></section>
- </>;
-}
+function Inclusions(){return <><section className="mkt-section pi-editorial-section" id="guide-content"><div className="site-container"><div className="pi-section-heading"><p className="eyebrow">Service responsibilities</p><h2>What ProInspect coordinates and what the owner funds.</h2><p>The fixed monthly Co-Living subscription covers defined property, household and individual room management activities.</p></div><div className="pi-co-living-table-wrap"><table className="pi-co-living-table"><thead><tr><th scope="col">Service</th><th scope="col">ProInspect's proposed role</th><th scope="col">Owner's responsibility</th></tr></thead><tbody>{CO_LIVING_INCLUSIONS.map(item=><tr key={item.service}><th scope="row">{item.service}</th><td>{item.proinspect}</td><td>{item.owner}</td></tr>)}</tbody></table></div><WebsiteInclusions id="co-living"/><WebsitePlanDisclosure/><Link className="button secondary" to="/co-living/pricing">Explore fixed subscription pricing</Link></div></section></>;}
+function Pricing(){return <><section className="mkt-section pi-editorial-section" id="guide-content"><div className="site-container pi-introduction"><div><p className="eyebrow">Fixed monthly subscription</p><h2>One property fee plus each managed room.</h2><PlanPrice id="co-living"/></div><div><p>Actual utilities, internet, cleaning, furnishings, repairs, rates and other expenses are owner-funded. The subscription is not calculated as a share of rent.</p><WebsitePlanDisclosure/></div></div></section><section className="mkt-section pi-editorial-section pi-neutral"><div className="site-container"><h2>Illustrative Co-Living owner income calculator.</h2><WebsiteIncomeCalculator plan="co-living"/><p>Review costs and occupancy on a like-for-like basis. An assessment is required before any proposed room conversion or rental outcome can be relied upon.</p><Link className="button secondary" to="/co-living/example-property">See the Six-Bedroom Illustration</Link></div></section></>;}
 function ExampleProperty(){
- const full=sampleCoLivingProjection(100);
- const ninetyFive=sampleCoLivingProjection(95,10000,683408);
+ const example=(occupancyPercent:number,weeklyOperatingCents=0,annualUtilitiesCents=0)=>{
+  const p=websiteIncome({plan:'co-living',rooms:CO_LIVING_EXAMPLE_ROOMS.length,weeklyRoomRentCents:EXAMPLE_CO_LIVING_ROOM_WEEKLY_CENTS/CO_LIVING_EXAMPLE_ROOMS.length,parkingWeeklyCents:EXAMPLE_CO_LIVING_PARKING_WEEKLY_CENTS,occupancyPercent,weeklyOperatingCents,annualUtilitiesCents});
+  return {grossWeeklyCents:Math.round(p.grossAnnual/52),grossAnnualCents:p.grossAnnual,managementAnnualIncludingGstCents:p.fee.annualInc,ownerAnnualAfterFeesCents:p.afterFees,ownerAnnualAfterModelledCostsCents:p.afterOperating};
+ };
+ const full=example(100);
+ const ninetyFive=example(95,10000,683408);
  const budget=EXAMPLE_FURNISHING_BUDGET_CENTS-EXAMPLE_POTENTIAL_RESALE_CENTS;
  return <>
  <section className="mkt-section pi-editorial-section" id="guide-content"><div className="site-container">
@@ -192,15 +118,15 @@ function ExampleProperty(){
     <div><span>Potential annual gross rental income</span><strong>{money(full.grossAnnualCents)}</strong></div>
     <div><span>Annual management charge including GST</span><strong>{money(full.managementAnnualIncludingGstCents)}</strong></div>
     <div><span>Potential annual owner income after management</span><strong>{money(full.ownerAnnualAfterFeesCents)}</strong></div>
-    <div><span>Potential annual utility allowance</span><strong>{money(full.annualUtilityAllowanceCents)}</strong></div>
+    <div><span>Utilities, internet and cleaning</span><strong>Owner-funded</strong></div>
   </div>
   <div className="pi-introduction pi-co-living-after-feature">
    <div><h3>Initial property establishment</h3>
     <p>Illustrative furnishings, setup and contingency: <strong>{money(EXAMPLE_FURNISHING_BUDGET_CENTS)}</strong>.</p>
     <p>Hypothetical resale recovery: {money(EXAMPLE_POTENTIAL_RESALE_CENTS)}. Net illustrative furnishing outlay: <strong>{money(budget)}</strong>, excluding approval fees and conversion works.</p></div>
    <div><h3>95% effective room occupancy scenario</h3>
-     <p>Assuming both car bays rented, {money(10000)} weekly additional owner operating costs and {money(683408)} of annual eligible utilities, the example owner income after the management fee, owner reserve and utility overage is <strong>{money(ninetyFive.ownerAnnualAfterModelledCostsCents)} annually</strong>.</p>
-    <p>Excludes rates, insurance, financing, tax, statutory work, the initial furnishing investment and other unmodelled costs. This must not be presented as net investment profit or compared directly with a traditional rental's net return.</p>
+     <p>Assuming both car bays rented, {money(10000)} weekly additional owner operating costs and {money(683408)} of annual utilities, the example owner income after the fixed subscription, owner reserve and full utility expenditure is <strong>{money(ninetyFive.ownerAnnualAfterModelledCostsCents)} annually</strong>.</p>
+    <p>Excludes internet, cleaning, rates, insurance, financing, tax, statutory work, the initial furnishing investment and other unmodelled costs. This must not be presented as net investment profit or compared directly with a traditional rental's net return.</p>
    </div>
   </div>
   <Link className="button secondary" to="/co-living/pricing">Adjust the Financial Assumptions <span aria-hidden="true">→</span></Link>

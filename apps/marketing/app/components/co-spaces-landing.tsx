@@ -6,8 +6,8 @@ export function CoSpacesLanding() {
     <>
       <EditorialHero
         eyebrow="ProInspect Co-Spaces"
-        title="Better Spaces. Better Ways to Live and Work."
-        intro="The way we live and work is evolving. Explore new possibilities for shared residential and commercial environments, built around the people who use them."
+        title="Better Spaces. Better Ways to Live."
+        intro="Explore shared residential accommodation and Co-Living support designed around the people who live there."
         image="co-living"
         primary={{ label: 'Discover our Co-Spaces solutions', to: '#co-spaces-solutions' }}
       />
@@ -18,7 +18,7 @@ export function CoSpacesLanding() {
       >
         <ServiceTiles items={[
           {title:'Co-Living', image:'co-living', copy:'Explore shared residential accommodation, thoughtfully furnished spaces, resident support and coordinated property care within an agreed operating arrangement.', href:'/co-living',action:'Explore Co-Living solutions'},
-          {title:'Co-Working', image:'co-working', copy:'Explore the potential of flexible workspaces and shared facilities. This offering is introductory; detailed scope and availability remain under development.', href:'/co-spaces/co-working',action:'Explore Co-Working solutions'},
+
         ]}/>
       </ServiceSection>
       <ServiceFeature
@@ -47,7 +47,7 @@ export function CoSpacesLanding() {
         <ServiceProcess steps={[
           {title:'Explore suitability',copy:'Discuss the property, proposed use, likely occupants and required permissions.'},
           {title:'Plan the establishment',copy:'Agree the layout, furnishings, shared facilities, budget and responsibilities before any work.'},
-          {title:'Confirm ongoing support',copy:'Define the operating arrangement and authorised communication, care and access pathways. Co-Working remains enquiry-only.'},
+          {title:'Confirm ongoing support',copy:'Define the operating arrangement and authorised communication, care and access pathways.'},
         ]}/>
       </ServiceSection>
       <SubscriptionFeature kind="co-spaces" />
@@ -60,9 +60,6 @@ export function CoSpacesLanding() {
         <div className="actions">
           <Link className="button secondary" to="/leasing?type=co-living">
             Browse Co-Living listings <span aria-hidden="true">→</span>
-          </Link>
-          <Link className="pi-inline-link" to="/leasing?type=co-working">
-            Browse Co-Working listings <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </ServiceSection>

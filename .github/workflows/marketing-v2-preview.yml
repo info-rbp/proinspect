@@ -1,0 +1,57 @@
+name: Independent marketing V2 preview acceptance
+on:
+  push:
+    branches: [fix/marketing-v2-acceptance]
+permissions:
+  contents: read
+concurrency:
+  group: independent-marketing-v2-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.repository == 'info-rbp/proinspect' && github.ref == 'refs/heads/fix/marketing-v2-acceptance'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      WORKERS_CI: '0'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm install --frozen-lockfile
+      - name: Exact-source typecheck and navigation/content register
+        run: |
+          pnpm typecheck
+          node --experimental-strip-types --test tests/rebuild-navigation.test.ts tests/public-marketing-v2.test.ts
+      - name: Build standalone local website
+        run: pnpm --dir apps/marketing build
+      - name: Install Chromium for browser acceptance
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Check every V2 route, alias and canonical destination on the built local website
+        env:
+          MARKETING_V2_BUILT: '1'
+        run: pnpm test:marketing-v2
+      - name: Build and dry-run the isolated preview Worker
+        run: node scripts/deploy/marketing-v2-preview.mjs build
+      - name: Deploy only the independently named preview Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/deploy/marketing-v2-preview.mjs deploy
+      - name: Exact-source hosted acceptance
+        env:
+          MARKETING_V2_HOSTED: '1'
+        run: pnpm test:marketing-v2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marketing-v2-preview-evidence
+          path: |
+            artifacts/marketing-v2*
+            test-results/
+          retention-days: 14

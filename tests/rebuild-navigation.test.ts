@@ -9,11 +9,12 @@ const origin = 'https://proinspect-rebuild.delicate-dream-e4c9.workers.dev';
 test('all eleven top-level menu destinations match the approved order', () => {
   assert.deepEqual(PUBLIC_NAVIGATION.map(x=>[x.label,x.href]), [
     ['Residential','/residential'],['Commercial','/commercial'],['Co-Spaces','/co-spaces'],
-    ['Maintenance','/maintenance'],['Modular','/modular'],['Construction','/construction'],['Tenants','/tenants'],
+    ['Maintenance','/maintenance'],['Construction','/construction'],['Modular','/modular'],['Tenants','/tenants'],
     ['Leasing','/leasing'],['Subscriptions','/subscriptions'],['Information','/information'],
-    ['Sign Up / Sign In','/client'],
+    ['Contact Us','/contact'],
   ]);
-  for (const item of PUBLIC_NAVIGATION.filter(x=>x.href!=='/client')) {
+  assert.equal(PUBLIC_NAVIGATION.at(-1)?.href,'/contact');
+  for (const item of PUBLIC_NAVIGATION) {
     assert.ok(isMarketingStylePath(item.href), item.href);
     assert.equal(shouldIndexPublicPage(item.href,origin,'staging'),false);
     for (const file of ['apps/platform/app/routes.ts','apps/marketing/app/routes.ts'])
@@ -40,11 +41,11 @@ test('new editorial landings remain excluded from indexing until reviewed', () =
     assert.equal(shouldIndexPublicPage(path,'https://proinspect.systems','production'),false);
 });
 
-test('footer contains only the requested support navigation and retains company details', () => {
+test('footer retains company details and links to all standalone service offerings', () => {
   const chrome=readFileSync('apps/marketing/app/components/site-chrome.tsx','utf8').split('export function MarketingFooter')[1];
   assert.ok(chrome);
   const footerLinks=Array.from(chrome.matchAll(/<Link\b[^>]*\bto="([^"]+)"[^>]*>/g),match=>match[1]);
-  assert.deepEqual(footerLinks,['/','/help-centre','/about','/contact']);
+  assert.deepEqual(footerLinks,['/','/residential','/co-living','/roomshare','/maintenance','/leasing','/subscriptions','/privacy','/subscription-terms','/help-centre','/about','/contact']);
   assert.match(chrome,/aria-label="Footer navigation"/);
   assert.match(chrome,/ABN 52 703 550 609/);
   assert.match(chrome,/ACN 703 550 609/);
@@ -59,25 +60,28 @@ test('Co-Working is public editorial content, not a booking or indexed release',
   for(const file of ['apps/platform/app/routes.ts','apps/marketing/app/routes.ts'])
     assert.ok(readFileSync(file,'utf8').includes("route('co-spaces/co-working',"));
   const home=readFileSync('apps/marketing/app/routes/home.tsx','utf8');
-  assert.match(home,/name="subscription-care"/);
+  assert.match(home,/WebsitePlanCards/);
   assert.doesNotMatch(home,/RebuildSubscriptionTiles/);
   assert.match(readFileSync('apps/marketing/app/routes/rebuild-landing.tsx','utf8'),/<RebuildSubscriptionTiles\/>/);
   assert.match(home,/to="\/subscriptions"/);
   assert.doesNotMatch(home,/PlanComparison|EditorialSteps|Have something specific in mind\?/);
 });
 
-test('final home notes preserve the approved title and exact replacement copy', () => {
+test('homepage retains its title, has separate ordered service banners and links to subscription plans',()=>{
   const home=readFileSync('apps/marketing/app/routes/home.tsx','utf8');
-  for(const copy of ["From residential and commercial properties to shared spaces and building projects, ProInspect helps unlock the potential of your property through innovative solutions, practical expertise and support designed around your needs.","Let us help you discover a more connected approach to shared living, with property setup, resident support and ongoing care.","Take the stress out of managing your commercial properties with regular inspections, tenant engagement and responsive support when you need it most.","Transform your commercial property into a co-working space with flexible, tailored workspaces, shared environments and fully managed solutions.","Take the stress out of your construction project and keep it on track with our dedicated construction project management services.","Find your next place with ProInspect. Browse our available homes, discover upcoming open homes and follow the advertised online application process where available."]) assert.ok(home.includes(copy),copy);
+  const banners=['home-introduction','home-residential','home-co-living','home-roomshare','home-maintenance','home-leasing','home-subscriptions'];
+  for(const id of banners)assert.ok(home.includes(id),id);
+  assert.match(home,/serviceBanners\.map/);
+  assert.match(home,/HomeServiceBanner/);
+  assert.match(home,/WebsitePlanCards/);
+  assert.match(home,/Property Solutions/);
   assert.ok(home.includes('eyebrow="ProInspect Property Services"'));
-  assert.ok(home.includes("label: 'Learn More About ProInspect', to: '/about'"));
+  assert.ok(home.includes("label: 'Explore Our Services', to: '#home-residential'"));
   assert.match(home,/name="innovation"/);
-  assert.match(home,/name="subscription-care"/);
-  assert.doesNotMatch(home,/pi-home-connections/);
-  const css=readFileSync('packages/ui/marketing-rebuild-home.css','utf8');
-  assert.match(css,/pi-home-service-banner \.pi-home-stacked-heading\s*\{[^}]*max-width:none/);
+  for(const href of ['/commercial','/co-spaces/co-working','/construction','/modular']) assert.ok(!home.includes("href: '"+href+"'"),href);
+  const css=readFileSync('packages/ui/marketing-website-plans.css','utf8');
+  assert.match(css,/pi-website-banner/);
 });
-
 test('active public categories match exact, nested and legacy routes without false prefix matches', () => {
   for(const [path,category] of [
     ['/co-living','/co-spaces'],['/co-living/property-setup','/co-spaces'],

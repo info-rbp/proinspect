@@ -1,3 +1,5 @@
+import { WEBSITE_NEW_ROUTES } from '../packages/marketing/website-navigation.ts';
+import { shouldIndexPublicPage } from '../apps/platform/app/lib/public-routes.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { showPrelaunch, prelaunchPublicResponse } from '../apps/platform/app/lib/prelaunch.ts';
@@ -31,4 +33,16 @@ test('sitemap advertises only the temporary public landing page',async()=>{
  assert.equal(r?.status,200);
  assert.match(await r!.text(),/<loc>https:\/\/proinspect\.systems\/<\/loc>/);
  assert.equal(prelaunchPublicResponse(new Request('https://proinspect.systems/sitemap.xml',{method:'HEAD'}),'production')?.body,null);
+});
+
+test('all new informational routes stay behind the production prelaunch landing',()=>{
+ for(const path of WEBSITE_NEW_ROUTES){
+  for(const method of ['GET','HEAD']){
+   const r=prelaunchPublicResponse(new Request('https://proinspect.systems'+path,{method}),'production');
+   assert.equal(r?.status,302,path);
+   assert.equal(r?.headers.get('Location'),'https://proinspect.systems/');
+  }
+  assert.equal(prelaunchPublicResponse(new Request('https://proinspect.systems'+path,{method:'POST'}),'production')?.status,405,path);
+  assert.equal(shouldIndexPublicPage(path,'https://proinspect.systems','production'),false,path);
+ }
 });

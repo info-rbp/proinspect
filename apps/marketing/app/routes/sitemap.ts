@@ -1,3 +1,4 @@
+import { isLaunchArchivedPath } from '../../../../packages/marketing/public-sitemap-v2';
 import { RESIDENTIAL_CATEGORIES } from '../../../../packages/marketing/residential-categories';
 import { ENGAGEMENTS, GUIDES } from '../../../../packages/marketing/content';
 import { SERVICE_SEEDS, FAMILIES } from '../../../../packages/service-catalogue/index';
@@ -18,16 +19,12 @@ export function loader() {
     '/help-centre',
     '/example-reports',
     ...RESIDENTIAL_CATEGORIES.map(category => '/residential/services/' + category.slug),
-    '/commercial',
-    '/strata',
     '/co-living',
     '/co-living/how-it-works',
     '/co-living/property-setup',
     '/co-living/inclusions',
     '/co-living/pricing',
     '/co-living/example-property',
-    '/student-living',
-    '/construction',
     '/maintenance',
     '/tenants',
     '/service-finder',
@@ -40,14 +37,14 @@ export function loader() {
     '/areas-we-service',
     '/resources',
     '/residential-property-support',
-    ...Object.keys(AUDIENCES).map(a => '/who-we-help/' + a),
+    ...Object.keys(AUDIENCES).filter(a=>['private-landlords','property-management-agencies','co-living-operators'].includes(a)).map(a => '/who-we-help/' + a),
     ...Object.keys(FAMILIES).map(f => '/services/category/' + f),
     ...Object.keys(ENGAGEMENTS).map(e => '/how-we-work/' + e),
     ...Object.keys(GUIDES).map(g => '/resources/' + g),
     ...SERVICE_SEEDS.filter(s => s.sectors.includes('residential')).map(s => '/services/' + s.id),
   ];
   const indexable = [...new Set(paths)].filter(path =>
-    shouldIndexPublicPage(path, 'https://proinspect.systems', 'production'));
+    !isLaunchArchivedPath(path) && shouldIndexPublicPage(path, 'https://proinspect.systems', 'production'));
   const items = indexable.map(path =>
     '<url><loc>https://proinspect.systems' + path + '</loc></url>').join('');
   return new Response(

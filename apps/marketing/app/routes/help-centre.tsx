@@ -13,7 +13,11 @@ const sections=[
   ['Are travel, urgency and trade costs included?','The agreed quotation or service schedule identifies any travel, urgency, specialist, third-party or extra attendance costs before work begins.']]},
  {id:'accounts',title:'Accounts and subscriptions',questions:[
   ['Is account registration free?','Yes. A free account does not activate a new paid subscription or authorise recurring payment.'],
-  ['What is the Residential All Inclusive price?','AUD $50 plus GST per property per week (AUD $55 including GST). The proposed initial contract term is 24 months with 60 days’ written cancellation notice. Inclusions, limits and extras are defined in the accepted schedule.'],
+  ['What is the Residential Outsourced price?','AUD $275 including GST per property per month ($250 excluding GST). Inclusions, limits, commencement and terms are confirmed before engagement.'],
+  ['How much is Co-Living?','AUD $275 per property plus AUD $55 per managed room per month including GST. Household operating costs are separate.'],
+  ['How much is RoomShare?','AUD $110 including GST per managed room per month. You retain household management.'],
+  ['Does RoomShare always mean a boarding or lodging agreement?','No. We assess the actual arrangement and applicable agreement before marketing.'],
+  ['What expenses are separate?','Utilities, internet, cleaning, maintenance labour, materials and external expenses are not included unless expressly agreed.'],
   ['Can I get one report without an ongoing contract?','Yes. Individual inspections and other service requests are separate from a new paid Residential subscription.']]},
  {id:'reports',title:'Reports, renting and property records',questions:[
   ['How do inspection reports work?','Agreed observations and photographs are recorded during the inspection. Completed reports are reviewed before issue and made accessible to expressly authorised recipients through the appropriate property record.'],
@@ -24,7 +28,7 @@ const sections=[
 export const meta=()=>seo('Help Centre — Property Inspections, Bookings and Residential Support | ProInspect','Answers to common questions about inspections, bookings, subscription terms, coverage and rental property records.','/help-centre');
 export default function HelpCentre(){return <>
   <EditorialHero eyebrow="Help Centre" title="Practical answers for your property."
-   intro="Understand how ProInspect services, bookings, property records and Residential subscriptions work." image="residential"
+   intro="Understand how ProInspect services, bookings, property records and Residential, Co-Living and RoomShare subscriptions work." image="residential"
    primary={{label:'Explore Help Topics',to:'#topics'}} secondary={{label:'Residential Services',to:'/residential/services'}}/>
   <section id="topics" className="mkt-section pi-editorial-section"><div className="site-container">
    <div className="pi-section-heading"><p className="eyebrow">Find an answer</p><h2>Help when you need it.</h2></div>

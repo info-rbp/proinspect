@@ -86,7 +86,7 @@ export const SERVICE_EDITORIAL: Record<string, ServiceEditorial> = {
   },
   'maintenance-attendance': {
     lead: 'Get factual on-site observations about a reported maintenance problem before deciding what work is needed. A documented visit helps the responsible party assess the next appropriate instruction.',
-    audience: 'Property owners, managers and strata operators reviewing reported issues.',
+    audience: 'Residential property owners, property managers and Co-Living operators reviewing reported issues.',
     preparation: 'Describe the concern, its location, available photographs, known hazards and lawful access arrangements.',
     distinction: 'Attendance is not automatic repair work, fault diagnosis or an assurance that the problem has been resolved.',
     question: 'Will you repair the issue during the visit?',
@@ -142,7 +142,7 @@ export const SERVICE_EDITORIAL: Record<string, ServiceEditorial> = {
   },
   'contractor-access-attendance': {
     lead: 'Provide practical, authorised property access for a nominated contractor visit. We coordinate the agreed entry arrangements and keep a record of attendance and key handover where relevant.',
-    audience: 'Owners and property or building managers who cannot attend an approved contractor appointment.',
+    audience: 'Residential owners, property managers and Co-Living operators who cannot attend an approved contractor appointment.',
     preparation: 'Provide contractor details, approval to enter, permitted areas, arrival window and secure access arrangements.',
     distinction: 'Arranging entry is not continuous contractor supervision or acceptance of the finished work.',
     question: 'Will someone remain on site throughout the contractor’s work?',
@@ -150,7 +150,7 @@ export const SERVICE_EDITORIAL: Record<string, ServiceEditorial> = {
   },
   'key-handover-collection': {
     lead: 'Coordinate a documented handover or collection of keys, fobs and other nominated access devices. Clear recipient authority and a dated record help reduce uncertainty about where access has been transferred.',
-    audience: 'Owners, agencies and building operators coordinating authorised access devices.',
+    audience: 'Residential owners, agencies and Co-Living operators coordinating authorised access devices.',
     preparation: 'Confirm the device list, verified recipient, handover location and agreed method.',
     distinction: 'This service does not change legal possession or grant access rights by itself.',
     question: 'Can you give a key to someone not named in the instruction?',

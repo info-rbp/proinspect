@@ -48,7 +48,7 @@ test('public marketing pages are indexable only on the canonical domain, private
   }
 });
 
-test('the deployed Worker has one origin for marketing, booking, sign-in and contact', () => {
+test('the existing unified Worker remains compatible with Contact Us and the independent website', () => {
   const wrangler = JSON.parse(source('apps/platform/wrangler.jsonc'));
   const connected = directConfiguration(wrangler, {appOrigin: 'https://proinspect.systems'}).env.connected;
   assert.equal(connected.name, 'proinspect-platform');
@@ -64,9 +64,18 @@ test('the deployed Worker has one origin for marketing, booking, sign-in and con
   assert.match(publicLayout, /<MarketingHeader appOrigin=\{appOrigin\}/);
   const chrome = source('apps/marketing/app/components/site-chrome.tsx');
   assert.match(chrome, /PUBLIC_NAVIGATION/);
-  assert.match(chrome, /PUBLIC_NAVIGATION\.filter\(\(?item\)?\s*=>\s*item\.href\s*!==\s*'\/client'\)/);
+  assert.match(chrome, /PUBLIC_NAVIGATION\.filter\(\(?item\)?\s*=>\s*item\.href\s*!==\s*'\/contact'\)/);
   assert.match(chrome, /navItems\.map/);
-  assert.match(chrome, /to=\{clientHref\}>\s*Sign Up \/ Sign In/);
+  assert.match(chrome, /to="\/contact">\s*Contact Us/);
+  assert.match(chrome, /V2_PRIMARY/);
+  const preview=JSON.parse(source('apps/marketing/wrangler.jsonc')).env['website-preview'];
+  assert.equal(preview.name,'proinspect-website');
+  assert.notEqual(preview.vars.APP_ORIGIN,connected.vars.APP_ORIGIN);
+  assert.equal(preview.vars.APP_ENV,'staging');
+  assert.equal(preview.vars.PLATFORM_ORIGIN,connected.vars.APP_ORIGIN);
+  assert.ok(!preview.d1_databases&&!preview.r2_buckets&&!preview.queues&&!preview.durable_objects);
+  assert.ok(!preview.route&&!preview.routes);
+  assert.equal(preview.vars.PCR_LAUNCH_ENABLED,'false');
 });
 
 test('the original contact form uses a signed in-process receiver instead of a second Worker', () => {

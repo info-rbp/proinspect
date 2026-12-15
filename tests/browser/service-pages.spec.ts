@@ -263,9 +263,10 @@ test('primary design keeps public page boundaries, genuine listings and proposed
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content',/noindex/);
   }
   await page.goto('/subscriptions');
-  await expect(page.locator('.pi-rebuild-subscription-card')).toHaveCount(5);
-  await expect(page.locator('main')).toContainText('AUD $50 + GST per week per property');
-  await expect(page.locator('main')).toContainText('24-month term');
+  await expect(page.locator('.pi-website-plan-grid .pi-plan-card')).toHaveCount(3);
+  await expect(page.locator('main')).toContainText('$275.00/property');
+  await expect(page.locator('main')).toContainText('$110.00/room');
+  await expect(page.locator('main')).toContainText('must be agreed before engagement');
   await expect(page.locator('main a[href^="/book"], main a[href*="/checkout"], main form')).toHaveCount(0);
   await page.goto('/leasing');
   await expect(page.getByRole('form',{name:'Search properties for lease'})).toBeVisible();

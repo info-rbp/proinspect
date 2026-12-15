@@ -6,14 +6,14 @@ test('homepage editorial structure follows the expanded rebuild strategy',async(
  await expect(hero.getByRole('heading',{level:1})).toContainText('Property Solutions.');
  await expect(hero.locator('h1 br')).toHaveCount(1);
  await expect(hero.getByRole('link',{name:'Learn More About ProInspect'})).toHaveAttribute('href','/about');
- await expect(hero.getByRole('link',{name:'Get Started Today'})).toHaveAttribute('href','/client');
+ await expect(hero.getByRole('link',{name:'Contact Us'})).toHaveAttribute('href','/contact');
  await expect(page.locator('.pi-home-service-card')).toHaveCount(7);
  await expect(page.getByRole('heading',{name:'Properties Available'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Maintenance',exact:true})).toBeVisible();
  await expect(page.getByRole('link',{name:/Explore Maintenance/})).toHaveAttribute('href','/maintenance');
  await expect(page.getByRole('link',{name:/Explore Our Subscriptions/})).toHaveAttribute('href','/subscriptions');
  await expect(page.locator('.pi-home-principles article')).toHaveCount(3);
- await expect(page.getByRole('link',{name:/Sign Up Today/})).toHaveAttribute('href','/client');
+ await expect(page.locator('main a.mkt-button-light').filter({hasText:'Contact Us'})).toHaveAttribute('href','/contact');
  await expect(page.locator('.mkt-footer-group')).toHaveCount(0);
  await expect(page.locator('.pi-footer-legal a')).toHaveCount(0);
 });
