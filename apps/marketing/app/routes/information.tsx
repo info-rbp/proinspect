@@ -51,7 +51,7 @@ const pages: Record<string, { title: string; intro: string; sections: Array<[str
       ['Reports that support decisions', 'See what happened, what remains outstanding and who needs to decide through useful reports and action records.'],
       ['Clear responsibilities', 'Agree who instructs, who approves costs and who follows up, so the next step has an owner.'],
       ['A practical partner for different teams', 'Self-managing landlords, residential agencies and shared-accommodation operators can obtain the type of service appropriate to their role.'],
-      ['Defined fees rather than assumptions', 'Review our weekly Residential subscription, contact us for individual service prices or a tailored quote. Scope and extras are agreed before you commit.'],
+      ['Defined fees rather than assumptions', 'Review our fixed monthly Residential, Co-Living and RoomShare subscriptions, contact us for individual service prices or a tailored quote. Scope and extras are agreed before you commit.'],
     ],
   },
   'areas-we-service': {

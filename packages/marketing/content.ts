@@ -1,4 +1,5 @@
-import { PLAN_TERM, PLAN_SCOPE, PRIVATE_SERVICE_PRICING, INSPECTION_ONLY_SERVICES, INSPECTION_ONLY_SCOPE, RESIDENTIAL_BILLING_UNIT, MAINTENANCE_APPROVAL } from './public-facts.ts';
+import { PRIVATE_SERVICE_PRICING, INSPECTION_ONLY_SERVICES, INSPECTION_ONLY_SCOPE, MAINTENANCE_APPROVAL } from './public-facts.ts';
+import { WEBSITE_PLAN_SCOPE } from './website-plans.ts';
 /** Editorial draft; no invented prices, credentials, turnaround promises or testimonials. */
 export const SERVICE_FOCUS: Record<string, [string, string, string]> = {
   'routine-inspection': [
@@ -129,23 +130,23 @@ export const ENGAGEMENTS: Record<string,{ title: string; intro: string; sections
     ],
   },
   'inspection-plans': {
-    title:'Residential All Inclusive Subscription',
-    intro:'Residential All Inclusive is AUD $50 + GST per week per property. The initial term is 24 months, with 60 days’ written cancellation notice.',
+    title:'Residential Outsourced Subscription',
+    intro:'Residential Outsourced is AUD $275 including GST per property per month ($250 excluding GST). The service schedule and terms are agreed before engagement.',
     sections:[
       ['Inspection service scope', INSPECTION_ONLY_SERVICES.join('; ') + '. Allowances require an approved service schedule.'],
       ['A clear inspection rhythm', INSPECTION_ONLY_SCOPE],
-      ['The right unit for your property', RESIDENTIAL_BILLING_UNIT],
-      ['Know your terms', PLAN_TERM + ' Your schedule confirms the detailed scope and any early-exit terms before you join. Account registration is free; subscribing is a separate choice.'],
+      ['The right unit for your property', 'Residential Outsourced is property-based; Co-Living and RoomShare have separate room-based pricing.'],
+      ['Know your terms', WEBSITE_PLAN_SCOPE + ' Your schedule confirms the detailed scope and any early-exit terms before you join. Account registration is free; subscribing is a separate choice.'],
     ],
   },
   'standard-support': {
-    title:'All-Inclusive operational support',
-    intro:'Keep everyday property coordination together. Residential All Inclusive is AUD $50 + GST per week per property; no per-room subscription.',
+    title:'Outsourced operational support',
+    intro:'Keep everyday property coordination together. Residential Outsourced is AUD $275 including GST per property per month ($250 excluding GST); Residential Outsourced is property-based.',
     sections:[
       ['Residential support', 'Build a service schedule around inspections, tenant enquiries, administration, access and vacate support.'],
-      ['Co-Living support', 'Site-specific operating agreements are separately scoped and quoted. Room configuration does not create a subscription.'],
-      ['Your agreed service schedule', PLAN_SCOPE + ' ' + MAINTENANCE_APPROVAL],
-      ['Get started', PLAN_TERM + ' Tell us about your property and workload. We will confirm the responsibilities, included work and costs before you accept.'],
+      ['Co-Living support', 'Co-Living has a fixed property-plus-room subscription, with suitability and scope agreed before engagement.'],
+      ['Your agreed service schedule', WEBSITE_PLAN_SCOPE + ' ' + MAINTENANCE_APPROVAL],
+      ['Get started', WEBSITE_PLAN_SCOPE + ' Tell us about your property and workload. We will confirm the responsibilities, included work and costs before you accept.'],
     ],
   },
   'outsourced-operations': {
@@ -217,7 +218,7 @@ export const GUIDES: Record<string,{ title: string; intro: string; sections: [st
       ['During the tenancy','Maintain a diary for lawful routine inspections, tenant requests, repairs, contractor access and the required notices. Use property-linked records rather than scattered messages.'],
       ['When maintenance is reported','Describe the problem, location and safe access requirements. Obtain approved quotes where relevant, instruct qualified trades where needed, then retain completion evidence and outstanding items.'],
       ['Before and after vacate','Consider an early pre-vacate check, document final condition against available incoming records, manage authorised key returns and use the applicable bond process.'],
-      ['Choose individual work or a plan','Request PAYG services when needed, review Residential All Inclusive (AUD $50 + GST per week per property), and confirm the service schedule, initial 24-month term and 60-day cancellation notice before enrolling.'],
+      ['Choose individual work or a plan','Request PAYG services when needed, review Residential Outsourced (AUD $275 including GST per property per month ($250 excluding GST)), and confirm the service schedule, agreed term and cancellation notice before enrolling.'],
     ],
     services:['routine-inspection','maintenance-attendance'],
   },

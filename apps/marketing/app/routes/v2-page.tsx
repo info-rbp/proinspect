@@ -30,9 +30,9 @@ export const meta:MetaFunction<typeof loader>=({loaderData:p})=>p?seo(p.title,ed
 export default function V2PageRoute(){
  const p=useLoaderData<typeof loader>(), d=editorialFor(p)!;
  const root=p.ref.split('.')[0], parent=p.parent?v2LaunchByRef(p.parent):undefined, primary=v2LaunchByRef(root), image=imageFor(p);
- const children=v2LaunchChildren(p.ref);
+ const children=v2LaunchChildren(p.ref).filter(c=>c.ref!=='2.11.1');
  const refs=V2_RESOURCE_LINKS[p.ref]??[];
- const related=[...new Map([...refs.map(v2LaunchByRef),...(parent?v2LaunchChildren(parent.ref):[])].filter((x):x is V2Page=>Boolean(x)&&isLaunchPage(x!)&&x!.ref!==p.ref&&!children.some(c=>c.ref===x!.ref)).map(x=>[x.href,x] as const)).values()].slice(0,6);
+ const related=[...new Map([...refs.map(v2LaunchByRef),...(parent?v2LaunchChildren(parent.ref):[])].filter((x):x is V2Page=>Boolean(x)&&isLaunchPage(x!)&&x!.ref!=='2.11.1'&&x!.ref!==p.ref&&!children.some(c=>c.ref===x!.ref)).map(x=>[x.href,x] as const)).values()].slice(0,6);
  const enquiry='/contact?topic='+encodeURIComponent(p.ref==='4.9'?'co-living-discovery-call':p.title);
  const crumbs=p.ref.split('.').slice(0,-1).map((_,i)=>v2LaunchByRef(p.ref.split('.').slice(0,i+1).join('.'))!).filter(Boolean).filter((x,i,arr)=>i===0||x.href!==arr[i-1].href).map(x=>({label:x.title,to:x.href}));
  const steps=d.activities.map((copy,i)=>({title:['Prepare','Review','Confirm'][i]??'Follow up',copy}));
