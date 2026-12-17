@@ -6,18 +6,15 @@ import {seo} from '../lib/seo';
 import landlordImage from '../components/images/residential-small.webp';
 import agencyImage from '../components/images/co-working-small.jpg';
 import coLivingImage from '../components/images/co-living-small.webp';
-import approachInspections from './images/service-inspections.jpg';
-import approachMaintenance from './images/service-maintenance.jpg';
-import approachSubscriptions from '../components/images/subscription-care-small.jpg';
 import '../../../platform/app/routes/prelaunch.css';
 
 export const meta=()=>seo('About ProInspect — Residential Property Services in WA',
  'Learn how ProInspect supports private landlords, property management agencies and Co-Living owners with inspections, maintenance and connected property records.','/about',
  {breadcrumbs:[{name:'About Us',path:'/about'}]});
 const audiences=[
- {name:'Private landlords',description:'Support for landlords who manage their own rentals: condition reports, routine inspections, maintenance attendance and practical help across the tenancy.',image:landlordImage},
- {name:'Residential property management agencies',description:'Extra property-inspection and on-site capacity for authorised agency teams, with reports and follow-up linked to the relevant instruction.',image:agencyImage},
- {name:'Co-Living owners and operators',description:'Room and shared-space inspections, resident turnovers and agreed property care for accommodation managed room by room.',image:coLivingImage},
+ {name:'Property Investors',description:'Support for landlords who manage their own rentals: condition reports, routine inspections, maintenance attendance and practical help across the tenancy.',image:landlordImage},
+ {name:'Property Managers',description:'Extra property-inspection and on-site capacity for authorised agency teams, with reports and follow-up linked to the relevant instruction.',image:agencyImage},
+ {name:'Accommodation Providers',description:'Room and shared-space inspections, resident turnovers and agreed property care for accommodation managed room by room.',image:coLivingImage},
 ];
 export default function About(){return <>
  <div className="pi-about-hero"><EditorialHero eyebrow="ABOUT PROINSPECT PROPERTY SERVICES" breadcrumbs={[]} title="Property Support. Designed Around You."
@@ -31,17 +28,21 @@ export default function About(){return <>
    <p>We work on the instructions of the responsible owner or authorised property manager. Property-management, leasing and statutory decisions remain with the appropriately authorised person.</p>
   </div>
  </div></section>
- <section id="who-we-help" className="pl-site" aria-labelledby="about-audiences-heading">
+ <section id="who-we-help" className="pl-site lg:grid lg:min-h-[720px] lg:content-center" aria-labelledby="about-audiences-heading">
   <div className="pl-wrap pl-section">
    <p className="pl-eyebrow">Who We Help</p>
    <h2 id="about-audiences-heading">Support for the people behind the property.</h2>
    {/* The visual editor can add attributes to this paragraph before hydration. */}
-   <p className="pl-intro" suppressHydrationWarning>We work with private landlords, professional residential agencies and shared-accommodation operators. We also provide the right information pathways for tenants and prospective renters.</p>
+   <p className="pl-intro" style={{ position: 'static', padding: 0 }} suppressHydrationWarning>We work with private landlords, professional residential agencies and shared-accommodation operators. We also provide the right information pathways for tenants and prospective renters.</p>
    <div className="pl-grid pl-three">
     {audiences.map((person) => (
      <article key={person.name} className="pl-tile">
       <div className="pl-tile-photo relative grid aspect-[1.75] place-items-center bg-[var(--pl-sage)]">
-       <span aria-hidden="true" className="px-4 text-center text-sm font-medium">{person.name}</span>
+       <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <path d="m21 15-5-5L5 21" />
+       </svg>
        <img
         src={person.image}
         alt=""
@@ -60,7 +61,7 @@ export default function About(){return <>
    </div>
   </div>
  </section>
- <section className="mkt-section pi-editorial-section"><div className="site-container pi-residential-feature">
+ <section className="mkt-section pi-editorial-section lg:grid lg:min-h-[500px] lg:content-center lg:py-8!"><div className="site-container pi-residential-feature">
   <div className="pi-residential-feature-image"><IllustrativeReport compact/></div>
   <div className="pi-residential-feature-content"><p className="eyebrow">What makes us different</p><h2>Real work. A connected record.</h2>
    <p>Services and records are connected to the property, not scattered across separate conversations. Authorised customers can review bookings, requests and issued reports using their appropriate ProInspect workspace.</p>
@@ -69,42 +70,6 @@ export default function About(){return <>
    <p className="pi-residential-note">The report illustration is synthetic, not an issued report.</p>
   </div>
  </div></section>
- <section className="pl-site" aria-labelledby="about-approach-heading">
-  <div className="pl-wrap pl-section">
-   <p className="pl-eyebrow">Our approach</p>
-   <h2 id="about-approach-heading">Practical support when it matters.</h2>
-   <p className="pl-intro">From inspections and maintenance to ongoing support, choose the services that fit how you look after your property.</p>
-   <div className="pl-grid pl-three">
-    {[
-     {title:'Inspections with purpose',description:'Incoming condition reports, Routine Inspections, pre-vacate visits and final reports give the responsible person useful property information.',image:approachInspections,action:'Ask about inspections',topic:'property inspections'},
-     {title:'Maintenance and access',description:'Attend to agreed property tasks, coordinate approved contractors and keep visibility over instructed follow-up.',image:approachMaintenance,action:'Ask about maintenance',topic:'maintenance and access'},
-     {title:'Flexible engagement',description:'Start with an individual service or review a Residential subscription separately. Registration alone never activates a new paid subscription.',image:approachSubscriptions,action:'Ask about your options',topic:'individual services and residential subscriptions'},
-    ].map((card) => (
-     <article key={card.title} className="pl-tile">
-      <div className="pl-tile-photo relative grid aspect-[1.75] place-items-center bg-[var(--pl-sage)]">
-       <span aria-hidden="true" className="px-4 text-center text-sm font-medium">{card.title}</span>
-       <img
-        src={card.image}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0"
-        onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
-       />
-      </div>
-      <div className="pl-tile-copy">
-       <h3>{card.title}</h3>
-       <p>{card.description}</p>
-       <Link className="pl-link" to={'/contact?topic=' + encodeURIComponent(card.topic)}>
-        {card.action} <span aria-hidden="true">↗</span>
-       </Link>
-      </div>
-     </article>
-    ))}
-   </div>
-   <p className="pl-note">Instructions, property access, approvals and document recipients follow the agreed responsibilities. We support your work rather than assuming every regulated management function.</p>
-  </div>
- </section>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-residential-feature pi-residential-feature-reverse">
   <div className="pi-residential-feature-image"><BrandImage name="co-living"/></div>
   <div className="pi-residential-feature-content"><p className="eyebrow">Supporting shared homes</p><h2>From a single rental to Co-Living.</h2>
