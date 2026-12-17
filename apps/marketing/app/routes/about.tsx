@@ -6,14 +6,15 @@ import {seo} from '../lib/seo';
 import landlordImage from '../components/images/residential-small.webp';
 import agencyImage from '../components/images/co-working-small.jpg';
 import coLivingImage from '../components/images/co-living-small.webp';
+import '../../../platform/app/routes/prelaunch.css';
 
 export const meta=()=>seo('About ProInspect — Residential Property Services in WA',
  'Learn how ProInspect supports private landlords, property management agencies and Co-Living owners with inspections, maintenance and connected property records.','/about',
  {breadcrumbs:[{name:'About Us',path:'/about'}]});
 const audiences=[
- {name:'Private landlords',description:'Support for landlords who manage their own rentals: condition reports, routine inspections, maintenance attendance and practical help across the tenancy.',image:landlordImage,icon:'m3 10 9-7 9 7 M5 9v12h14V9 M10 21v-7h4v7'},
- {name:'Residential property management agencies',description:'Extra property-inspection and on-site capacity for authorised agency teams, with reports and follow-up linked to the relevant instruction.',image:agencyImage,icon:'M5 4h10v17H5z M15 10h4v11h-4 M8 8h4 M8 12h4 M8 16h4 M3 21h18'},
- {name:'Co-Living owners and operators',description:'Room and shared-space inspections, resident turnovers and agreed property care for accommodation managed room by room.',image:coLivingImage,icon:'M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M21 21v-2a4 4 0 0 0-3-3.9 M16 4.1a4 4 0 0 1 0 7.8 M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z'},
+ {name:'Private landlords',description:'Support for landlords who manage their own rentals: condition reports, routine inspections, maintenance attendance and practical help across the tenancy.',image:landlordImage},
+ {name:'Residential property management agencies',description:'Extra property-inspection and on-site capacity for authorised agency teams, with reports and follow-up linked to the relevant instruction.',image:agencyImage},
+ {name:'Co-Living owners and operators',description:'Room and shared-space inspections, resident turnovers and agreed property care for accommodation managed room by room.',image:coLivingImage},
 ];
 export default function About(){return <>
  <div className="pi-about-hero"><EditorialHero eyebrow="ABOUT PROINSPECT PROPERTY SERVICES" breadcrumbs={[]} title="Property Support. Designed Around You."
@@ -27,36 +28,34 @@ export default function About(){return <>
    <p>We work on the instructions of the responsible owner or authorised property manager. Property-management, leasing and statutory decisions remain with the appropriately authorised person.</p>
   </div>
  </div></section>
- <section id="who-we-help" className="mkt-section pi-editorial-section pi-neutral"><div className="site-container">
-  <div className="pi-section-heading"><p className="eyebrow">Who We Help</p><h2>Support for the people behind the property.</h2>
-  <p>We work with private landlords, professional residential agencies and shared-accommodation operators. We also provide the right information pathways for tenants and prospective renters.</p></div>
-  <div className="grid grid-cols-1 gap-[1.1rem] min-[900px]:grid-cols-3">
-   {audiences.map((person) => (
-    <article key={person.name} className="mkt-editorial-panel">
-     <div className="relative mb-2 grid h-[clamp(7rem,11vw,8.5rem)] w-full place-items-center overflow-hidden rounded-sm bg-[var(--mkt-sage)]">
-      <span aria-hidden="true" className="px-4 text-center text-sm font-medium text-[var(--mkt-ink)]">{person.name}</span>
-      <img
-       src={person.image}
-       alt=""
-       loading="lazy"
-       decoding="async"
-       className="absolute inset-0 h-full w-full object-cover"
-       onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
-      />
-     </div>
-     <h3 className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-2 text-[var(--mkt-ink)] min-[900px]:min-h-[2lh]">
-      <span aria-hidden="true" className="grid size-6 place-items-center text-[#135b60]">
-       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d={person.icon} />
-       </svg>
-      </span>
-      <span>{person.name}</span>
-     </h3>
-     <p className="m-0 text-left">{person.description}</p>
-    </article>
-   ))}
+ <section id="who-we-help" className="pl-site" aria-labelledby="about-audiences-heading">
+  <div className="pl-wrap pl-section">
+   <p className="pl-eyebrow">Who We Help</p>
+   <h2 id="about-audiences-heading">Support for the people behind the property.</h2>
+   <p className="pl-intro">We work with private landlords, professional residential agencies and shared-accommodation operators. We also provide the right information pathways for tenants and prospective renters.</p>
+   <div className="pl-grid pl-three">
+    {audiences.map((person) => (
+     <article key={person.name} className="pl-tile">
+      <div className="pl-tile-photo relative grid aspect-[1.75] place-items-center bg-[var(--pl-sage)]">
+       <span aria-hidden="true" className="px-4 text-center text-sm font-medium">{person.name}</span>
+       <img
+        src={person.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0"
+        onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
+       />
+      </div>
+      <div className="pl-tile-copy">
+       <h3>{person.name}</h3>
+       <p>{person.description}</p>
+      </div>
+     </article>
+    ))}
+   </div>
   </div>
- </div></section>
+ </section>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-residential-feature">
   <div className="pi-residential-feature-image"><IllustrativeReport compact/></div>
   <div className="pi-residential-feature-content"><p className="eyebrow">What makes us different</p><h2>Real work. A connected record.</h2>
