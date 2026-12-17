@@ -151,6 +151,7 @@ export function MarketingHeader({
                 .filter(
                   (item) =>
                     item.href !== '/tenants' &&
+                    item.href !== '/modular' &&
                     (standalone || pathname !== '/' || item.href !== '/information'),
                 )
                 .map((item) => {
