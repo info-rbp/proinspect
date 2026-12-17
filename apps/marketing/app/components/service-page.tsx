@@ -44,6 +44,7 @@ export function ServiceSection({
   children,
   neutral = false,
   band,
+  className,
 }: {
   id?: string;
   eyebrow: string;
@@ -52,6 +53,7 @@ export function ServiceSection({
   children: ReactNode;
   neutral?: boolean;
   band?: string;
+  className?: string;
 }) {
   const headingId = useId();
   return (
@@ -59,7 +61,7 @@ export function ServiceSection({
       id={id}
       aria-labelledby={headingId}
       data-public-band={band}
-      className={'mkt-section pi-editorial-section' + (neutral ? ' pi-neutral' : '')}
+      className={'mkt-section pi-editorial-section' + (neutral ? ' pi-neutral' : '') + (className ? ' ' + className : '')}
     >
       <div className="site-container">
         <div className="pi-section-heading">

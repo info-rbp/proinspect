@@ -6,7 +6,6 @@ import {
   ServiceSection,
   ServiceTiles,
   SubscriptionFeature,
-  ServiceProcess,
   ServiceFeature,
   ServiceFaq,
   ServiceCta,
@@ -40,17 +39,19 @@ export function ResidentialLanding() {
         intro="Whether you own a single investment property or manage an extensive residential portfolio, find practical property solutions that simplify the everyday responsibilities of looking after your property."
         image="residential"
         primary={{ label: 'Get In Contact Today', to: '/contact' }}
+        primaryClassName="w-[275px] max-w-full"
       />
       <ServiceSection
         id="residential-services"
+        className="mx-auto w-full max-w-[1174px] min-[1174px]:min-h-[2466px]"
         eyebrow="Our residential solutions"
-        title="Supporting your property at every stage."
-        intro="From the first inspection to the final handover, choose the services that suit your property and the way you work."
+        title="Support Tailored to Every Stage of the Tenancy"
+        intro="From start to finish, we have services ready to assist with management of your investment ensuring that you have support at any time."
         neutral
       >
         <ServiceTiles
           items={RESIDENTIAL_CATEGORIES.map((item, i) => ({
-            title: item.title,
+            title: item.slug === 'property-inspections' ? 'Inspections' : item.title,
             copy: item.intro,
             image: item.image,
             icon: (
@@ -85,14 +86,6 @@ export function ResidentialLanding() {
             },
           ]}
         />
-      </ServiceSection>
-      <ServiceSection eyebrow="Your property journey" title="From instruction to a useful record.">
-        <ServiceProcess steps={[
-          {title:'Instruct',copy:'Choose the property task and provide the relevant authorised details.'},
-          {title:'Arrange',copy:'Agree scope, lawful access, applicable fees and available timing.'},
-          {title:'Deliver',copy:'We carry out the agreed work within the confirmed instructions.'},
-          {title:'Report',copy:'Review issued observations and records in the authorised property context.'},
-        ]}/>
       </ServiceSection>
       <ServiceFeature tone="deep" eyebrow="The ProInspect approach" title="Practical work. Connected reporting." media={<IllustrativeReport compact />}>
         <p>Our own property-services platform brings authorised bookings, work orders, inspection observations and issued reports together, with information connected to the right property.</p>

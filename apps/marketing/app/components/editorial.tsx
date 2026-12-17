@@ -23,6 +23,7 @@ export function EditorialHero({
   intro,
   image,
   primary,
+  primaryClassName,
   secondary,
   home = false,
   breadcrumbs,
@@ -35,6 +36,7 @@ export function EditorialHero({
   intro?: string;
   image: BrandImageKey;
   primary?: { label: string; to: string };
+  primaryClassName?: string;
   secondary?: { label: string; to: string };
   home?: boolean;
   breadcrumbs?: readonly { label: string; to?: string }[];
@@ -73,7 +75,7 @@ export function EditorialHero({
             {(primaryAction || secondaryAction) && (
               <div className="actions">
                 {primaryAction && (
-                  <Link className="button" to={primaryAction.to}>
+                  <Link className={primaryClassName ? `button ${primaryClassName}` : 'button'} to={primaryAction.to}>
                     {primaryAction.label}
                     <span aria-hidden="true">→</span>
                   </Link>
