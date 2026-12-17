@@ -138,10 +138,20 @@ export function MarketingHeader({
           </div>
           <div
             className="mkt-header-navigation"
-            style={fullHeightHomeNavigation && pathname === '/' ? { height: '100%' } : undefined}
+            style={pathname === '/' ? { height: standalone ? (fullHeightHomeNavigation ? '100%' : undefined) : '55px' } : undefined}
           >
-            <nav className="site-links mkt-site-links" aria-label="Primary navigation">
-              {items('desktop')}
+            <nav
+              className="site-links mkt-site-links"
+              aria-label="Primary navigation"
+              style={!standalone && pathname === '/' ? { gap: 'clamp(0.75rem, 1.4vw, 1.5rem)' } : undefined}
+            >
+              {!standalone && pathname === '/'
+                ? navItems.filter((item) => item.href !== '/information').map((item) => (
+                    <Link key={item.href} to={item.href} aria-current={current(item.href)}>
+                      {item.label}
+                    </Link>
+                  ))
+                : items('desktop')}
             </nav>
             <details
               className="marketing-menu"
