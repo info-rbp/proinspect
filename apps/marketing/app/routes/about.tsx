@@ -6,6 +6,10 @@ import {seo} from '../lib/seo';
 import landlordImage from '../components/images/residential-small.webp';
 import agencyImage from '../components/images/co-working-small.jpg';
 import coLivingImage from '../components/images/co-living-small.webp';
+import approachInspections from './images/service-inspections.jpg';
+import approachMaintenance from './images/service-maintenance.jpg';
+import approachSubscriptions from '../components/images/subscription-care-small.jpg';
+import approachAuthority from './images/service-documents.jpg';
 import '../../../platform/app/routes/prelaunch.css';
 
 export const meta=()=>seo('About ProInspect — Residential Property Services in WA',
@@ -65,15 +69,38 @@ export default function About(){return <>
    <p className="pi-residential-note">The report illustration is synthetic, not an issued report.</p>
   </div>
  </div></section>
- <section className="mkt-section pi-editorial-section pi-neutral"><div className="site-container">
-  <div className="pi-section-heading"><p className="eyebrow">Our approach</p><h2>Practical support when it matters.</h2></div>
-  <div className="mkt-editorial-grid">
-   <article className="mkt-editorial-panel"><h3>Inspections with purpose</h3><p>Incoming condition reports, Routine Inspections, pre-vacate visits and final reports give the responsible person useful property information.</p></article>
-   <article className="mkt-editorial-panel"><h3>Maintenance and access</h3><p>Attend to agreed property tasks, coordinate approved contractors and keep visibility over instructed follow-up.</p></article>
-   <article className="mkt-editorial-panel"><h3>Flexible engagement</h3><p>Start with an individual service or review a Residential subscription separately. Registration alone never activates a new paid subscription.</p></article>
-   <article className="mkt-editorial-panel"><h3>Clear authority</h3><p>Instructions, property access, approvals and document recipients follow the agreed responsibilities. We support your work rather than assuming every regulated management function.</p></article>
+ <section className="pl-site" aria-labelledby="about-approach-heading">
+  <div className="pl-wrap pl-section">
+   <p className="pl-eyebrow">Our approach</p>
+   <h2 id="about-approach-heading">Practical support when it matters.</h2>
+   <div className="pl-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+    {[
+     {title:'Inspections with purpose',description:'Incoming condition reports, Routine Inspections, pre-vacate visits and final reports give the responsible person useful property information.',image:approachInspections},
+     {title:'Maintenance and access',description:'Attend to agreed property tasks, coordinate approved contractors and keep visibility over instructed follow-up.',image:approachMaintenance},
+     {title:'Flexible engagement',description:'Start with an individual service or review a Residential subscription separately. Registration alone never activates a new paid subscription.',image:approachSubscriptions},
+     {title:'Clear authority',description:'Instructions, property access, approvals and document recipients follow the agreed responsibilities. We support your work rather than assuming every regulated management function.',image:approachAuthority},
+    ].map((card) => (
+     <article key={card.title} className="pl-tile">
+      <div className="pl-tile-photo relative grid aspect-[1.75] place-items-center bg-[var(--pl-sage)]">
+       <span aria-hidden="true" className="px-4 text-center text-sm font-medium">{card.title}</span>
+       <img
+        src={card.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0"
+        onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
+       />
+      </div>
+      <div className="pl-tile-copy">
+       <h3>{card.title}</h3>
+       <p>{card.description}</p>
+      </div>
+     </article>
+    ))}
+   </div>
   </div>
- </div></section>
+ </section>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-residential-feature pi-residential-feature-reverse">
   <div className="pi-residential-feature-image"><BrandImage name="co-living"/></div>
   <div className="pi-residential-feature-content"><p className="eyebrow">Supporting shared homes</p><h2>From a single rental to Co-Living.</h2>
