@@ -39,7 +39,7 @@ export function ResidentialLanding() {
         title="Your Property. Our Support. Your Peace of Mind."
         intro="Whether you own a single investment property or manage an extensive residential portfolio, find practical property solutions that simplify the everyday responsibilities of looking after your property."
         image="residential"
-        primary={{ label: 'Explore our residential solutions', to: '#residential-services' }}
+        primary={{ label: 'Get In Contact Today', to: '/contact' }}
         secondary={{ label: 'Contact Us', to: '/contact' }}
       />
       <ServiceSection
