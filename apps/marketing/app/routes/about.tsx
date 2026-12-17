@@ -35,7 +35,8 @@ export default function About(){return <>
   <div className="pl-wrap pl-section">
    <p className="pl-eyebrow">Who We Help</p>
    <h2 id="about-audiences-heading">Support for the people behind the property.</h2>
-   <p className="pl-intro">We work with private landlords, professional residential agencies and shared-accommodation operators. We also provide the right information pathways for tenants and prospective renters.</p>
+   {/* The visual editor can add attributes to this paragraph before hydration. */}
+   <p className="pl-intro" suppressHydrationWarning>We work with private landlords, professional residential agencies and shared-accommodation operators. We also provide the right information pathways for tenants and prospective renters.</p>
    <div className="pl-grid pl-three">
     {audiences.map((person) => (
      <article key={person.name} className="pl-tile">
