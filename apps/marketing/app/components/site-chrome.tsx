@@ -7,7 +7,11 @@ import {
   SECONDARY_NAVIGATION,
   activePublicCategory,
 } from '../../../../packages/marketing/public-navigation';
-export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin?: string; preview?: boolean }) {
+export function MarketingHeader({
+  appOrigin = '',
+  preview = false,
+  fullHeightHomeNavigation = false,
+}: { appOrigin?: string; preview?: boolean; fullHeightHomeNavigation?: boolean }) {
   const location = useLocation();
   const { pathname } = location;
   const mobileMenu = useRef<HTMLDetailsElement>(null);
@@ -132,7 +136,10 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
               </Link>
             </div>
           </div>
-          <div className="mkt-header-navigation">
+          <div
+            className="mkt-header-navigation"
+            style={fullHeightHomeNavigation && pathname === '/' ? { height: '100%' } : undefined}
+          >
             <nav className="site-links mkt-site-links" aria-label="Primary navigation">
               {items('desktop')}
             </nav>
