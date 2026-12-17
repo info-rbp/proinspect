@@ -27,7 +27,7 @@ test('contact notification includes the complete enquiry and can be replied to d
   assert.equal(job.facts?.['Email address'], 'sample@example.com');
   assert.equal(job.facts?.['Phone number'], '0400 123 456');
   assert.equal(job.facts?.Organisation, 'Example Property Group');
-  assert.equal(job.facts?.['Enquiry about'], 'Maintenance or property care');
+  assert.equal(job.facts?.['Enquiry about'], 'Maintenance');
   assert.equal(job.facts?.['Requested service'], 'Routine Inspection');
   assert.equal(job.facts?.['Customer message'], input.message);
   assert.match(job.body, /Reply to this email/);
@@ -43,7 +43,7 @@ test('notification handles optional fields and removes newline characters from s
   assert.equal(job.facts?.['Phone number'], 'Not supplied');
   assert.equal(job.facts?.['Organisation'], 'Not supplied');
   assert.equal(job.facts?.['Requested service'], undefined);
-  assert.equal(job.facts?.['Enquiry about'], 'Another requirement');
+  assert.equal(job.facts?.['Enquiry about'], 'Other');
 });
 
 test('success confirmation no longer advertises an Explore Services action', () => {
@@ -56,4 +56,36 @@ test('notification renderer preserves line breaks and the sender reply-to header
   const source = readFileSync('packages/notifications/server.ts', 'utf8');
   assert.match(source, /white-space:pre-wrap/);
   assert.match(source, /reply_to: payload.replyTo/);
+});
+
+test('the contact form offers exactly eight customer-facing categories and no service field', () => {
+  const contact = readFileSync('apps/marketing/app/routes/contact.tsx', 'utf8');
+  const select = contact.match(/<Field label="What would you like to discuss\?" name="category">([\s\S]*?)<\/Field>/)?.[1];
+  assert.ok(select, 'category selector is present');
+  const values = [...select.matchAll(/<option value="([^"]+)"[^>]*>([^<]+)<\/option>/g)].map((m) => ({ value: m[1], label: m[2] }));
+  assert.deepEqual(values, [
+    {value:'',label:'Select a topic'},
+    {value:'residential',label:'Residential Property Services'},
+    {value:'commercial',label:'Commercial Property Services'},
+    {value:'co-spaces',label:'Co-Spaces'},
+    {value:'maintenance',label:'Maintenance'},
+    {value:'construction',label:'Construction'},
+    {value:'leasing',label:'Leasing'},
+    {value:'subscription',label:'Subscriptions'},
+    {value:'other',label:'Other'},
+  ]);
+  assert.doesNotMatch(contact, /<Field label="Service \(optional\)"/);
+  assert.doesNotMatch(contact, /<select name="serviceId"/);
+  assert.match(contact, /serviceId:undefined/);
+});
+
+test('every new contact category is accepted by enquiry validation and labelled for notification', async () => {
+  const { enquirySchema } = await import('../packages/marketing/enquiry.ts');
+  const keys = ['residential','commercial','co-spaces','maintenance','construction','leasing','subscription','other'] as const;
+  const labels = ['Residential Property Services','Commercial Property Services','Co-Spaces','Maintenance','Construction','Leasing','Subscriptions','Other'];
+  for (let i=0;i<keys.length;i++) {
+    const result=enquirySchema.safeParse({...input,category:keys[i],serviceId:undefined});
+    assert.equal(result.success,true,keys[i]);
+    if (result.success) assert.equal(contactEnquiryMail(result.data,'ENQ-EXAMPLE','info@proinspect.systems').facts?.['Enquiry about'],labels[i]);
+  }
 });

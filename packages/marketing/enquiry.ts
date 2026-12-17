@@ -8,7 +8,7 @@ export const enquirySchema = z.object({
   suburb: z.string().trim().max(100).default(''),
   postcode: z.string().trim().regex(/^$|^\d{4}$/).default(''),
   kind: z.enum(['service', 'portfolio', 'other']),
-  category: z.enum(['service', 'portfolio', 'residential', 'co-living', 'maintenance', 'subscription', 'other']).optional(),
+  category: z.enum(['service', 'portfolio', 'residential', 'commercial', 'co-living', 'co-spaces', 'maintenance', 'construction', 'leasing', 'subscription', 'other']).optional(),
   serviceId: z.string().regex(/^[a-z0-9-]+$/).max(100).optional(),
   message: z.string().trim().min(15).max(4000),
   consent: z.literal(true),

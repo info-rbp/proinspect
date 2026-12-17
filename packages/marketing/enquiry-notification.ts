@@ -4,11 +4,15 @@ import type { MailJob } from '../notifications/server';
 const TOPIC_LABELS: Record<string, string> = {
   service: 'Individual property service',
   portfolio: 'Portfolio or outsourced operations',
-  residential: 'Residential support',
+  residential: 'Residential Property Services',
+  commercial: 'Commercial Property Services',
   'co-living': 'Co-Living support',
-  maintenance: 'Maintenance or property care',
-  subscription: 'Subscription enquiry',
-  other: 'Another requirement',
+  'co-spaces': 'Co-Spaces',
+  maintenance: 'Maintenance',
+  construction: 'Construction',
+  leasing: 'Leasing',
+  subscription: 'Subscriptions',
+  other: 'Other',
 };
 
 /**

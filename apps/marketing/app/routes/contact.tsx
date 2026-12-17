@@ -25,9 +25,12 @@ export function loader({request,context}:LoaderFunctionArgs) {
   'bond-disputes':'I would like to discuss the factual records needed for a bond-related enquiry.',
   'co-living':'I own or represent a residential property and would like to discuss a Co-Living suitability assessment, potential furnishing and the proposed operating arrangement.'
  };
- const initialMessage=topics[requestedTopic]??(requestedTopic?'I would like to discuss '+requestedTopic.slice(0,150)+'.':'');
- return data({requestKey:crypto.randomUUID(),serviceId:SERVICES.some(s=>s.id===requested)?requested:'',initialMessage,
- requestedTopic,siteKey:env.MARKETING_TURNSTILE_SITE_KEY,ready:Boolean(env.ENQUIRY_GATEWAY_SECRET&&(env.APP_ENV==='local'||env.MARKETING_TURNSTILE_SITE_KEY)),local:env.APP_ENV==='local'},
+ const service=SERVICES.find(s=>s.id===requested);
+ const initialMessage=topics[requestedTopic]??(service?`I would like to enquire about ${service.name}.`:(requestedTopic?'I would like to discuss '+requestedTopic.slice(0,150)+'.':''));
+ // Preserve contextual deep links without displaying or submitting a service selector.
+ const topicDefault=({ 'co-living':'co-spaces','maintenance':'maintenance','construction':'construction','commercial':'commercial','leasing':'leasing','modular':'construction','subscription':'subscription','subscriptions':'subscription' } as Record<string,string>)[requestedTopic]??(service?'residential':'');
+ return data({requestKey:crypto.randomUUID(),initialMessage,topicDefault,
+ siteKey:env.MARKETING_TURNSTILE_SITE_KEY,ready:Boolean(env.ENQUIRY_GATEWAY_SECRET&&(env.APP_ENV==='local'||env.MARKETING_TURNSTILE_SITE_KEY)),local:env.APP_ENV==='local'},
  {headers:{'Cache-Control':'no-store'}});
 }
 /** Shared submission path for both the original marketing build and the unified Worker. */
@@ -43,8 +46,9 @@ export async function submitContact({request,context}:ActionFunctionArgs,
  const form=new URLSearchParams(raw);
  if(form.get('website'))return fail('Please submit the form directly.',422);
  const category=form.get('category')||undefined;
- const kind=category?(['service','strata','other'].includes(String(category))?category:'portfolio'):form.get('kind');
- const parsed=enquirySchema.safeParse({...Object.fromEntries(form),kind,category,serviceId:form.get('serviceId')||undefined,consent:form.get('consent')==='yes'});
+ const kind=category==='other'?'other':'portfolio';
+ // The public contact form collects an enquiry category, not a service catalogue item.
+ const parsed=enquirySchema.safeParse({...Object.fromEntries(form),kind,category,serviceId:undefined,consent:form.get('consent')==='yes'});
  if(!parsed.success)return fail('Check the highlighted fields.',422,parsed.error.flatten().fieldErrors);
  const target=env.PLATFORM_ORIGIN||env.APP_ORIGIN||'http://localhost:5173',host=new URL(target);
  if(!local&&host.protocol!=='https:')return fail('The enquiry service is not configured yet.',503);
@@ -82,8 +86,7 @@ export default function Contact() {
       <Field label="Your name" name="name"><input name="name" required minLength={2} maxLength={100} autoComplete="name" {...field('name')}/></Field>{error('name')}
       <Field label="Email address" name="email"><input name="email" required type="email" maxLength={254} autoComplete="email" {...field('email')}/></Field>{error('email')}
       <div className="grid-2"><Field label="Phone (optional)" name="phone"><input name="phone" maxLength={40} type="tel" autoComplete="tel"/></Field><Field label="Organisation (optional)" name="organisation"><input name="organisation" maxLength={180} autoComplete="organization"/></Field></div>
-      <Field label="What would you like to discuss?" name="category"><select name="category" defaultValue={settings.serviceId?'service':settings.requestedTopic==='co-living'?'co-living':'portfolio'}><option value="service">An individual property service</option><option value="portfolio">Portfolio or outsourced operations</option><option value="residential">Residential support</option><option value="co-living">Co-Living support</option><option value="maintenance">Maintenance or property care</option><option value="subscription">Subscription enquiry</option><option value="other">Another requirement</option></select></Field>
-      <Field label="Service (optional)" name="serviceId"><select name="serviceId" defaultValue={settings.serviceId}><option value="">Help me choose</option>{SERVICES.filter(s=>s.sectors.includes('residential')).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>{error('serviceId')}
+      <Field label="What would you like to discuss?" name="category"><select name="category" required defaultValue={settings.topicDefault}><option value="" disabled>Select a topic</option><option value="residential">Residential Property Services</option><option value="commercial">Commercial Property Services</option><option value="co-spaces">Co-Spaces</option><option value="maintenance">Maintenance</option><option value="construction">Construction</option><option value="leasing">Leasing</option><option value="subscription">Subscriptions</option><option value="other">Other</option></select></Field>{error('category')}
       <Field label="How can ProInspect help?" name="message"><textarea name="message" required minLength={15} maxLength={4000} rows={6} defaultValue={settings.initialMessage} {...field('message')}/></Field>{error('message')}
       <label className="check mkt-contact-consent">
         <input type="checkbox" name="consent" value="yes" required {...field('consent')}/>
