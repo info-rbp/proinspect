@@ -9,7 +9,6 @@ import coLivingImage from '../components/images/co-living-small.webp';
 import approachInspections from './images/service-inspections.jpg';
 import approachMaintenance from './images/service-maintenance.jpg';
 import approachSubscriptions from '../components/images/subscription-care-small.jpg';
-import approachAuthority from './images/service-documents.jpg';
 import '../../../platform/app/routes/prelaunch.css';
 
 export const meta=()=>seo('About ProInspect — Residential Property Services in WA',
@@ -73,12 +72,12 @@ export default function About(){return <>
   <div className="pl-wrap pl-section">
    <p className="pl-eyebrow">Our approach</p>
    <h2 id="about-approach-heading">Practical support when it matters.</h2>
-   <div className="pl-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+   <p className="pl-intro">From inspections and maintenance to ongoing support, choose the services that fit how you look after your property.</p>
+   <div className="pl-grid pl-three">
     {[
-     {title:'Inspections with purpose',description:'Incoming condition reports, Routine Inspections, pre-vacate visits and final reports give the responsible person useful property information.',image:approachInspections},
-     {title:'Maintenance and access',description:'Attend to agreed property tasks, coordinate approved contractors and keep visibility over instructed follow-up.',image:approachMaintenance},
-     {title:'Flexible engagement',description:'Start with an individual service or review a Residential subscription separately. Registration alone never activates a new paid subscription.',image:approachSubscriptions},
-     {title:'Clear authority',description:'Instructions, property access, approvals and document recipients follow the agreed responsibilities. We support your work rather than assuming every regulated management function.',image:approachAuthority},
+     {title:'Inspections with purpose',description:'Incoming condition reports, Routine Inspections, pre-vacate visits and final reports give the responsible person useful property information.',image:approachInspections,action:'Ask about inspections',topic:'property inspections'},
+     {title:'Maintenance and access',description:'Attend to agreed property tasks, coordinate approved contractors and keep visibility over instructed follow-up.',image:approachMaintenance,action:'Ask about maintenance',topic:'maintenance and access'},
+     {title:'Flexible engagement',description:'Start with an individual service or review a Residential subscription separately. Registration alone never activates a new paid subscription.',image:approachSubscriptions,action:'Ask about your options',topic:'individual services and residential subscriptions'},
     ].map((card) => (
      <article key={card.title} className="pl-tile">
       <div className="pl-tile-photo relative grid aspect-[1.75] place-items-center bg-[var(--pl-sage)]">
@@ -95,10 +94,14 @@ export default function About(){return <>
       <div className="pl-tile-copy">
        <h3>{card.title}</h3>
        <p>{card.description}</p>
+       <Link className="pl-link" to={'/contact?topic=' + encodeURIComponent(card.topic)}>
+        {card.action} <span aria-hidden="true">↗</span>
+       </Link>
       </div>
      </article>
     ))}
    </div>
+   <p className="pl-note">Instructions, property access, approvals and document recipients follow the agreed responsibilities. We support your work rather than assuming every regulated management function.</p>
   </div>
  </section>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-residential-feature pi-residential-feature-reverse">
