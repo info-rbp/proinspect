@@ -6,3 +6,6 @@ Production Worker redirects the full public marketing page families to / with te
 
 ## Public launch supersession
 Owner authorised removal of interim marketing restrictions on 17 December 2026. Production uses the full marketing homepage, navigation and normal public routing. Coming-soon presentation remains local-preview only. Existing operational permissions and release gates are unchanged.
+
+## Permanent public marketing homepage (17 December 2026)
+The owner has pivoted the customer-facing presentation to the full marketing website. The platform's unified Worker now routes / directly to the shared marketing homepage source rather than using the old coming-soon route's metadata and loader. This restores canonical marketing SEO, simplifies public chrome, and leaves the operational runtime, security permissions, integrations, and data unchanged. Coming-soon source remains archived and unlinked. This is **not** yet a standalone marketing-only Worker: operational endpoints are still hosted by proinspect-platform and must be deliberately migrated or retired after verifying provider integrations, authenticated journeys and record-retention obligations.
