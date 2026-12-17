@@ -44,6 +44,7 @@ export function ServiceSection({
   children,
   neutral = false,
   band,
+  className,
 }: {
   id?: string;
   eyebrow: string;
@@ -52,6 +53,7 @@ export function ServiceSection({
   children: ReactNode;
   neutral?: boolean;
   band?: string;
+  className?: string;
 }) {
   const headingId = useId();
   return (
@@ -59,7 +61,7 @@ export function ServiceSection({
       id={id}
       aria-labelledby={headingId}
       data-public-band={band}
-      className={'mkt-section pi-editorial-section' + (neutral ? ' pi-neutral' : '')}
+      className={'mkt-section pi-editorial-section' + (neutral ? ' pi-neutral' : '') + (className ? ' ' + className : '')}
     >
       <div className="site-container">
         <div className="pi-section-heading">
@@ -147,8 +149,10 @@ export function ServiceFeature({
 }
 export function SubscriptionFeature({
   kind = 'residential',
+  showPricingDetails = true,
 }: {
   kind?: 'residential' | 'commercial' | 'co-spaces' | 'maintenance';
+  showPricingDetails?: boolean;
 }) {
   return (
     <ServiceFeature
@@ -172,7 +176,7 @@ export function SubscriptionFeature({
       {(kind === 'residential' || kind === 'maintenance') && (
         <div className="pi-subscription-terms">
           <h3>Existing Residential All Inclusive Subscription</h3>
-          <p>{RESIDENTIAL_BILLING_UNIT}</p>
+          {showPricingDetails && <p>{RESIDENTIAL_BILLING_UNIT}</p>}
           <p>
             {PLAN_TERM} {PLAN_SCOPE}
           </p>
@@ -185,7 +189,7 @@ export function SubscriptionFeature({
       <Link className="button secondary" to="/subscriptions">
         Explore subscriptions <span aria-hidden="true">→</span>
       </Link>
-      {(kind === 'residential' || kind === 'maintenance') && (
+      {showPricingDetails && (kind === 'residential' || kind === 'maintenance') && (
         <p>
           <Link className="pi-inline-link" to="/residential/subscriptions">
             Existing Residential pricing and terms <span aria-hidden="true">↗</span>

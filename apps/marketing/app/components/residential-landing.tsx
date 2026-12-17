@@ -6,7 +6,6 @@ import {
   ServiceSection,
   ServiceTiles,
   SubscriptionFeature,
-  ServiceProcess,
   ServiceFeature,
   ServiceFaq,
   ServiceCta,
@@ -39,23 +38,22 @@ export function ResidentialLanding() {
         title="Your Property. Our Support. Your Peace of Mind."
         intro="Whether you own a single investment property or manage an extensive residential portfolio, find practical property solutions that simplify the everyday responsibilities of looking after your property."
         image="residential"
-        primary={{ label: 'Explore our residential solutions', to: '#residential-services' }}
-        secondary={{ label: 'Contact Us', to: '/contact' }}
+        primary={{ label: 'Get In Contact Today', to: '/contact' }}
+        primaryClassName="w-[275px] max-w-full"
       />
       <ServiceSection
         id="residential-services"
+        className="mx-auto w-full max-w-[1174px] min-[1174px]:min-h-[2466px]"
         eyebrow="Our residential solutions"
-        title="Supporting your property at every stage."
-        intro="From the first inspection to the final handover, choose the services that suit your property and the way you work."
+        title="Support Tailored to Every Stage of the Tenancy"
+        intro="From start to finish, we have services ready to assist with management of your investment ensuring that you have support at any time."
         neutral
       >
         <ServiceTiles
           items={RESIDENTIAL_CATEGORIES.map((item, i) => ({
-            title: item.title,
+            title: item.slug === 'property-inspections' ? 'Inspections' : item.title,
             copy: item.intro,
             image: item.image,
-            href: '/residential/services/' + item.slug,
-            action: 'Explore ' + item.title,
             icon: (
               [
                 'report',
@@ -79,35 +77,20 @@ export function ResidentialLanding() {
               image: 'residential',
               copy: 'Keep control of your rental and choose practical inspections, attendance and support for the work you need.',
               icon: 'home',
-              href: '/who-we-help/private-landlords',
-              action: 'Support for private landlords',
             },
             {
               title: 'Property management agencies',
               image: 'subscription-care',
               copy: 'Add on-site capacity and connected reporting to your team, with instructions and authority clearly agreed.',
               icon: 'people',
-              href: '/who-we-help/property-management-agencies',
-              action: 'Support for agencies',
             },
           ]}
         />
       </ServiceSection>
-      <ServiceSection eyebrow="Your property journey" title="From instruction to a useful record.">
-        <ServiceProcess steps={[
-          {title:'Instruct',copy:'Choose the property task and provide the relevant authorised details.'},
-          {title:'Arrange',copy:'Agree scope, lawful access, applicable fees and available timing.'},
-          {title:'Deliver',copy:'We carry out the agreed work within the confirmed instructions.'},
-          {title:'Report',copy:'Review issued observations and records in the authorised property context.'},
-        ]}/>
-      </ServiceSection>
       <ServiceFeature tone="deep" eyebrow="The ProInspect approach" title="Practical work. Connected reporting." media={<IllustrativeReport compact />}>
         <p>Our own property-services platform brings authorised bookings, work orders, inspection observations and issued reports together, with information connected to the right property.</p>
-        <p>Inspection reports are reviewed before issue. The exact content, template and any statutory requirements depend on the service commissioned.</p>
-        <Link className="pi-inline-link" to="/example-reports">View Example Inspection Reports <span aria-hidden="true">↗</span></Link>
-        <p className="pi-residential-note">Illustrative example only; not an issued statutory form.</p>
       </ServiceFeature>
-      <SubscriptionFeature />
+      <SubscriptionFeature showPricingDetails={false} />
       <ServiceSection eyebrow="Our commitment to you" title="Support that works around your needs.">
         <ServiceTiles
           items={[

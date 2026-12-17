@@ -1,6 +1,21 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import type { ReactNode } from 'react';
 import { BrandImage, type BrandImageKey } from './brand-image';
+
+const TOP_LEVEL_LANDING_PATHS = new Set([
+  '/residential',
+  '/commercial',
+  '/co-spaces',
+  '/maintenance',
+  '/construction',
+  '/modular',
+  '/tenants',
+  '/leasing',
+  '/subscriptions',
+  '/information',
+]);
+
+const CONTACT_HERO_ACTION = { label: 'Get In Contact Today', to: '/contact' };
 
 export function EditorialHero({
   eyebrow,
@@ -8,6 +23,7 @@ export function EditorialHero({
   intro,
   image,
   primary,
+  primaryClassName,
   secondary,
   home = false,
   breadcrumbs,
@@ -15,11 +31,12 @@ export function EditorialHero({
   qualification,
   band,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   intro?: string;
   image: BrandImageKey;
   primary?: { label: string; to: string };
+  primaryClassName?: string;
   secondary?: { label: string; to: string };
   home?: boolean;
   breadcrumbs?: readonly { label: string; to?: string }[];
@@ -27,13 +44,21 @@ export function EditorialHero({
   qualification?: ReactNode;
   band?: string;
 }) {
+  const crumbItems = breadcrumbs ?? (eyebrow ? [{ label: eyebrow }] : []);
+  const { pathname } = useLocation();
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const isTopLevelLanding = TOP_LEVEL_LANDING_PATHS.has(path);
+  const useSingleAction = isTopLevelLanding || (home && path === '/');
+  const primaryAction = useSingleAction && path !== '/leasing' ? CONTACT_HERO_ACTION : primary;
+  const secondaryAction = useSingleAction ? undefined : secondary;
+
   return (
     <header data-public-band={band} className={'pi-editorial-hero' + (home ? ' pi-editorial-hero-home' : '') + (band === 'service-hero' ? ' pi-service-detail-hero' : '')}>
       <div className="site-container">
-        {!home && (
+        {!home && !isTopLevelLanding && crumbItems.length > 0 && (
           <nav className="pi-breadcrumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
-            {(breadcrumbs ?? [{ label: eyebrow }]).map((crumb, i) => (
+            {crumbItems.map((crumb, i) => (
               <span className="pi-breadcrumb-part" key={i}>
                 <span aria-hidden="true">/</span>
                 {crumb.to ? <Link to={crumb.to}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
@@ -43,21 +68,21 @@ export function EditorialHero({
         )}
         <div className="pi-editorial-hero-grid">
           <div className="pi-editorial-copy">
-            <p className="eyebrow">{eyebrow}</p>
+            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
             <h1>{title.includes('\n') ? title.split('\n').map((line, i) => <span key={line}>{i > 0 && <br />}{line}</span>) : title}</h1>
             {benefit && <p className="pi-service-benefit">{benefit}</p>}
             {intro && <p className="pi-editorial-intro">{intro}</p>}
-            {(primary || secondary) && (
+            {(primaryAction || secondaryAction) && (
               <div className="actions">
-                {primary && (
-                  <Link className="button" to={primary.to}>
-                    {primary.label}
+                {primaryAction && (
+                  <Link className={primaryClassName ? `button ${primaryClassName}` : 'button'} to={primaryAction.to}>
+                    {primaryAction.label}
                     <span aria-hidden="true">→</span>
                   </Link>
                 )}
-                {secondary && (
-                  <Link className="pi-inline-link" to={secondary.to}>
-                    {secondary.label}
+                {secondaryAction && (
+                  <Link className="pi-inline-link" to={secondaryAction.to}>
+                    {secondaryAction.label}
                     <span aria-hidden="true">↗</span>
                   </Link>
                 )}

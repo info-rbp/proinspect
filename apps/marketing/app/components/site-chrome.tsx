@@ -7,7 +7,11 @@ import {
   SECONDARY_NAVIGATION,
   activePublicCategory,
 } from '../../../../packages/marketing/public-navigation';
-export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin?: string; preview?: boolean }) {
+export function MarketingHeader({
+  appOrigin = '',
+  preview = false,
+  fullHeightHomeNavigation = false,
+}: { appOrigin?: string; preview?: boolean; fullHeightHomeNavigation?: boolean }) {
   const location = useLocation();
   const { pathname } = location;
   const mobileMenu = useRef<HTMLDetailsElement>(null);
@@ -132,23 +136,47 @@ export function MarketingHeader({ appOrigin = '', preview = false }: { appOrigin
               </Link>
             </div>
           </div>
-          <div className="mkt-header-navigation">
-            <nav className="site-links mkt-site-links" aria-label="Primary navigation">
-              {items('desktop')}
-            </nav>
-            <details
-              className="marketing-menu"
-              ref={mobileMenu}
-              onToggle={(event) => {
-                if (!event.currentTarget.open) setOpen(null);
+          <div className="mkt-header-navigation" style={{ minHeight: 55 }}>
+            <nav
+              aria-label="Primary navigation"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+                gap: '0 clamp(0.75rem, 1.4vw, 1.5rem)',
+                minWidth: 0,
               }}
             >
-              <summary aria-label="Site menu">
-                <span aria-hidden="true">☰</span>
-                <span>Menu</span>
-              </summary>
-              <nav aria-label="Mobile site navigation">{items('mobile')}</nav>
-            </details>
+              {navItems
+                .filter(
+                  (item) =>
+                    item.href !== '/tenants' &&
+                    item.href !== '/modular' &&
+                    (standalone || pathname !== '/' || item.href !== '/information'),
+                )
+                .map((item) => {
+                  const destination = item.href === '/information' ? '/about' : item.href;
+                  const activeItem =
+                    current(destination) ?? (destination !== item.href && current(item.href) ? 'location' : undefined);
+                  return (
+                    <Link
+                      key={item.href}
+                      to={destination}
+                      aria-current={activeItem}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        minHeight: 44,
+                        fontSize: '0.875rem',
+                        color: activeItem ? '#f0d2a3' : '#eef8f5',
+                        borderBottom: `2px solid ${activeItem ? '#f0d2a3' : 'transparent'}`,
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+            </nav>
           </div>
         </header>
       </div>

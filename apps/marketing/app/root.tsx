@@ -59,7 +59,7 @@ export default function Root() {
   const { appOrigin, preview } = useLoaderData<typeof loader>();
   return (
     <>
-      <MarketingHeader appOrigin={appOrigin} preview={preview} />
+      <MarketingHeader appOrigin={appOrigin} preview={preview} fullHeightHomeNavigation />
       <main id="main" tabIndex={-1}>
         <Outlet context={{ appOrigin }} />
         <V2LandingLinks preview={preview} />

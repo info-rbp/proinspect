@@ -68,11 +68,13 @@ export default function Contact() {
  const field=(name:string)=>({'aria-invalid':!!result?.fields?.[name],'aria-describedby':result?.fields?.[name]?`${name}-error`:undefined});
  const error=(name:string)=>result?.fields?.[name]?.length?<p className="error-text" id={`${name}-error`}>{result.fields[name].join(' ')}</p>:null;
  return <>
-  <EditorialHero eyebrow="Contact" title="Let’s talk about your property." intro="Need an inspection, maintenance support or help with a Residential property? Tell us what you need and we will confirm the appropriate next step." image="maintenance" />
+  <EditorialHero band="contact-hero" title="Let’s Talk About Your Property." intro="Need an inspection, maintenance support or help with a Residential property? Tell us what you need and we will confirm the appropriate next steps." image="maintenance" />
   <section className="section mkt-section mkt-contact-section"><div className="site-container contact-grid mkt-contact-grid">
    <article className="panel mkt-contact-form-panel">
     {result?.reference?<div role="status" className="stack"><h2>Your enquiry has been received.</h2><p>Reference <strong>{result.reference}</strong></p><p>ProInspect will review your requirements and contact you using the details supplied. This is not a confirmed booking or an account registration.</p><Link className="button" to="/services">Explore services</Link></div>:<>
-    <p className="eyebrow">Start a conversation</p><h2>How can we help?</h2><p>Share a little about the property and the support you need.</p><p className="small">Use general property information only. Do not include keys, access codes, confidential evidence or sensitive tenant information.</p>
+    <p className="eyebrow">LETS Start a conversation</p>
+    <h2>Complete the form below</h2>
+    <p className="small">Fill in the form below with everything you need and we'll get in contact with you within 2 business days.</p>
     {!settings.ready&&<p role="status">The enquiry service is not configured in this environment. Use synthetic information for repository testing.</p>}
     <Form method="post" reloadDocument className="form" aria-label="Property enquiry">
       <input type="hidden" name="requestKey" value={requestKey}/>
@@ -82,19 +84,19 @@ export default function Contact() {
       <div className="grid-2"><Field label="Phone (optional)" name="phone"><input name="phone" maxLength={40} type="tel" autoComplete="tel"/></Field><Field label="Organisation (optional)" name="organisation"><input name="organisation" maxLength={180} autoComplete="organization"/></Field></div>
       <Field label="What would you like to discuss?" name="category"><select name="category" defaultValue={settings.serviceId?'service':settings.requestedTopic==='co-living'?'co-living':'portfolio'}><option value="service">An individual property service</option><option value="portfolio">Portfolio or outsourced operations</option><option value="residential">Residential support</option><option value="co-living">Co-Living support</option><option value="maintenance">Maintenance or property care</option><option value="subscription">Subscription enquiry</option><option value="other">Another requirement</option></select></Field>
       <Field label="Service (optional)" name="serviceId"><select name="serviceId" defaultValue={settings.serviceId}><option value="">Help me choose</option>{SERVICES.filter(s=>s.sectors.includes('residential')).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>{error('serviceId')}
-      <div className="grid-2"><Field label="Suburb or locality (optional)" name="suburb"><input name="suburb" maxLength={100} autoComplete="address-level2"/></Field><Field label="Postcode (optional)" name="postcode"><input name="postcode" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} autoComplete="postal-code" {...field('postcode')}/></Field></div>{error('postcode')}
       <Field label="How can ProInspect help?" name="message"><textarea name="message" required minLength={15} maxLength={4000} rows={6} defaultValue={settings.initialMessage} {...field('message')}/></Field>{error('message')}
-      <label className="check"><input type="checkbox" name="consent" value="yes" required/>I agree to ProInspect using these details to respond to this enquiry. This does not subscribe me to marketing.</label>{error('consent')}
-      <p className="small"><Link to="/privacy">Privacy information</Link>. This form is not monitored as an emergency service.</p>
+      <label className="check mkt-contact-consent">
+        <input type="checkbox" name="consent" value="yes" required {...field('consent')}/>
+        I agree to ProInspect using these details to respond to this enquiry. This does not subscribe me to marketing.
+      </label>{error('consent')}
       <Turnstile key={result?.attempt||'initial'} siteKey={settings.siteKey} action="enquiry"/>
       {result?.error&&<div className="notice warning" role="alert">{result.error}</div>}
-      <button className="button" disabled={pending||!settings.ready}>{pending?'Sending enquiry...':'Send enquiry'}</button>
+      <button className="button" disabled={pending||!settings.ready}>{pending?'Sending enquiry...':'Submit Form'}</button>
     </Form></>}
    </article>
    <aside className="stack mkt-contact-sidebar">
-    <section className="panel mkt-contact-support-panel pi-contact-direct"><p className="eyebrow">Get in touch</p><h2>A better starting point for property support.</h2><p>ProInspect Property Services Pty Ltd<br/>ABN 52 703 550 609 · ACN 703 550 609</p><a className="pi-inline-link" href="mailto:info@proinspect.systems">info@proinspect.systems <span aria-hidden="true">↗</span></a><p className="small">Scheduled services across approved Perth and Peel suburb/postcode combinations. Other WA locations by request. Scope, access and appointment availability are confirmed before work proceeds.</p></section>
-    <section className="panel mkt-contact-support-panel"><h2>What happens next?</h2><ol className="pi-contact-next"><li>We review your property and requirements.</li><li>We clarify suitability, location and scope.</li><li>You receive the appropriate next step before any work is confirmed.</li></ol></section>
-    <section className="panel mkt-contact-support-panel"><h2>Already a client or tenant?</h2><p>Use your authorised workspace for existing property requests and records. Tenancy decisions and urgent repairs should go to your responsible landlord or property manager.</p><p>Existing workspace access is provided separately.</p><p><Link to="/tenants">Find tenant information</Link></p></section>
+    <section className="panel mkt-contact-support-panel pi-contact-direct"><p className="eyebrow">Get in touch</p><h2>A better starting point for property support.</h2><p>ProInspect Property Services Pty Ltd<br/>ABN 52 703 550 609 · ACN 703 550 609</p><a className="pi-inline-link" href="mailto:info@proinspect.systems">info@proinspect.systems <span aria-hidden="true">↗</span></a><p className="small">We will get back to you in two business days. Remember to check your emails for replies.</p></section>
+    <section className="panel mkt-contact-support-panel"><h2>Already a client or tenant?</h2><p>Reach out to your account manager or submit a request through our portal.</p></section>
    </aside>
   </div></section>
  </>;

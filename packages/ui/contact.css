@@ -2,3 +2,31 @@
 .error-text { color:#a32932;font-size:.875rem; }
 .contact-grid textarea { resize:vertical; }
 @media(max-width:760px) { .contact-grid,.contact-grid .grid-2 { grid-template-columns:minmax(0,1fr); } }
+
+.site .pi-editorial-hero[data-public-band='contact-hero'] {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  display: grid;
+  align-items: center;
+}
+
+@media (min-width: 801px) {
+  .site .pi-editorial-hero[data-public-band='contact-hero'] { min-height: 530px; }
+}
+
+.site .mkt-contact-form-panel .mkt-contact-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  height: 100%;
+  min-height: 44px;
+  line-height: 22px;
+}
+
+.site .mkt-contact-consent input[type='checkbox'] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+}
