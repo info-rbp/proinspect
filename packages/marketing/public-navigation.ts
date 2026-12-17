@@ -10,7 +10,7 @@ export const PUBLIC_NAVIGATION = [
   { label: 'Modular', href: '/modular' },
   { label: 'Tenants', href: '/tenants' },
   { label: 'Leasing', href: '/leasing' },
-  { label: 'Subscriptions', href: '/subscriptions' },
+  { label: 'Managed Solutions', href: '/co-living' },
   { label: 'Information', href: '/information' },
   { label: 'Contact Us', href: '/contact' },
 ] as const;
@@ -19,7 +19,7 @@ export const PUBLIC_NAVIGATION = [
  * the exact current page. Order explicit aliases before prefix matches. */
 const CATEGORY_ALIASES: readonly [string, readonly string[]][] = [
   ['/subscriptions', ['/residential/subscriptions', '/subscription-terms']],
-  ['/co-spaces', ['/co-living', '/student-living']],
+  ['/co-spaces', ['/student-living']],
   [
     '/leasing',
     [
@@ -100,10 +100,10 @@ export const SECONDARY_NAVIGATION: Record<string, readonly { label: string; href
     { label: 'Residential listings', href: '/leasing?type=residential#available-properties' },
     { label: 'Co-Living listings', href: '/leasing?type=co-living#available-properties' },
   ],
-  '/subscriptions': [
-    { label: 'Subscription information', href: '/subscriptions' },
-    { label: 'Existing Residential subscription', href: '/residential/subscriptions' },
-    { label: 'Subscription terms', href: '/subscription-terms' },
+  '/co-living': [
+    { label: 'Managed Solutions overview', href: '/co-living' },
+    { label: 'Property setup', href: '/co-living/property-setup' },
+    { label: 'Discuss your property', href: '/contact?topic=co-living' },
   ],
   '/information': [
     { label: 'About ProInspect', href: '/about' },

@@ -12,6 +12,7 @@ const TOP_LEVEL_LANDING_PATHS = new Set([
   '/tenants',
   '/leasing',
   '/subscriptions',
+  '/co-living',
   '/information',
 ]);
 
