@@ -98,6 +98,6 @@ export default function About(){return <>
  </div></section>
  <section className="mkt-final-cta"><div className="site-container mkt-cta-inner"><div>
   <p className="eyebrow">Get started</p><h2>Let’s make property work easier.</h2>
-  <p>Explore Residential services or contact us about an agreed property workload. We will review your requirements and clarify the next step.</p>
+  <p>Get in contact with us today so we can discuss our services and how we can work together in the long term</p>
  </div><div className="actions"><Link className="button mkt-button-light" to="/contact">Contact Us <span aria-hidden="true">→</span></Link></div></div></section>
 </>}
