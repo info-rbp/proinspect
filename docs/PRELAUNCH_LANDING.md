@@ -3,3 +3,6 @@ Branch: landing-page. The connected production Worker renders the launch page at
 
 ## Public-only interim presentation
 Production Worker redirects the full public marketing page families to / with temporary, non-cacheable redirects; /sitemap.xml lists only /. Direct privacy and legal information is retained in reduced chrome. Direct operational links, authentication, APIs, token journeys, asset serving, scheduled and queue handlers retain their existing protections and behavior. This is a presentation/routing change, not a platform access-control replacement. No public navigation to the developing website or operational application is included on the landing page. The test suite covers redirects, form preservation and operational routes.
+
+## Public launch supersession
+Owner authorised removal of interim marketing restrictions on 17 December 2026. Production uses the full marketing homepage, navigation and normal public routing. Coming-soon presentation remains local-preview only. Existing operational permissions and release gates are unchanged.
