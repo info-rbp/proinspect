@@ -19,7 +19,7 @@ const audiences=[
 export default function About(){return <>
  <div className="pi-about-hero"><EditorialHero eyebrow="ABOUT PROINSPECT PROPERTY SERVICES" breadcrumbs={[]} title="Property Support. Designed Around You."
   intro="ProInspect brings together the services needed to keep rental properties moving, with innovative inspection, leasing and maintenance solutions designed to save owners time and help maximise rental income."
-  image="residential" primary={{label:'See Our Residential Services',to:'/residential/services'}}/></div>
+  image="residential" primary={{label:'Get Connected Today',to:'/contact'}}/></div>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-introduction pi-about-purpose">
   <div className="pi-about-purpose-image"><BrandImage name="maintenance"/></div>
   <div><p className="eyebrow">Our Purpose</p><h2>Less time chasing tasks. More clarity over your property.</h2>
