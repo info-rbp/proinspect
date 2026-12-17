@@ -5,6 +5,7 @@ import { isLocal } from '../../../../packages/auth/server';
 import { operationsWrite } from '../../../../packages/authorization/server';
 import { enquirySchema, ENQUIRY_STATES, canTransitionEnquiry, verifyEnquiry, type EnquiryInput } from '../../../../packages/marketing/enquiry';
 import { mailEvent } from '../../../../packages/notifications/server';
+import { contactEnquiryMail } from '../../../../packages/marketing/enquiry-notification';
 import { activity, guard, clearGuard, version, recordId, reference, replay, receipt } from '../../../../packages/operations/core';
 import type { Principal, Workspace } from '../../../../packages/domain/index';
 
@@ -38,7 +39,8 @@ export async function receiveEnquiry(env:Env,request:Request) {
   const result=await response.json() as {success:boolean;hostname?:string;action?:string};
   assert(response.ok&&result.success&&result.hostname===new URL(expected).hostname&&result.action==='enquiry',403,'ENQUIRY_SECURITY_FAILED','The security check expired. Please try again.');
  }
- if(d.serviceId)assert(await statement(env.DB,'SELECT id FROM services WHERE id=? AND active=1',d.serviceId).first(),422,'SERVICE_UNAVAILABLE','Choose an available service.');
+ const selectedService = d.serviceId ? await statement(env.DB,'SELECT id,name FROM services WHERE id=? AND active=1',d.serviceId).first<{id:string;name:string}>() : null;
+ if(d.serviceId)assert(selectedService,422,'SERVICE_UNAVAILABLE','Choose an available service.');
  const id=uid('enq'),ref=`ENQ-${crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase()}`,time=now(),eventId=uid('eqe');
  const batch=[
   statement(env.DB,`INSERT INTO marketing_enquiries(id,reference,request_key,fingerprint,envelope,service_id,enquiry_kind,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)`,id,ref,d.requestKey,fingerprint,await seal(env.DATA_ENCRYPTION_KEY,`enquiry:${id}`,d),d.serviceId??null,d.kind,time,time),
@@ -55,7 +57,7 @@ export async function receiveEnquiry(env:Env,request:Request) {
     href:`${env.APP_ORIGIN}/w/staff/operations/enquiries/${id}`,
   },mail));
   batch.push(statement(env.DB,"INSERT INTO enquiry_events(id,enquiry_id,kind,envelope,outbox_id,created_at) VALUES(?,?,'received',?,?,?)",mailEventId,id,await seal(env.DATA_ENCRYPTION_KEY,`enquiry-event:${mailEventId}`,{message:'Early-bird registration and consent recorded; email notification queued.'}),mail,time));
- } else if(env.OPERATIONS_EMAIL)batch.push(await mailEvent(env,'enquiry.received',{to:env.OPERATIONS_EMAIL,subject:`New ProInspect enquiry ${ref}`,heading:'A new enquiry needs review',body:'Open the Staff enquiry queue to review the request and decide the next action.',href:`${env.APP_ORIGIN}/w/staff/operations/enquiries/${id}`}));
+ } else if(env.OPERATIONS_EMAIL)batch.push(await mailEvent(env,'enquiry.received',contactEnquiryMail(d,ref,env.OPERATIONS_EMAIL,selectedService?.name)));
  try {await env.DB.batch(batch);} catch(error) {
   // Concurrent retries resolve to the one committed enquiry; no duplicate mail is queued.
   const found=await statement(env.DB,'SELECT reference,fingerprint FROM marketing_enquiries WHERE request_key=?',d.requestKey).first<{reference:string;fingerprint:string}>();

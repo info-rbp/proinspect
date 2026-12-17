@@ -4,6 +4,7 @@ import { statement, now, uid } from '../database/types';
 import { seal, unseal } from '../auth/crypto';
 export interface MailJob {
   to: string;
+  replyTo?: string;
   cc?: string[];
   rentalPackage?: {id:string};
   subject: string;
@@ -36,7 +37,7 @@ export function renderMail(job: MailJob) {
   const facts = Object.entries(job.facts ?? {})
     .map(
       ([k, v]) =>
-        `<tr><th align="left" style="padding:10px;color:#475569">${escape(k)}</th><td style="padding:10px">${escape(v)}</td></tr>`,
+        `<tr><th align="left" style="padding:10px;color:#475569">${escape(k)}</th><td style="padding:10px;white-space:pre-wrap;overflow-wrap:anywhere">${escape(v)}</td></tr>`,
     )
     .join('');
   return `<div style="font-family:Arial,sans-serif;background:#f3f6f8;padding:32px"><div style="max-width:600px;margin:auto;background:white;border-radius:12px;overflow:hidden"><div style="background:#142c41;padding:24px;color:white;font-size:22px;font-weight:bold">ProInspect</div><div style="padding:28px"><h1 style="font-size:22px">${escape(job.heading)}</h1><p style="line-height:1.6">${escape(job.body)}</p><table style="width:100%;border-collapse:collapse">${facts}</table>${job.href ? `<p style="margin-top:28px"><a href="${escape(job.href)}" style="display:inline-block;padding:12px 18px;background:#076b70;color:white;text-decoration:none;border-radius:6px">Open ProInspect</a></p>` : ''}<p style="font-size:12px;color:#64748b">Property inspections and operational support.</p></div></div></div>`;
@@ -179,6 +180,7 @@ export async function deliverEvent(env: Env, eventId: string) {
       body: JSON.stringify({
         from: env.EMAIL_FROM,
         to: [to],
+        ...(payload.replyTo ? {reply_to: payload.replyTo} : {}),
         ...(payload.rentalPackage?{cc:payload.cc}:{}),
         subject: env.APP_ENV === 'staging' ? `[STAGING] ${payload.subject}` : payload.subject,
         html: renderMail(payload),

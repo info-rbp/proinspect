@@ -71,7 +71,7 @@ export default function Contact() {
   <EditorialHero band="contact-hero" title="Let’s Talk About Your Property." intro="Need an inspection, maintenance support or help with a Residential property? Tell us what you need and we will confirm the appropriate next steps." image="maintenance" />
   <section className="section mkt-section mkt-contact-section"><div className="site-container contact-grid mkt-contact-grid">
    <article className="panel mkt-contact-form-panel">
-    {result?.reference?<div role="status" className="stack"><h2>Your enquiry has been received.</h2><p>Reference <strong>{result.reference}</strong></p><p>ProInspect will review your requirements and contact you using the details supplied. This is not a confirmed booking or an account registration.</p><Link className="button" to="/services">Explore services</Link></div>:<>
+    {result?.reference?<div role="status" className="stack"><h2>Your enquiry has been received.</h2><p>Reference <strong>{result.reference}</strong></p><p>ProInspect will review your requirements and contact you using the details supplied. This is not a confirmed booking or an account registration.</p></div>:<>
     <p className="eyebrow">LETS Start a conversation</p>
     <h2>Complete the form below</h2>
     <p className="small">Fill in the form below with everything you need and we'll get in contact with you within 2 business days.</p>
