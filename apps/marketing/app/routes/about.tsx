@@ -70,6 +70,25 @@ export default function About(){return <>
    <p className="pi-residential-note">The report illustration is synthetic, not an issued report.</p>
   </div>
  </div></section>
+ <section className="pl-site" aria-labelledby="about-commitment-heading">
+  <div className="pl-wrap pl-section">
+   <p className="pl-eyebrow">Our commitment to you</p>
+   <h2 id="about-commitment-heading">Supporting the people behind the properties.</h2>
+   <p>We understand that every owner, investor and property management business has different priorities.</p>
+   <div className="pl-grid pl-three pl-principles">
+    {[
+     ['We understand your priorities.', 'Your investments, your clients and your business objectives shape the support we provide.'],
+     ['We adapt to your portfolio.', 'Flexible property solutions, from a single rental to a growing property management business.'],
+     ['We keep you connected.', 'Practical services, clear communication and connected technology to keep you informed.'],
+    ].map(([title, copy]) => (
+     <article key={title}>
+      <h3>{title}</h3>
+      <p>{copy}</p>
+     </article>
+    ))}
+   </div>
+  </div>
+ </section>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-residential-feature pi-residential-feature-reverse">
   <div className="pi-residential-feature-image"><BrandImage name="co-living"/></div>
   <div className="pi-residential-feature-content"><p className="eyebrow">Supporting shared homes</p><h2>From a single rental to Co-Living.</h2>
