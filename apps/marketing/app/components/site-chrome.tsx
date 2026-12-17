@@ -136,36 +136,40 @@ export function MarketingHeader({
               </Link>
             </div>
           </div>
-          <div
-            className="mkt-header-navigation"
-            style={pathname === '/' ? { height: standalone ? (fullHeightHomeNavigation ? '100%' : undefined) : '55px' } : undefined}
-          >
+          <div className="mkt-header-navigation" style={{ minHeight: 55 }}>
             <nav
-              className="site-links mkt-site-links"
               aria-label="Primary navigation"
-              style={!standalone && pathname === '/' ? { gap: 'clamp(0.75rem, 1.4vw, 1.5rem)' } : undefined}
-            >
-              {!standalone && pathname === '/'
-                ? navItems.filter((item) => item.href !== '/information').map((item) => (
-                    <Link key={item.href} to={item.href} aria-current={current(item.href)}>
-                      {item.label}
-                    </Link>
-                  ))
-                : items('desktop')}
-            </nav>
-            <details
-              className="marketing-menu"
-              ref={mobileMenu}
-              onToggle={(event) => {
-                if (!event.currentTarget.open) setOpen(null);
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+                gap: '0 clamp(0.75rem, 1.4vw, 1.5rem)',
+                minWidth: 0,
               }}
             >
-              <summary aria-label="Site menu">
-                <span aria-hidden="true">☰</span>
-                <span>Menu</span>
-              </summary>
-              <nav aria-label="Mobile site navigation">{items('mobile')}</nav>
-            </details>
+              {navItems
+                .filter((item) => standalone || pathname !== '/' || item.href !== '/information')
+                .map((item) => {
+                  const activeItem = current(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      aria-current={activeItem}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        minHeight: 44,
+                        fontSize: '0.875rem',
+                        color: activeItem ? '#f0d2a3' : '#eef8f5',
+                        borderBottom: `2px solid ${activeItem ? '#f0d2a3' : 'transparent'}`,
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+            </nav>
           </div>
         </header>
       </div>
