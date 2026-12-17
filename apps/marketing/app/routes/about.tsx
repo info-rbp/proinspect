@@ -8,16 +8,15 @@ export const meta=()=>seo('About ProInspect — Residential Property Services in
  'Learn how ProInspect supports private landlords, property management agencies and Co-Living owners with inspections, maintenance and connected property records.','/about',
  {breadcrumbs:[{name:'About Us',path:'/about'}]});
 const audiences=[
- {name:'Private landlords',description:'Support for landlords who manage their own rentals: condition reports, routine inspections, maintenance attendance and practical help across the tenancy.',href:'/who-we-help/private-landlords',action:'Support for private landlords'},
- {name:'Residential property management agencies',description:'Extra property-inspection and on-site capacity for authorised agency teams, with reports and follow-up linked to the relevant instruction.',href:'/who-we-help/property-management-agencies',action:'Support for agencies'},
- {name:'Co-Living owners and operators',description:'Room and shared-space inspections, resident turnovers and agreed property care for accommodation managed room by room.',href:'/co-living',action:'Co-Living solutions'},
- {name:'Tenants and prospective renters',description:'Find advertised rentals, register for an open home and use authorised tenant channels to follow inspections and requests.',href:'/tenants',action:'Tenant information'},
+ {name:'Private landlords',description:'Support for landlords who manage their own rentals: condition reports, routine inspections, maintenance attendance and practical help across the tenancy.'},
+ {name:'Residential property management agencies',description:'Extra property-inspection and on-site capacity for authorised agency teams, with reports and follow-up linked to the relevant instruction.'},
+ {name:'Co-Living owners and operators',description:'Room and shared-space inspections, resident turnovers and agreed property care for accommodation managed room by room.'},
+ {name:'Tenants and prospective renters',description:'Find advertised rentals, register for an open home and use authorised tenant channels to follow inspections and requests.'},
 ];
 export default function About(){return <>
- <div className="pi-about-hero"><EditorialHero eyebrow="About Us" title="Property Support. Designed Around You."
+ <div className="pi-about-hero"><EditorialHero eyebrow="ABOUT PROINSPECT PROPERTY SERVICES" breadcrumbs={[]} title="Property Support. Designed Around You."
   intro="ProInspect brings together the services needed to keep rental properties moving, with innovative inspection, leasing and maintenance solutions designed to save owners time and help maximise rental income."
-  image="residential" primary={{label:'See Our Residential Services',to:'/residential/services'}}
-  secondary={{label:'Contact Us',to:'/contact'}}/></div>
+  image="residential" primary={{label:'See Our Residential Services',to:'/residential/services'}}/></div>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-introduction pi-about-purpose">
   <div className="pi-about-purpose-image"><BrandImage name="maintenance"/></div>
   <div><p className="eyebrow">Our Purpose</p><h2>Less time chasing tasks. More clarity over your property.</h2>
@@ -30,8 +29,7 @@ export default function About(){return <>
   <div className="pi-section-heading"><p className="eyebrow">Who We Help</p><h2>Support for the people behind the property.</h2>
   <p>We work with private landlords, professional residential agencies and shared-accommodation operators. We also provide the right information pathways for tenants and prospective renters.</p></div>
   <div className="mkt-editorial-grid">{audiences.map(person=><article className="mkt-editorial-panel" key={person.name}>
-   <h3>{person.name}</h3><p>{person.description}</p>
-   <Link to={person.href} className="pi-inline-link">{person.action} <span aria-hidden="true">↗</span></Link></article>)}</div>
+   <h3>{person.name}</h3><p>{person.description}</p></article>)}</div>
  </div></section>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-residential-feature">
   <div className="pi-residential-feature-image"><IllustrativeReport compact/></div>
@@ -45,10 +43,10 @@ export default function About(){return <>
  <section className="mkt-section pi-editorial-section pi-neutral"><div className="site-container">
   <div className="pi-section-heading"><p className="eyebrow">Our approach</p><h2>Practical support when it matters.</h2></div>
   <div className="mkt-editorial-grid">
-   <article className="mkt-editorial-panel"><h3>Inspections with purpose</h3><p>Incoming condition reports, Routine Inspections, pre-vacate visits and final reports give the responsible person useful property information.</p><Link className="pi-inline-link" to="/residential/services/property-inspections">Explore inspections <span aria-hidden="true">↗</span></Link></article>
-   <article className="mkt-editorial-panel"><h3>Maintenance and access</h3><p>Attend to agreed property tasks, coordinate approved contractors and keep visibility over instructed follow-up.</p><Link className="pi-inline-link" to="/maintenance">Explore maintenance <span aria-hidden="true">↗</span></Link></article>
-   <article className="mkt-editorial-panel"><h3>Flexible engagement</h3><p>Start with an individual service or review a Residential subscription separately. Registration alone never activates a new paid subscription.</p><Link className="pi-inline-link" to="/residential/subscriptions">Review subscriptions <span aria-hidden="true">↗</span></Link></article>
-   <article className="mkt-editorial-panel"><h3>Clear authority</h3><p>Instructions, property access, approvals and document recipients follow the agreed responsibilities. We support your work rather than assuming every regulated management function.</p><Link className="pi-inline-link" to="/help-centre">Visit Help Centre <span aria-hidden="true">↗</span></Link></article>
+   <article className="mkt-editorial-panel"><h3>Inspections with purpose</h3><p>Incoming condition reports, Routine Inspections, pre-vacate visits and final reports give the responsible person useful property information.</p></article>
+   <article className="mkt-editorial-panel"><h3>Maintenance and access</h3><p>Attend to agreed property tasks, coordinate approved contractors and keep visibility over instructed follow-up.</p></article>
+   <article className="mkt-editorial-panel"><h3>Flexible engagement</h3><p>Start with an individual service or review a Residential subscription separately. Registration alone never activates a new paid subscription.</p></article>
+   <article className="mkt-editorial-panel"><h3>Clear authority</h3><p>Instructions, property access, approvals and document recipients follow the agreed responsibilities. We support your work rather than assuming every regulated management function.</p></article>
   </div>
  </div></section>
  <section className="mkt-section pi-editorial-section"><div className="site-container pi-residential-feature pi-residential-feature-reverse">
