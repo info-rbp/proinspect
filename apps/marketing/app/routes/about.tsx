@@ -32,10 +32,10 @@ export default function About(){return <>
  <section id="who-we-help" className="mkt-section pi-editorial-section pi-neutral"><div className="site-container">
   <div className="pi-section-heading"><p className="eyebrow">Who We Help</p><h2>Support for the people behind the property.</h2>
   <p>We work with private landlords, professional residential agencies and shared-accommodation operators. We also provide the right information pathways for tenants and prospective renters.</p></div>
-  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+  <div className="mkt-editorial-grid">
    {audiences.map((person) => (
-    <article key={person.name} className="overflow-hidden rounded-xl border border-[var(--mkt-line)] bg-white">
-     <div className="relative grid aspect-[16/10] place-items-center bg-[var(--mkt-sage)]">
+    <article key={person.name} className="mkt-editorial-panel">
+     <div className="relative mb-2 grid aspect-[2/1] w-full place-items-center overflow-hidden rounded-sm bg-[var(--mkt-sage)]">
       <span aria-hidden="true" className="px-4 text-center text-sm font-medium text-[var(--mkt-ink)]">{person.name}</span>
       <img
        src={person.image}
@@ -46,15 +46,15 @@ export default function About(){return <>
        onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
       />
      </div>
-     <div className="relative px-5 pb-6">
-      <div className="-mt-5 mb-4 grid size-11 place-items-center rounded-lg border-2 border-white bg-[var(--mkt-deep)] text-white">
-       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+     <h3 className="flex items-center gap-3">
+      <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-[var(--mkt-sage)] text-[var(--mkt-deep)]">
+       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d={person.icon} />
        </svg>
-      </div>
-      <h3 className="mb-2 text-xl leading-tight tracking-tight">{person.name}</h3>
-      <p className="m-0 text-[0.9375rem] leading-relaxed text-[#425961]">{person.description}</p>
-     </div>
+      </span>
+      {person.name}
+     </h3>
+     <p>{person.description}</p>
     </article>
    ))}
   </div>
