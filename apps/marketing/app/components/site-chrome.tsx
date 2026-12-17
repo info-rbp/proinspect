@@ -148,7 +148,11 @@ export function MarketingHeader({
               }}
             >
               {navItems
-                .filter((item) => standalone || pathname !== '/' || item.href !== '/information')
+                .filter(
+                  (item) =>
+                    item.href !== '/tenants' &&
+                    (standalone || pathname !== '/' || item.href !== '/information'),
+                )
                 .map((item) => {
                   const activeItem = current(item.href);
                   return (
