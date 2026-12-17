@@ -88,7 +88,7 @@ export default function Contact() {
       <p className="small"><Link to="/privacy">Privacy information</Link>. This form is not monitored as an emergency service.</p>
       <Turnstile key={result?.attempt||'initial'} siteKey={settings.siteKey} action="enquiry"/>
       {result?.error&&<div className="notice warning" role="alert">{result.error}</div>}
-      <button className="button" disabled={pending||!settings.ready}>{pending?'Sending enquiry...':'Send enquiry'}</button>
+      <button className="button" disabled={pending||!settings.ready}>{pending?'Sending enquiry...':'Submit Form'}</button>
     </Form></>}
    </article>
    <aside className="stack mkt-contact-sidebar">
