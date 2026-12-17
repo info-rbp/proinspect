@@ -155,11 +155,13 @@ export function MarketingHeader({
                     (standalone || pathname !== '/' || item.href !== '/information'),
                 )
                 .map((item) => {
-                  const activeItem = current(item.href);
+                  const destination = item.href === '/information' ? '/about' : item.href;
+                  const activeItem =
+                    current(destination) ?? (destination !== item.href && current(item.href) ? 'location' : undefined);
                   return (
                     <Link
                       key={item.href}
-                      to={item.href}
+                      to={destination}
                       aria-current={activeItem}
                       style={{
                         display: 'inline-flex',
